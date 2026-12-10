@@ -1,0 +1,151 @@
+{
+ "authors": [
+  "austen_a",
+  "dickens",
+  "trollope",
+  "shakespeare",
+  "whitman",
+  "twain",
+  "doyle",
+  "doyle_copy"
+ ],
+ "chance": 0.125,
+ "outputs": {
+  "shapley (seed-averaged)": {
+   "top_is_prompt_author": 0.15625,
+   "prompt_author_share": 0.15059278422781283
+  },
+  "exact Shapley, one seed": {
+   "top_is_prompt_author": {
+    "mean": 0.15833333631356558,
+    "ci": 0.016421951284162805
+   },
+   "prompt_author_share": {
+    "mean": 0.1499861470659937,
+    "ci": 0.012557803686896586
+   },
+   "per_output_misallocated": {
+    "mean": 0.24679432766979928,
+    "ci": 0.011374982160158306
+   },
+   "revenue_misallocated": {
+    "mean": 0.08764913975868949,
+    "ci": 0.03438979072221339
+   }
+  },
+  "leave-one-out": {
+   "top_is_prompt_author": {
+    "mean": 0.13854166741172472,
+    "ci": 0.012731664211180369
+   },
+   "prompt_author_share": {
+    "mean": 0.13483492664741412,
+    "ci": 0.004739680669628339
+   },
+   "per_output_misallocated": {
+    "mean": 0.5873536568366183,
+    "ci": 0.01861669750468353
+   },
+   "revenue_misallocated": {
+    "mean": 0.355622761487333,
+    "ci": 0.1525498586891121
+   }
+  },
+  "pay-by-volume": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.125,
+   "per_output_misallocated": 0.5663958493445667,
+   "revenue_misallocated": 0.2580790025167473
+  },
+  "equal split": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.125,
+   "per_output_misallocated": 0.5783574964463061,
+   "revenue_misallocated": 0.5191261638705769
+  },
+  "text similarity": {
+   "top_is_prompt_author": 0.10625000298023224,
+   "prompt_author_share": 0.12630388818199717,
+   "per_output_misallocated": 0.5691259886660555,
+   "revenue_misallocated": 0.5234424869894004
+  },
+  "influence functions": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.13472865374431647,
+   "per_output_misallocated": 0.6445611228626162,
+   "revenue_misallocated": 0.5421654252361411
+  },
+  "LoGra": {
+   "top_is_prompt_author": 0.13750000298023224,
+   "prompt_author_share": 0.14109075711214636,
+   "per_output_misallocated": 0.6559084493775988,
+   "revenue_misallocated": 0.5870891767416664
+  },
+  "leave-one-out (seed-averaged)": {
+   "top_is_prompt_author": 0.16249999403953552,
+   "prompt_author_share": 0.1302205678294242,
+   "per_output_misallocated": 0.48805247805724755,
+   "revenue_misallocated": 0.19272304545933966
+  }
+ },
+ "held_out_text": {
+  "shapley (seed-averaged)": {
+   "top_is_prompt_author": 0.875,
+   "prompt_author_share": 0.7076379516339977
+  },
+  "exact Shapley, one seed": {
+   "top_is_prompt_author": {
+    "mean": 0.8958333333333334,
+    "ci": 0.09876436999875007
+   },
+   "prompt_author_share": {
+    "mean": 0.7049233887098492,
+    "ci": 0.009955197678549247
+   },
+   "per_output_misallocated": {
+    "mean": 0.027492509618360746,
+    "ci": 0.007526420280257054
+   },
+   "revenue_misallocated": {
+    "mean": 0.032596223418101304,
+    "ci": 0.012513017813799567
+   }
+  },
+  "leave-one-out": {
+   "top_is_prompt_author": {
+    "mean": 0.7708333333333334,
+    "ci": 0.09876436999875007
+   },
+   "prompt_author_share": {
+    "mean": 0.5352150403114333,
+    "ci": 0.10498453223232501
+   },
+   "per_output_misallocated": {
+    "mean": 0.32658665109271545,
+    "ci": 0.044943428518944055
+   },
+   "revenue_misallocated": {
+    "mean": 0.39746957129871435,
+    "ci": 0.17515483625267006
+   }
+  },
+  "pay-by-volume": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.125,
+   "per_output_misallocated": 0.7068178324166043,
+   "revenue_misallocated": 0.4707813451756062
+  },
+  "equal split": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.125,
+   "per_output_misallocated": 0.6810492497038734,
+   "revenue_misallocated": 0.3438236136815416
+  },
+  "leave-one-out (seed-averaged)": {
+   "top_is_prompt_author": 0.75,
+   "prompt_author_share": 0.6358906885820841,
+   "per_output_misallocated": 0.16564761178429532,
+   "revenue_misallocated": 0.2659647990093258
+  }
+ }
+}

@@ -1,0 +1,25 @@
+run8c: 6 runs, 2000 resamples, netting per-text; wrote run8c\bootstrap_held_per-text.json
+truth moves by 0.005 on average (95%: 0.001 to 0.010)
+method                                     misallocated         95% range  beats equal
+text similarity                                   0.049       0.045-0.053         1.00
+equal split                                       0.050       0.046-0.054         0.00
+leave-one-out (resampled runs averaged)           0.101       0.065-0.153         0.00
+TRAK, 1 model                                     0.110       0.104-0.115         0.00
+LoGra                                             0.150       0.145-0.155         0.00
+leave-one-out (one run)                           0.154       0.118-0.183         0.00
+influence functions                               0.156       0.154-0.159         0.00
+TRAK, 8 models                                    0.168       0.163-0.173         0.00
+pay-by-volume                                     0.252       0.248-0.256         0.00
+
+split runs: methods use 3 runs, truth the other 3 (20 splits)
+exact Shapley (3 runs averaged)                   0.011       0.007-0.018         1.00
+text similarity                                   0.049       0.045-0.052         1.00
+equal split                                       0.050       0.046-0.053         0.00
+TRAK, 1 model                                     0.110       0.104-0.115         0.00
+leave-one-out (3 runs averaged)                   0.115       0.078-0.150         0.00
+LoGra                                             0.150       0.145-0.155         0.00
+influence functions                               0.156       0.154-0.159         0.00
+leave-one-out (one run)                           0.157       0.128-0.186         0.00
+TRAK, 8 models                                    0.168       0.163-0.173         0.00
+pay-by-volume                                     0.252       0.248-0.256         0.00
+truth shares (mean, 95% range): austen_a 0.122 [0.119, 0.126], austen_b 0.136 [0.133, 0.139], dickens 0.134 [0.132, 0.137], trollope 0.147 [0.143, 0.150], shakespeare 0.133 [0.129, 0.137], whitman 0.117 [0.113, 0.120], twain 0.103 [0.102, 0.103], doyle 0.109 [0.106, 0.111]

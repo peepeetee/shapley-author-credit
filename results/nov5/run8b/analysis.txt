@@ -1,0 +1,44 @@
+8 authors, 160 outputs, 6 seeds
+
+author           Shapley share     leave-one-out     pay-by-volume  Monte Carlo (27    text similarity  influence functi             LoGra
+austen_a         0.061 +/- 0.037      0.000 (x0.00)      0.097 (x1.57)      0.295 (x4.75)      0.122 (x1.97)      0.000 (x0.00)      0.103 (x1.65)
+austen_b         0.131 +/- 0.017      0.000 (x0.00)      0.100 (x0.76)      0.150 (x1.14)      0.122 (x0.93)      0.000 (x0.00)      0.208 (x1.58)
+dickens          0.198 +/- 0.036      0.005 (x0.02)      0.126 (x0.64)      0.170 (x0.87)      0.127 (x0.65)      0.000 (x0.00)      0.256 (x1.30)
+trollope         0.117 +/- 0.027      0.000 (x0.00)      0.107 (x0.91)      0.010 (x0.08)      0.126 (x1.08)      0.660 (x5.62)      0.204 (x1.73)
+shakespeare      0.395 +/- 0.041      0.988 (x2.50)      0.385 (x0.98)      0.091 (x0.23)      0.119 (x0.30)      0.340 (x0.86)      0.070 (x0.18)
+whitman          0.000 +/- 0.000      0.007 (xinf)      0.050 (xinf)      0.284 (xinf)      0.130 (xinf)      0.000 (xnan)      0.065 (xinf)
+twain            0.000 +/- 0.000      0.000 (xnan)      0.070 (xinf)      0.000 (xnan)      0.126 (xinf)      0.000 (xnan)      0.013 (xinf)
+doyle            0.098 +/- 0.037      0.000 (x0.00)      0.064 (x0.65)      0.000 (x0.00)      0.127 (x1.30)      0.000 (x0.00)      0.081 (x0.83)
+
+method                       misallocated  top author
+leave-one-out                       0.600        0.48
+pay-by-volume                       0.155         nan
+Monte Carlo (27 models)             0.536        0.41
+text similarity                     0.355        0.16
+influence functions                 0.543        0.23
+LoGra                               0.342        0.16
+equal split                         0.348         nan
+
+Monte Carlo Shapley error by budget (leave-one-out: 0.600 at 9 models)
+       9 models  0.439
+      18 models  0.490
+      27 models  0.426
+      45 models  0.321
+      90 models  0.217
+     225 models  0.095
+     255 models  0.024
+
+Overlap: gain on each author's held-out text (columns) from fine-tuning on one author (rows)
+              austen_a  austen_b   dickens  trollope shakespea   whitman     twain     doyle
+austen_a         0.134     0.047    -0.044    -0.008    -0.146    -0.153    -0.099    -0.056
+austen_b         0.056     0.153    -0.035    -0.004    -0.125    -0.145    -0.108    -0.041
+dickens         -0.021    -0.005     0.087    -0.011    -0.083    -0.083     0.034    -0.018
+trollope        -0.005     0.007    -0.013     0.143    -0.077    -0.129    -0.068    -0.033
+shakespeare     -0.101    -0.110    -0.084    -0.077     0.165    -0.039    -0.103    -0.114
+whitman         -0.155    -0.174    -0.155    -0.154    -0.000     0.162    -0.223    -0.177
+twain           -0.099    -0.084    -0.048    -0.082    -0.121    -0.113     0.235    -0.076
+doyle           -0.046    -0.032    -0.019    -0.009    -0.101    -0.109    -0.066     0.107
+LoGra on held-out text vs leave-one-out retraining on it: correlation 0.45
+Second utility (held-out text): Shapley shares differ from the outputs' by 0.395 of revenue
+
+austen: Shapley credit 1.498 as two pseudo-authors, 2.028 pooled

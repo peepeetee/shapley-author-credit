@@ -1,0 +1,21 @@
+rundup: 6 runs, 2000 resamples, netting per-text; wrote rundup\bootstrap_held_per-text.json
+truth moves by 0.006 on average (95%: 0.002 to 0.012)
+method                                     misallocated         95% range  beats equal
+text similarity                                   0.061       0.053-0.070         1.00
+equal split                                       0.062       0.054-0.071         0.00
+leave-one-out (resampled runs averaged)           0.113       0.081-0.159         0.00
+leave-one-out (one run)                           0.144       0.121-0.169         0.00
+LoGra                                             0.216       0.212-0.219         0.00
+influence functions                               0.223       0.219-0.229         0.00
+pay-by-volume                                     0.276       0.272-0.282         0.00
+
+split runs: methods use 3 runs, truth the other 3 (20 splits)
+exact Shapley (3 runs averaged)                   0.013       0.008-0.022         1.00
+text similarity                                   0.061       0.053-0.069         1.00
+equal split                                       0.062       0.054-0.071         0.00
+leave-one-out (3 runs averaged)                   0.119       0.086-0.174         0.00
+leave-one-out (one run)                           0.147       0.123-0.171         0.00
+LoGra                                             0.216       0.213-0.219         0.00
+influence functions                               0.223       0.219-0.228         0.00
+pay-by-volume                                     0.276       0.271-0.281         0.00
+truth shares (mean, 95% range): austen_a 0.107 [0.103, 0.111], dickens 0.115 [0.108, 0.121], trollope 0.145 [0.140, 0.151], shakespeare 0.140 [0.137, 0.142], whitman 0.110 [0.108, 0.113], twain 0.106 [0.104, 0.108], doyle 0.142 [0.139, 0.146], doyle_copy 0.134 [0.132, 0.136]

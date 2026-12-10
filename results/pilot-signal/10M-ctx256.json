@@ -1,0 +1,1343 @@
+{
+ "config": {
+  "layers": 6,
+  "heads": 6,
+  "dim": 384,
+  "ctx": 256,
+  "params": 10819584,
+  "steps": 500,
+  "base_steps": 20000,
+  "per_author": 40,
+  "loo_runs": 2,
+  "authors": [
+   "austen",
+   "dickens",
+   "trollope",
+   "shakespeare",
+   "whitman",
+   "twain",
+   "doyle",
+   "anne",
+   "charlotte",
+   "eliot",
+   "emily"
+  ],
+  "device": "mps"
+ },
+ "loss": {
+  "base_on_base_books": 1.1150962114334106,
+  "base_on_authors": 1.2852706909179688,
+  "output_model_on_authors": 1.2146930694580078
+ },
+ "seconds_per_fine_tune": 29.701864545995537,
+ "chance": 0.09090909090909091,
+ "rows": [
+  {
+   "prompt": 32,
+   "continuation": 32,
+   "source": "real text",
+   "alone": [
+    0.4863636363636364,
+    0.36920076608657837,
+    2.8227272727272728
+   ],
+   "last_in": [
+    0.2863636363636364,
+    0.2312764972448349,
+    4.24090909090909
+   ],
+   "last_in_one_run": [
+    0.2681818181818182,
+    0.19713132083415985,
+    4.636363636363637
+   ],
+   "alone_shuffled": 0.07045454545454545,
+   "per_author_alone": [
+    0.575,
+    0.375,
+    0.425,
+    0.725,
+    0.6,
+    0.675,
+    0.45,
+    0.35,
+    0.475,
+    0.4,
+    0.3
+   ],
+   "own_gain": 0.12767243385314941,
+   "other_gain": -0.09903767704963684,
+   "last_in_run_corr": 0.18020998595419802
+  },
+  {
+   "prompt": 32,
+   "continuation": 64,
+   "source": "real text",
+   "alone": [
+    0.625,
+    0.5249741673469543,
+    2.1113636363636363
+   ],
+   "last_in": [
+    0.39090909090909093,
+    0.2944270372390747,
+    3.631818181818182
+   ],
+   "last_in_one_run": [
+    0.3431818181818182,
+    0.2528006136417389,
+    3.977272727272727
+   ],
+   "alone_shuffled": 0.05227272727272727,
+   "per_author_alone": [
+    0.75,
+    0.525,
+    0.575,
+    0.85,
+    0.625,
+    0.775,
+    0.525,
+    0.575,
+    0.6,
+    0.675,
+    0.4
+   ],
+   "own_gain": 0.13004842400550842,
+   "other_gain": -0.10379470884799957,
+   "last_in_run_corr": 0.2270321115974163
+  },
+  {
+   "prompt": 32,
+   "continuation": 128,
+   "source": "real text",
+   "alone": [
+    0.7659090909090909,
+    0.6782190799713135,
+    1.7045454545454546
+   ],
+   "last_in": [
+    0.5409090909090909,
+    0.381567120552063,
+    2.9318181818181817
+   ],
+   "last_in_one_run": [
+    0.45,
+    0.33431318402290344,
+    3.315909090909091
+   ],
+   "alone_shuffled": 0.031818181818181815,
+   "per_author_alone": [
+    0.925,
+    0.65,
+    0.675,
+    1.0,
+    0.85,
+    0.9,
+    0.7,
+    0.65,
+    0.85,
+    0.825,
+    0.4
+   ],
+   "own_gain": 0.12381371855735779,
+   "other_gain": -0.10404248535633087,
+   "alone_prompt_hidden": [
+    0.7477272727272727,
+    0.6688379645347595,
+    1.6954545454545453
+   ],
+   "last_in_run_corr": 0.26497411628731726
+  },
+  {
+   "prompt": 32,
+   "continuation": 32,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.12954545454545455,
+    0.1213478222489357,
+    5.872727272727273
+   ],
+   "last_in": [
+    0.10454545454545454,
+    0.10180766135454178,
+    6.006818181818182
+   ],
+   "last_in_one_run": [
+    0.10227272727272728,
+    0.09936901181936264,
+    5.840909090909091
+   ],
+   "alone_shuffled": 0.08863636363636364,
+   "per_author_alone": [
+    0.125,
+    0.225,
+    0.1,
+    0.3,
+    0.0,
+    0.1,
+    0.125,
+    0.15,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "own_gain": -0.05328421667218208,
+   "other_gain": -0.07483396679162979,
+   "last_in_run_corr": 0.3843942821705029
+  },
+  {
+   "prompt": 32,
+   "continuation": 64,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.13863636363636364,
+    0.12944653630256653,
+    5.734090909090909
+   ],
+   "last_in": [
+    0.1159090909090909,
+    0.1112263947725296,
+    5.884090909090909
+   ],
+   "last_in_one_run": [
+    0.1159090909090909,
+    0.11336900293827057,
+    5.775
+   ],
+   "alone_shuffled": 0.09772727272727273,
+   "per_author_alone": [
+    0.175,
+    0.2,
+    0.175,
+    0.35,
+    0.025,
+    0.075,
+    0.075,
+    0.125,
+    0.15,
+    0.125,
+    0.05
+   ],
+   "own_gain": -0.05047699436545372,
+   "other_gain": -0.07144095003604889,
+   "last_in_run_corr": 0.38629361570499543
+  },
+  {
+   "prompt": 32,
+   "continuation": 128,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.1318181818181818,
+    0.12771019339561462,
+    5.745454545454545
+   ],
+   "last_in": [
+    0.10909090909090909,
+    0.10920127481222153,
+    5.868181818181818
+   ],
+   "last_in_one_run": [
+    0.12954545454545455,
+    0.1140020340681076,
+    5.804545454545455
+   ],
+   "alone_shuffled": 0.11818181818181818,
+   "per_author_alone": [
+    0.25,
+    0.2,
+    0.1,
+    0.4,
+    0.0,
+    0.0,
+    0.075,
+    0.05,
+    0.15,
+    0.2,
+    0.025
+   ],
+   "own_gain": -0.05995386466383934,
+   "other_gain": -0.0729299783706665,
+   "alone_prompt_hidden": [
+    0.12727272727272726,
+    0.1277899146080017,
+    5.625
+   ],
+   "last_in_run_corr": 0.429022502847111
+  },
+  {
+   "prompt": 32,
+   "continuation": 32,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.10227272727272728,
+    0.09523672610521317,
+    6.0181818181818185
+   ],
+   "last_in": [
+    0.11136363636363636,
+    0.10877256840467453,
+    5.713636363636364
+   ],
+   "last_in_one_run": [
+    0.1159090909090909,
+    0.09758927673101425,
+    5.8090909090909095
+   ],
+   "alone_shuffled": 0.12045454545454545,
+   "per_author_alone": [
+    0.15,
+    0.075,
+    0.125,
+    0.3,
+    0.075,
+    0.0,
+    0.0,
+    0.125,
+    0.175,
+    0.075,
+    0.025
+   ],
+   "own_gain": -0.10115063190460205,
+   "other_gain": -0.0996749997138977,
+   "last_in_run_corr": 0.2801992343205282
+  },
+  {
+   "prompt": 32,
+   "continuation": 64,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.09772727272727273,
+    0.10359763354063034,
+    6.009090909090909
+   ],
+   "last_in": [
+    0.12727272727272726,
+    0.11713308840990067,
+    6.034090909090909
+   ],
+   "last_in_one_run": [
+    0.125,
+    0.11009030789136887,
+    5.8568181818181815
+   ],
+   "alone_shuffled": 0.13636363636363635,
+   "per_author_alone": [
+    0.075,
+    0.025,
+    0.1,
+    0.475,
+    0.0,
+    0.025,
+    0.0,
+    0.1,
+    0.15,
+    0.125,
+    0.0
+   ],
+   "own_gain": -0.10294506698846817,
+   "other_gain": -0.10702480375766754,
+   "last_in_run_corr": 0.22311280004120498
+  },
+  {
+   "prompt": 32,
+   "continuation": 128,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.11136363636363636,
+    0.10312338918447495,
+    5.879545454545455
+   ],
+   "last_in": [
+    0.1431818181818182,
+    0.12308309972286224,
+    5.765909090909091
+   ],
+   "last_in_one_run": [
+    0.15,
+    0.12712691724300385,
+    5.6477272727272725
+   ],
+   "alone_shuffled": 0.1340909090909091,
+   "per_author_alone": [
+    0.15,
+    0.125,
+    0.025,
+    0.6,
+    0.025,
+    0.0,
+    0.0,
+    0.025,
+    0.175,
+    0.1,
+    0.0
+   ],
+   "own_gain": -0.10577056556940079,
+   "other_gain": -0.11386585235595703,
+   "alone_prompt_hidden": [
+    0.12045454545454545,
+    0.12146169692277908,
+    5.697727272727272
+   ],
+   "last_in_run_corr": 0.28600322522561117
+  },
+  {
+   "prompt": 64,
+   "continuation": 32,
+   "source": "real text",
+   "alone": [
+    0.4636363636363636,
+    0.3741985261440277,
+    2.825
+   ],
+   "last_in": [
+    0.2772727272727273,
+    0.23727084696292877,
+    4.243181818181818
+   ],
+   "last_in_one_run": [
+    0.25227272727272726,
+    0.19285070896148682,
+    4.670454545454545
+   ],
+   "alone_shuffled": 0.08181818181818182,
+   "per_author_alone": [
+    0.625,
+    0.375,
+    0.45,
+    0.675,
+    0.45,
+    0.575,
+    0.475,
+    0.325,
+    0.5,
+    0.4,
+    0.25
+   ],
+   "own_gain": 0.1237567886710167,
+   "other_gain": -0.10148558765649796,
+   "last_in_run_corr": 0.17029056244693946
+  },
+  {
+   "prompt": 64,
+   "continuation": 64,
+   "source": "real text",
+   "alone": [
+    0.6136363636363636,
+    0.5255914926528931,
+    2.127272727272727
+   ],
+   "last_in": [
+    0.3704545454545455,
+    0.2875640094280243,
+    3.643181818181818
+   ],
+   "last_in_one_run": [
+    0.32954545454545453,
+    0.24361425638198853,
+    4.068181818181818
+   ],
+   "alone_shuffled": 0.05227272727272727,
+   "per_author_alone": [
+    0.725,
+    0.575,
+    0.625,
+    0.825,
+    0.6,
+    0.775,
+    0.5,
+    0.45,
+    0.65,
+    0.65,
+    0.375
+   ],
+   "own_gain": 0.12739117443561554,
+   "other_gain": -0.10538073629140854,
+   "last_in_run_corr": 0.2159622332271274
+  },
+  {
+   "prompt": 64,
+   "continuation": 128,
+   "source": "real text",
+   "alone": [
+    0.7613636363636364,
+    0.677513599395752,
+    1.690909090909091
+   ],
+   "last_in": [
+    0.49772727272727274,
+    0.37488940358161926,
+    2.9613636363636364
+   ],
+   "last_in_one_run": [
+    0.44772727272727275,
+    0.3286409378051758,
+    3.275
+   ],
+   "alone_shuffled": 0.031818181818181815,
+   "per_author_alone": [
+    0.9,
+    0.625,
+    0.75,
+    1.0,
+    0.85,
+    0.925,
+    0.7,
+    0.575,
+    0.825,
+    0.85,
+    0.375
+   ],
+   "own_gain": 0.12139438092708588,
+   "other_gain": -0.10469333082437515,
+   "alone_prompt_hidden": [
+    0.7477272727272727,
+    0.6688379645347595,
+    1.6954545454545453
+   ],
+   "last_in_run_corr": 0.25912807820895817
+  },
+  {
+   "prompt": 64,
+   "continuation": 32,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.10909090909090909,
+    0.11867808550596237,
+    5.745454545454545
+   ],
+   "last_in": [
+    0.1340909090909091,
+    0.11375769972801208,
+    6.043181818181818
+   ],
+   "last_in_one_run": [
+    0.10227272727272728,
+    0.10360241681337357,
+    6.086363636363636
+   ],
+   "alone_shuffled": 0.12727272727272726,
+   "per_author_alone": [
+    0.025,
+    0.125,
+    0.1,
+    0.425,
+    0.075,
+    0.1,
+    0.1,
+    0.1,
+    0.05,
+    0.075,
+    0.025
+   ],
+   "own_gain": -0.06078609079122543,
+   "other_gain": -0.08056383579969406,
+   "last_in_run_corr": 0.24744133113055164
+  },
+  {
+   "prompt": 64,
+   "continuation": 64,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.10681818181818181,
+    0.10747760534286499,
+    5.7727272727272725
+   ],
+   "last_in": [
+    0.125,
+    0.11649660766124725,
+    5.706818181818182
+   ],
+   "last_in_one_run": [
+    0.12045454545454545,
+    0.11244280636310577,
+    5.6886363636363635
+   ],
+   "alone_shuffled": 0.14772727272727273,
+   "per_author_alone": [
+    0.1,
+    0.05,
+    0.15,
+    0.425,
+    0.05,
+    0.0,
+    0.05,
+    0.1,
+    0.075,
+    0.175,
+    0.0
+   ],
+   "own_gain": -0.06085338443517685,
+   "other_gain": -0.07599122077226639,
+   "last_in_run_corr": 0.2575812982147653
+  },
+  {
+   "prompt": 64,
+   "continuation": 128,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.14772727272727273,
+    0.13860081136226654,
+    5.697727272727272
+   ],
+   "last_in": [
+    0.12727272727272726,
+    0.11253339052200317,
+    5.825
+   ],
+   "last_in_one_run": [
+    0.12727272727272726,
+    0.10769501328468323,
+    5.75
+   ],
+   "alone_shuffled": 0.14772727272727273,
+   "per_author_alone": [
+    0.2,
+    0.1,
+    0.1,
+    0.525,
+    0.05,
+    0.0,
+    0.0,
+    0.225,
+    0.15,
+    0.25,
+    0.025
+   ],
+   "own_gain": -0.058043401688337326,
+   "other_gain": -0.07324830442667007,
+   "alone_prompt_hidden": [
+    0.16136363636363638,
+    0.14821144938468933,
+    5.345454545454546
+   ],
+   "last_in_run_corr": 0.3183564955738589
+  },
+  {
+   "prompt": 64,
+   "continuation": 32,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.09318181818181819,
+    0.1076049879193306,
+    6.072727272727272
+   ],
+   "last_in": [
+    0.11818181818181818,
+    0.10708729922771454,
+    5.872727272727273
+   ],
+   "last_in_one_run": [
+    0.11136363636363636,
+    0.10601303726434708,
+    5.7681818181818185
+   ],
+   "alone_shuffled": 0.11136363636363636,
+   "per_author_alone": [
+    0.15,
+    0.125,
+    0.025,
+    0.525,
+    0.05,
+    0.0,
+    0.0,
+    0.075,
+    0.0,
+    0.05,
+    0.025
+   ],
+   "own_gain": -0.09786123037338257,
+   "other_gain": -0.11307211965322495,
+   "last_in_run_corr": 0.25536468258468054
+  },
+  {
+   "prompt": 64,
+   "continuation": 64,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.10909090909090909,
+    0.12063352763652802,
+    5.8113636363636365
+   ],
+   "last_in": [
+    0.11363636363636363,
+    0.11726196855306625,
+    5.877272727272727
+   ],
+   "last_in_one_run": [
+    0.1409090909090909,
+    0.11852086335420609,
+    5.718181818181818
+   ],
+   "alone_shuffled": 0.09772727272727273,
+   "per_author_alone": [
+    0.225,
+    0.125,
+    0.025,
+    0.55,
+    0.05,
+    0.025,
+    0.025,
+    0.05,
+    0.025,
+    0.1,
+    0.0
+   ],
+   "own_gain": -0.0966821163892746,
+   "other_gain": -0.11559417098760605,
+   "last_in_run_corr": 0.23739594570955666
+  },
+  {
+   "prompt": 64,
+   "continuation": 128,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.12727272727272726,
+    0.13446252048015594,
+    5.822727272727272
+   ],
+   "last_in": [
+    0.12272727272727273,
+    0.12070673704147339,
+    5.720454545454546
+   ],
+   "last_in_one_run": [
+    0.13636363636363635,
+    0.11674487590789795,
+    5.745454545454545
+   ],
+   "alone_shuffled": 0.10909090909090909,
+   "per_author_alone": [
+    0.225,
+    0.075,
+    0.075,
+    0.65,
+    0.0,
+    0.0,
+    0.0,
+    0.025,
+    0.125,
+    0.225,
+    0.0
+   ],
+   "own_gain": -0.09464471787214279,
+   "other_gain": -0.11381246894598007,
+   "alone_prompt_hidden": [
+    0.12272727272727273,
+    0.13002757728099823,
+    5.484090909090909
+   ],
+   "last_in_run_corr": 0.2673217917149633
+  },
+  {
+   "prompt": 128,
+   "continuation": 32,
+   "source": "real text",
+   "alone": [
+    0.47045454545454546,
+    0.366117000579834,
+    2.8863636363636367
+   ],
+   "last_in": [
+    0.2909090909090909,
+    0.2342827022075653,
+    4.238636363636363
+   ],
+   "last_in_one_run": [
+    0.2681818181818182,
+    0.18989376723766327,
+    4.672727272727273
+   ],
+   "alone_shuffled": 0.07272727272727272,
+   "per_author_alone": [
+    0.625,
+    0.35,
+    0.475,
+    0.675,
+    0.475,
+    0.625,
+    0.425,
+    0.3,
+    0.5,
+    0.45,
+    0.275
+   ],
+   "own_gain": 0.1206551268696785,
+   "other_gain": -0.1021265760064125,
+   "last_in_run_corr": 0.15735610129829974
+  },
+  {
+   "prompt": 128,
+   "continuation": 64,
+   "source": "real text",
+   "alone": [
+    0.6022727272727273,
+    0.528768002986908,
+    2.215909090909091
+   ],
+   "last_in": [
+    0.37727272727272726,
+    0.28715065121650696,
+    3.6159090909090907
+   ],
+   "last_in_one_run": [
+    0.3386363636363636,
+    0.24435976147651672,
+    4.013636363636364
+   ],
+   "alone_shuffled": 0.05909090909090909,
+   "per_author_alone": [
+    0.75,
+    0.45,
+    0.575,
+    0.85,
+    0.625,
+    0.775,
+    0.525,
+    0.425,
+    0.6,
+    0.625,
+    0.425
+   ],
+   "own_gain": 0.12388940900564194,
+   "other_gain": -0.10591808706521988,
+   "last_in_run_corr": 0.21024380813235274
+  },
+  {
+   "prompt": 128,
+   "continuation": 128,
+   "source": "real text",
+   "alone": [
+    0.7545454545454545,
+    0.671953558921814,
+    1.7113636363636364
+   ],
+   "last_in": [
+    0.5204545454545455,
+    0.37658143043518066,
+    2.9
+   ],
+   "last_in_one_run": [
+    0.46136363636363636,
+    0.3249770402908325,
+    3.168181818181818
+   ],
+   "alone_shuffled": 0.03636363636363636,
+   "per_author_alone": [
+    0.875,
+    0.6,
+    0.775,
+    1.0,
+    0.825,
+    0.925,
+    0.675,
+    0.525,
+    0.8,
+    0.85,
+    0.45
+   ],
+   "own_gain": 0.11863686889410019,
+   "other_gain": -0.10464580357074738,
+   "alone_prompt_hidden": [
+    0.7477272727272727,
+    0.6688379645347595,
+    1.6954545454545453
+   ],
+   "last_in_run_corr": 0.25423505272946684
+  },
+  {
+   "prompt": 128,
+   "continuation": 32,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.11818181818181818,
+    0.12198850512504578,
+    5.709090909090909
+   ],
+   "last_in": [
+    0.15,
+    0.12845991551876068,
+    5.652272727272727
+   ],
+   "last_in_one_run": [
+    0.15,
+    0.13447734713554382,
+    5.4772727272727275
+   ],
+   "alone_shuffled": 0.075,
+   "per_author_alone": [
+    0.15,
+    0.0,
+    0.1,
+    0.425,
+    0.025,
+    0.1,
+    0.05,
+    0.2,
+    0.125,
+    0.1,
+    0.025
+   ],
+   "own_gain": -0.049664583057165146,
+   "other_gain": -0.08301302790641785,
+   "last_in_run_corr": 0.3272038784616848
+  },
+  {
+   "prompt": 128,
+   "continuation": 64,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.13636363636363635,
+    0.14047719538211823,
+    5.706818181818182
+   ],
+   "last_in": [
+    0.16818181818181818,
+    0.14273680746555328,
+    5.595454545454546
+   ],
+   "last_in_one_run": [
+    0.17272727272727273,
+    0.14646317064762115,
+    5.3931818181818185
+   ],
+   "alone_shuffled": 0.1,
+   "per_author_alone": [
+    0.2,
+    0.05,
+    0.25,
+    0.5,
+    0.025,
+    0.025,
+    0.075,
+    0.125,
+    0.1,
+    0.15,
+    0.0
+   ],
+   "own_gain": -0.055267538875341415,
+   "other_gain": -0.0810665488243103,
+   "last_in_run_corr": 0.2967729656784649
+  },
+  {
+   "prompt": 128,
+   "continuation": 128,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.13863636363636364,
+    0.15229429304599762,
+    5.513636363636364
+   ],
+   "last_in": [
+    0.1590909090909091,
+    0.1278831958770752,
+    5.706818181818182
+   ],
+   "last_in_one_run": [
+    0.15227272727272728,
+    0.12339762598276138,
+    5.390909090909091
+   ],
+   "alone_shuffled": 0.10227272727272728,
+   "per_author_alone": [
+    0.175,
+    0.05,
+    0.225,
+    0.6,
+    0.025,
+    0.025,
+    0.05,
+    0.125,
+    0.075,
+    0.15,
+    0.025
+   ],
+   "own_gain": -0.05921882390975952,
+   "other_gain": -0.07917463779449463,
+   "alone_prompt_hidden": [
+    0.15,
+    0.1638752818107605,
+    5.177272727272728
+   ],
+   "last_in_run_corr": 0.3185627560652237
+  },
+  {
+   "prompt": 128,
+   "continuation": 32,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.12045454545454545,
+    0.10180123895406723,
+    5.8522727272727275
+   ],
+   "last_in": [
+    0.1318181818181818,
+    0.10666172951459885,
+    5.888636363636364
+   ],
+   "last_in_one_run": [
+    0.12954545454545455,
+    0.1026756763458252,
+    5.879545454545455
+   ],
+   "alone_shuffled": 0.09545454545454546,
+   "per_author_alone": [
+    0.025,
+    0.05,
+    0.1,
+    0.4,
+    0.05,
+    0.025,
+    0.15,
+    0.1,
+    0.225,
+    0.125,
+    0.075
+   ],
+   "own_gain": -0.09542546421289444,
+   "other_gain": -0.10802102088928223,
+   "last_in_run_corr": 0.20659161770363876
+  },
+  {
+   "prompt": 128,
+   "continuation": 64,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.15,
+    0.1404535323381424,
+    5.4363636363636365
+   ],
+   "last_in": [
+    0.16590909090909092,
+    0.11827100813388824,
+    5.665909090909091
+   ],
+   "last_in_one_run": [
+    0.16363636363636364,
+    0.11427439749240875,
+    5.572727272727272
+   ],
+   "alone_shuffled": 0.1159090909090909,
+   "per_author_alone": [
+    0.1,
+    0.175,
+    0.15,
+    0.55,
+    0.025,
+    0.05,
+    0.125,
+    0.025,
+    0.225,
+    0.175,
+    0.05
+   ],
+   "own_gain": -0.09045570343732834,
+   "other_gain": -0.11135993897914886,
+   "last_in_run_corr": 0.2828086859739978
+  },
+  {
+   "prompt": 128,
+   "continuation": 128,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.13636363636363635,
+    0.13465705513954163,
+    5.513636363636364
+   ],
+   "last_in": [
+    0.12954545454545455,
+    0.11019764840602875,
+    5.6
+   ],
+   "last_in_one_run": [
+    0.1409090909090909,
+    0.12207389622926712,
+    5.415909090909091
+   ],
+   "alone_shuffled": 0.10681818181818181,
+   "per_author_alone": [
+    0.075,
+    0.15,
+    0.05,
+    0.55,
+    0.0,
+    0.025,
+    0.05,
+    0.075,
+    0.225,
+    0.275,
+    0.025
+   ],
+   "own_gain": -0.09172433614730835,
+   "other_gain": -0.11181634664535522,
+   "alone_prompt_hidden": [
+    0.16818181818181818,
+    0.1706160008907318,
+    5.222727272727273
+   ],
+   "last_in_run_corr": 0.2648689514446324
+  },
+  {
+   "prompt": 192,
+   "continuation": 32,
+   "source": "real text",
+   "alone": [
+    0.44545454545454544,
+    0.3643062710762024,
+    2.8363636363636364
+   ],
+   "last_in": [
+    0.2863636363636364,
+    0.2133128046989441,
+    4.231818181818182
+   ],
+   "last_in_one_run": [
+    0.25681818181818183,
+    0.19647091627120972,
+    4.525
+   ],
+   "alone_shuffled": 0.07954545454545454,
+   "per_author_alone": [
+    0.4,
+    0.375,
+    0.3,
+    0.65,
+    0.5,
+    0.725,
+    0.525,
+    0.325,
+    0.325,
+    0.425,
+    0.35
+   ],
+   "own_gain": 0.1127055436372757,
+   "other_gain": -0.10078225284814835,
+   "last_in_run_corr": 0.15110043764543482
+  },
+  {
+   "prompt": 192,
+   "continuation": 64,
+   "source": "real text",
+   "alone": [
+    0.6045454545454545,
+    0.5290557742118835,
+    2.2113636363636364
+   ],
+   "last_in": [
+    0.3931818181818182,
+    0.2761453092098236,
+    3.6568181818181817
+   ],
+   "last_in_one_run": [
+    0.3386363636363636,
+    0.25161629915237427,
+    3.875
+   ],
+   "alone_shuffled": 0.03409090909090909,
+   "per_author_alone": [
+    0.675,
+    0.425,
+    0.5,
+    0.825,
+    0.725,
+    0.8,
+    0.7,
+    0.475,
+    0.55,
+    0.65,
+    0.325
+   ],
+   "own_gain": 0.11338433623313904,
+   "other_gain": -0.10337354242801666,
+   "alone_prompt_hidden": [
+    0.6272727272727273,
+    0.5151190161705017,
+    2.2272727272727275
+   ],
+   "last_in_run_corr": 0.20407449383834778
+  },
+  {
+   "prompt": 192,
+   "continuation": 32,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.1409090909090909,
+    0.1409093737602234,
+    5.6022727272727275
+   ],
+   "last_in": [
+    0.12727272727272726,
+    0.10039450973272324,
+    6.136363636363637
+   ],
+   "last_in_one_run": [
+    0.10681818181818181,
+    0.09671366959810257,
+    6.1068181818181815
+   ],
+   "alone_shuffled": 0.09772727272727273,
+   "per_author_alone": [
+    0.125,
+    0.175,
+    0.15,
+    0.325,
+    0.1,
+    0.1,
+    0.1,
+    0.025,
+    0.175,
+    0.225,
+    0.05
+   ],
+   "own_gain": -0.04107397422194481,
+   "other_gain": -0.08036836981773376,
+   "last_in_run_corr": 0.2594029525230671
+  },
+  {
+   "prompt": 192,
+   "continuation": 64,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.14545454545454545,
+    0.14319433271884918,
+    5.3136363636363635
+   ],
+   "last_in": [
+    0.15454545454545454,
+    0.11262430250644684,
+    5.863636363636363
+   ],
+   "last_in_one_run": [
+    0.1340909090909091,
+    0.1051531732082367,
+    5.870454545454545
+   ],
+   "alone_shuffled": 0.1340909090909091,
+   "per_author_alone": [
+    0.225,
+    0.175,
+    0.15,
+    0.35,
+    0.0,
+    0.1,
+    0.1,
+    0.15,
+    0.175,
+    0.15,
+    0.025
+   ],
+   "own_gain": -0.042712897062301636,
+   "other_gain": -0.0784122571349144,
+   "alone_prompt_hidden": [
+    0.17045454545454544,
+    0.15685252845287323,
+    4.906818181818181
+   ],
+   "last_in_run_corr": 0.2713748112790304
+  },
+  {
+   "prompt": 192,
+   "continuation": 32,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.11363636363636363,
+    0.11242791265249252,
+    5.754545454545455
+   ],
+   "last_in": [
+    0.13863636363636364,
+    0.11907414346933365,
+    5.6886363636363635
+   ],
+   "last_in_one_run": [
+    0.125,
+    0.11245021969079971,
+    5.8
+   ],
+   "alone_shuffled": 0.09772727272727273,
+   "per_author_alone": [
+    0.15,
+    0.175,
+    0.05,
+    0.375,
+    0.075,
+    0.0,
+    0.15,
+    0.1,
+    0.1,
+    0.075,
+    0.0
+   ],
+   "own_gain": -0.09424391388893127,
+   "other_gain": -0.11045806109905243,
+   "last_in_run_corr": 0.19326901813750785
+  },
+  {
+   "prompt": 192,
+   "continuation": 64,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.10454545454545454,
+    0.12166588753461838,
+    5.7704545454545455
+   ],
+   "last_in": [
+    0.16136363636363638,
+    0.12741881608963013,
+    5.525
+   ],
+   "last_in_one_run": [
+    0.12954545454545455,
+    0.10745388269424438,
+    5.679545454545455
+   ],
+   "alone_shuffled": 0.09772727272727273,
+   "per_author_alone": [
+    0.1,
+    0.15,
+    0.075,
+    0.425,
+    0.0,
+    0.0,
+    0.075,
+    0.125,
+    0.1,
+    0.1,
+    0.0
+   ],
+   "own_gain": -0.09979530423879623,
+   "other_gain": -0.11145173013210297,
+   "alone_prompt_hidden": [
+    0.15681818181818183,
+    0.1509535163640976,
+    5.263636363636364
+   ],
+   "last_in_run_corr": 0.16923591891537368
+  }
+ ],
+ "samples": [
+  "[austen, prompt 32, generated, T=0.7] ', my sister! You, who had seen a' >>> ' narrative on your head so long, Mr. Hanton? I felt that she had out of it had he to be as wonted to see yourself, for I could n'",
+  "[trollope, prompt 32, generated, T=0.7] 'e, sir,--cigar, sir?--ticket for' >>> \"th, in the fire!--God, you will look out of her frowns!--A present conscientious time is no good night. 'Twins here to your most\"",
+  "[whitman, prompt 32, generated, T=0.7] \" down.\\n\\nWashington's Monument Fe\" >>> 'atherstone with this hole, and London, where it was no matter on the carrier than itself was full of newspaper. I denied in his '",
+  "[doyle, prompt 32, generated, T=0.7] 'ndy and I shall be ready for any' >>> 'thing.\"\\n\\n\"They are so condemned,\" said Mr. Stryver, \"so that you are not so much of mine, and the whole subject was more likely '",
+  "[charlotte, prompt 32, generated, T=0.7] ' was passing round, giving his f' >>> 'ace, I would to the successor who was not going to? But I should be driven to many a strangerer on his place, and put it in the '",
+  "[emily, prompt 32, generated, T=0.7] 'ge. It was scarcely noon, and I ' >>> 'was still so eager to him. He made a consequence of his ideas--which he never had been the only that he had under disappointment'",
+  "[austen, prompt 32, generated, T=1.0] ', my sister! You, who had seen a' >>> \" whip, and thank you one with you, husband? And there's not a person to everything. Darnan, it's blunder-head; I'll be soon dead\"",
+  "[trollope, prompt 32, generated, T=1.0] 'e, sir,--cigar, sir?--ticket for' >>> ' me.--Well, his Northum dismiss mus--\"\\n\\nBecky, tell me, I wonder where his ideas hate where I hese temps still he may.\"\\n\\nSo I sh'",
+  "[whitman, prompt 32, generated, T=1.0] \" down.\\n\\nWashington's Monument Fe\" >>> \"rnand, was through Antiphobus's arms; which enough tones resulted to Benbow, and half-yell; the founder was the essence which se\"",
+  "[doyle, prompt 32, generated, T=1.0] 'ndy and I shall be ready for any' >>> ' thing, Tall scent whose suffering dance and tent, By tomorrows and men, being also doing with the day, to shut the rain while o'",
+  "[charlotte, prompt 32, generated, T=1.0] ' was passing round, giving his f' >>> 'ace to his eyes to tyrants; and Something proming what he had rather displent; but being all alone with empty. So he determined '",
+  "[emily, prompt 32, generated, T=1.0] 'ge. It was scarcely noon, and I ' >>> 'fell nothing much. Yet how it would do repel it upon me, and happen, with another distinguishing time--less so natural in her: b'",
+  "[austen, prompt 128, generated, T=0.7] 'kill me at once. Had I died, in what peculiar misery should I have left you, my nurse, my friend, my sister! You, who had seen a' >>> ' close to his face and had work in his way before I could get myself into housekeepers who for the day he had must hear the corr'",
+  "[trollope, prompt 128, generated, T=0.7] ' immediately that he was a stranger, and understood what he wanted. \"One shilling, sir,--thank ye, sir,--cigar, sir?--ticket for' >>> \"ty-five, and beggar to soldiers of promising to his mother, and she would scounder out of her mother's summoner would be forgott\"",
+  "[whitman, prompt 128, generated, T=0.7] \"ith the rifle, a half-ironical smile curving its phantom lips, Like one of Ossian's ghosts looks down.\\n\\nWashington's Monument Fe\" >>> 'rrara married this, and the archdeacon the head of the sun in the farms of the fragrance?\\n\\nThe feeling of his youth showed his c'",
+  "[doyle, prompt 128, generated, T=0.7] 'ng first endangered it. Are you strong enough to stand?\"\\n\\n \"Give me another mouthful of that brandy and I shall be ready for any' >>> ' more than to me: I shall never conjecture to your own house enough to be shown to me.\"\\n\\n \"Come, my good niege and humbler doubt'",
+  "[charlotte, prompt 128, generated, T=0.7] 'doubt not they had tried to keep him away, but he was come.\\n\\nThe girls stood in a semicircle; he was passing round, giving his f' >>> 'ather and telling him that they were sallied in the taste by a headache. Such as well as they were about the world again--and wh'",
+  "[emily, prompt 128, generated, T=0.7] 'th\\' hills; and a rough road,\" he answered.\\n\\nA sudden impulse seized me to visit Thrushcross Grange. It was scarcely noon, and I ' >>> 'relieved the town I spoke with a bright bold blue drops of the triumph of the towjust sunset, which ran down the light of the ce'",
+  "[austen, prompt 128, generated, T=1.0] 'kill me at once. Had I died, in what peculiar misery should I have left you, my nurse, my friend, my sister! You, who had seen a' >>> 'ny time done between the sun quickly hurled lands; then threw up his hand all the others without exertion, and to his weight-fac'",
+  "[trollope, prompt 128, generated, T=1.0] ' immediately that he was a stranger, and understood what he wanted. \"One shilling, sir,--thank ye, sir,--cigar, sir?--ticket for' >>> ' your so-lip?--A long young grey eyes was scarlow,--for in or must seat his gracious vileness.--Where do I am?\"\\n\\n\"To tell you fi'",
+  "[whitman, prompt 128, generated, T=1.0] \"ith the rifle, a half-ironical smile curving its phantom lips, Like one of Ossian's ghosts looks down.\\n\\nWashington's Monument Fe\" >>> \"rrark, resting the doctor's blind's blunders she cursed in the sutters of the gartery shore?\\n\\nIrish land at sunset, and I were t\"",
+  "[doyle, prompt 128, generated, T=1.0] 'ng first endangered it. Are you strong enough to stand?\"\\n\\n \"Give me another mouthful of that brandy and I shall be ready for any' >>> \"thing else o promise, Although I have doubted nothing but too, I took such as I hanged myself; and at an author's return To comp\"",
+  "[charlotte, prompt 128, generated, T=1.0] 'doubt not they had tried to keep him away, but he was come.\\n\\nThe girls stood in a semicircle; he was passing round, giving his f' >>> 'riend, already his senest return: he looked frequently afraid thus appeared only to him, and urging a less drop of rankham to hi'",
+  "[emily, prompt 128, generated, T=1.0] 'th\\' hills; and a rough road,\" he answered.\\n\\nA sudden impulse seized me to visit Thrushcross Grange. It was scarcely noon, and I ' >>> 'kept him. As he consented, He gave no illusion to distract me to exercise his instruction; but he might not feel a bitter creatu'"
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "config": {
+  "layers": 4,
+  "heads": 4,
+  "dim": 128,
+  "ctx": 64,
+  "params": 826112,
+  "steps": 500,
+  "base_steps": 10000,
+  "per_author": 40,
+  "loo_runs": 2,
+  "authors": [
+   "austen",
+   "dickens",
+   "trollope",
+   "shakespeare",
+   "whitman",
+   "twain",
+   "doyle",
+   "anne",
+   "charlotte",
+   "eliot",
+   "emily"
+  ],
+  "device": "mps"
+ },
+ "loss": {
+  "base_on_base_books": 1.4394245147705078,
+  "base_on_authors": 1.536559820175171,
+  "output_model_on_authors": 1.500084638595581
+ },
+ "seconds_per_fine_tune": 2.0430573550137607,
+ "chance": 0.09090909090909091,
+ "rows": [
+  {
+   "prompt": 32,
+   "continuation": 32,
+   "source": "real text",
+   "alone": [
+    0.425,
+    0.31909215450286865,
+    3.165909090909091
+   ],
+   "last_in": [
+    0.2318181818181818,
+    0.1691022366285324,
+    4.727272727272727
+   ],
+   "last_in_one_run": [
+    0.20454545454545456,
+    0.15113815665245056,
+    4.961363636363636
+   ],
+   "alone_shuffled": 0.05454545454545454,
+   "per_author_alone": [
+    0.325,
+    0.2,
+    0.3,
+    0.575,
+    0.7,
+    0.55,
+    0.5,
+    0.4,
+    0.35,
+    0.425,
+    0.35
+   ],
+   "own_gain": 0.1137847751379013,
+   "other_gain": -0.06112321466207504,
+   "alone_prompt_hidden": [
+    0.38181818181818183,
+    0.2967657148838043,
+    3.161363636363636
+   ],
+   "last_in_run_corr": 0.05359578380884621
+  },
+  {
+   "prompt": 32,
+   "continuation": 32,
+   "source": "generated, T=0.7",
+   "alone": [
+    0.08181818181818182,
+    0.08776422590017319,
+    5.9340909090909095
+   ],
+   "last_in": [
+    0.1159090909090909,
+    0.1093541830778122,
+    5.943181818181818
+   ],
+   "last_in_one_run": [
+    0.11363636363636363,
+    0.09290818870067596,
+    6.072727272727272
+   ],
+   "alone_shuffled": 0.075,
+   "per_author_alone": [
+    0.075,
+    0.1,
+    0.1,
+    0.1,
+    0.05,
+    0.0,
+    0.1,
+    0.15,
+    0.05,
+    0.125,
+    0.05
+   ],
+   "own_gain": -0.052920930087566376,
+   "other_gain": -0.053853511810302734,
+   "alone_prompt_hidden": [
+    0.08409090909090909,
+    0.08650048077106476,
+    6.040909090909091
+   ],
+   "last_in_run_corr": -0.10405146425087494
+  },
+  {
+   "prompt": 32,
+   "continuation": 32,
+   "source": "generated, T=1.0",
+   "alone": [
+    0.08863636363636364,
+    0.08681400120258331,
+    6.027272727272727
+   ],
+   "last_in": [
+    0.09090909090909091,
+    0.07996334135532379,
+    6.047727272727273
+   ],
+   "last_in_one_run": [
+    0.07727272727272727,
+    0.08066416531801224,
+    6.0181818181818185
+   ],
+   "alone_shuffled": 0.08409090909090909,
+   "per_author_alone": [
+    0.075,
+    0.05,
+    0.175,
+    0.125,
+    0.075,
+    0.025,
+    0.075,
+    0.15,
+    0.05,
+    0.15,
+    0.025
+   ],
+   "own_gain": -0.0740191787481308,
+   "other_gain": -0.07089360803365707,
+   "alone_prompt_hidden": [
+    0.1,
+    0.09474557638168335,
+    5.806818181818182
+   ],
+   "last_in_run_corr": 0.05437709636874954
+  }
+ ],
+ "samples": [
+  "[austen, prompt 32, generated, T=0.7] ' needless alarm of a lover.\\n\\nTwo' >>> ' saw be the night refloot, and t'",
+  "[trollope, prompt 32, generated, T=0.7] 'ires to rest feared and honoured' >>> ' to say nothing the dreadful inc'",
+  "[whitman, prompt 32, generated, T=0.7] 'ese days of order, ease, prosper' >>> 'ily on a doubt and there?\"\\n\\n\"You'",
+  "[doyle, prompt 32, generated, T=0.7] 'case. I stayed for the most part' >>> 'y of a led of courage with a lit'",
+  "[charlotte, prompt 32, generated, T=0.7] 'it not? A point worth considerin' >>> \"g, when I don't know the little \"",
+  "[emily, prompt 32, generated, T=0.7] 'aggravation of the constant torm' >>> ' the cheerful time bed some as t'",
+  "[austen, prompt 32, generated, T=1.0] ' needless alarm of a lover.\\n\\nTwo' >>> 'rd lord, Her voye. Persics and e'",
+  "[trollope, prompt 32, generated, T=1.0] 'ires to rest feared and honoured' >>> ' one of that he did his so dorse'",
+  "[whitman, prompt 32, generated, T=1.0] 'ese days of order, ease, prosper' >>> '. No conse? Wift ty, coming her '",
+  "[doyle, prompt 32, generated, T=1.0] 'case. I stayed for the most part' >>> 'y so could give merce. She givem'",
+  "[charlotte, prompt 32, generated, T=1.0] 'it not? A point worth considerin' >>> 'g talk me, you proceed to sit on'",
+  "[emily, prompt 32, generated, T=1.0] 'aggravation of the constant torm' >>> \"s' circumstance in ound is in th\""
+ ]
+}

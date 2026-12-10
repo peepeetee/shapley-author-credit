@@ -1,0 +1,151 @@
+{
+ "authors": [
+  "austen_a",
+  "austen_b",
+  "dickens",
+  "trollope",
+  "shakespeare",
+  "whitman",
+  "twain",
+  "doyle"
+ ],
+ "chance": 0.125,
+ "outputs": {
+  "shapley (seed-averaged)": {
+   "top_is_prompt_author": 0.18125000596046448,
+   "prompt_author_share": 0.15270393587518957
+  },
+  "exact Shapley, one seed": {
+   "top_is_prompt_author": {
+    "mean": 0.16041666517655054,
+    "ci": 0.017925441526395965
+   },
+   "prompt_author_share": {
+    "mean": 0.14968405791087824,
+    "ci": 0.010988158021918009
+   },
+   "per_output_misallocated": {
+    "mean": 0.23858271343795,
+    "ci": 0.00927156860038009
+   },
+   "revenue_misallocated": {
+    "mean": 0.07342701836344587,
+    "ci": 0.030429835126792825
+   }
+  },
+  "leave-one-out": {
+   "top_is_prompt_author": {
+    "mean": 0.13958333060145378,
+    "ci": 0.01642195211720501
+   },
+   "prompt_author_share": {
+    "mean": 0.13126523429274287,
+    "ci": 0.006541368951364354
+   },
+   "per_output_misallocated": {
+    "mean": 0.5774217171458266,
+    "ci": 0.015547671025252166
+   },
+   "revenue_misallocated": {
+    "mean": 0.42078754133409796,
+    "ci": 0.15958167905872786
+   }
+  },
+  "pay-by-volume": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.125,
+   "per_output_misallocated": 0.5595547371166838,
+   "revenue_misallocated": 0.15509603146286155
+  },
+  "equal split": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.125,
+   "per_output_misallocated": 0.5571013191443088,
+   "revenue_misallocated": 0.3478636360945859
+  },
+  "text similarity": {
+   "top_is_prompt_author": 0.11249999701976776,
+   "prompt_author_share": 0.12458328883875472,
+   "per_output_misallocated": 0.5465422054305267,
+   "revenue_misallocated": 0.3549556092812444
+  },
+  "influence functions": {
+   "top_is_prompt_author": 0.15625,
+   "prompt_author_share": 0.14464939194060086,
+   "per_output_misallocated": 0.6105508210978852,
+   "revenue_misallocated": 0.4225191005410414
+  },
+  "LoGra": {
+   "top_is_prompt_author": 0.08749999850988388,
+   "prompt_author_share": 0.10644372438309231,
+   "per_output_misallocated": 0.6361801758398696,
+   "revenue_misallocated": 0.3416847234190366
+  },
+  "leave-one-out (seed-averaged)": {
+   "top_is_prompt_author": 0.10625000298023224,
+   "prompt_author_share": 0.1337894923667844,
+   "per_output_misallocated": 0.4706270723657788,
+   "revenue_misallocated": 0.6002524296554188
+  }
+ },
+ "held_out_text": {
+  "shapley (seed-averaged)": {
+   "top_is_prompt_author": 1.0,
+   "prompt_author_share": 0.7304482751431114
+  },
+  "exact Shapley, one seed": {
+   "top_is_prompt_author": {
+    "mean": 1.0,
+    "ci": 0.0
+   },
+   "prompt_author_share": {
+    "mean": 0.7295279543438681,
+    "ci": 0.013736472728611301
+   },
+   "per_output_misallocated": {
+    "mean": 0.029901942758346456,
+    "ci": 0.004652753229633367
+   },
+   "revenue_misallocated": {
+    "mean": 0.042479333203660215,
+    "ci": 0.01029349405335669
+   }
+  },
+  "leave-one-out": {
+   "top_is_prompt_author": {
+    "mean": 0.8958333333333334,
+    "ci": 0.12899558192531246
+   },
+   "prompt_author_share": {
+    "mean": 0.5808575996472666,
+    "ci": 0.1067194629309141
+   },
+   "per_output_misallocated": {
+    "mean": 0.3045485138203393,
+    "ci": 0.05268733449377579
+   },
+   "revenue_misallocated": {
+    "mean": 0.3167056578256329,
+    "ci": 0.15763044074100857
+   }
+  },
+  "pay-by-volume": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.125,
+   "per_output_misallocated": 0.6707879275478907,
+   "revenue_misallocated": 0.4356199669115137
+  },
+  "equal split": {
+   "top_is_prompt_author": 0.125,
+   "prompt_author_share": 0.125,
+   "per_output_misallocated": 0.6609260263237468,
+   "revenue_misallocated": 0.27581965192836816
+  },
+  "leave-one-out (seed-averaged)": {
+   "top_is_prompt_author": 1.0,
+   "prompt_author_share": 0.6539409637573743,
+   "per_output_misallocated": 0.1795778458602731,
+   "revenue_misallocated": 0.12347826650218788
+  }
+ }
+}

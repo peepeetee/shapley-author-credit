@@ -1,0 +1,11 @@
+# book text and anything built from it
+books/
+data*.pt
+# training runs and model weights (large; see the README's GitHub Release section)
+runs/
+pilot/*/
+*.pt
+!results/**/*.pt
+__pycache__/
+*.pyc
+figures/

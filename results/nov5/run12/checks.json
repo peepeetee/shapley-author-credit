@@ -1,0 +1,155 @@
+{
+ "authors": [
+  "austen_a",
+  "austen_b",
+  "dickens",
+  "trollope",
+  "shakespeare",
+  "whitman",
+  "twain",
+  "doyle",
+  "anne",
+  "charlotte",
+  "eliot",
+  "emily"
+ ],
+ "chance": 0.08333333333333333,
+ "outputs": {
+  "shapley (seed-averaged)": {
+   "top_is_prompt_author": 0.11249999701976776,
+   "prompt_author_share": 0.08962254006435903
+  },
+  "exact Shapley, one seed": {
+   "top_is_prompt_author": {
+    "mean": 0.09027777736385663,
+    "ci": 0.012266214213770126
+   },
+   "prompt_author_share": {
+    "mean": 0.08362222623104193,
+    "ci": 0.0051025897187496096
+   },
+   "per_output_misallocated": {
+    "mean": 0.244558130549292,
+    "ci": 0.0050822239308277554
+   },
+   "revenue_misallocated": {
+    "mean": 0.09157459850023937,
+    "ci": 0.022114628467801482
+   }
+  },
+  "leave-one-out": {
+   "top_is_prompt_author": {
+    "mean": 0.08194444328546524,
+    "ci": 0.022583931610261877
+   },
+   "prompt_author_share": {
+    "mean": 0.08261325838739249,
+    "ci": 0.005832792326767672
+   },
+   "per_output_misallocated": {
+    "mean": 0.6373657505578593,
+    "ci": 0.012611697502414951
+   },
+   "revenue_misallocated": {
+    "mean": 0.565383531884087,
+    "ci": 0.21616513689434966
+   }
+  },
+  "pay-by-volume": {
+   "top_is_prompt_author": 0.0833333358168602,
+   "prompt_author_share": 0.08333333333333333,
+   "per_output_misallocated": 0.565564672954671,
+   "revenue_misallocated": 0.2571287213820963
+  },
+  "equal split": {
+   "top_is_prompt_author": 0.0833333283662796,
+   "prompt_author_share": 0.08333333333333331,
+   "per_output_misallocated": 0.559167961002616,
+   "revenue_misallocated": 0.2728918589608041
+  },
+  "text similarity": {
+   "top_is_prompt_author": 0.06666667014360428,
+   "prompt_author_share": 0.08380420584359809,
+   "per_output_misallocated": 0.5482530983252898,
+   "revenue_misallocated": 0.271763267608348
+  },
+  "influence functions": {
+   "top_is_prompt_author": 0.0833333358168602,
+   "prompt_author_share": 0.08349088087957922,
+   "per_output_misallocated": 0.6676338335528844,
+   "revenue_misallocated": 0.4911432453800125
+  },
+  "LoGra": {
+   "top_is_prompt_author": 0.10000000149011612,
+   "prompt_author_share": 0.08746262523007378,
+   "per_output_misallocated": 0.6616016894012685,
+   "revenue_misallocated": 0.4236713235063742
+  },
+  "leave-one-out (seed-averaged)": {
+   "top_is_prompt_author": 0.0833333358168602,
+   "prompt_author_share": 0.08118604874153561,
+   "per_output_misallocated": 0.5699900352998013,
+   "revenue_misallocated": 0.33133423787041144
+  }
+ },
+ "held_out_text": {
+  "shapley (seed-averaged)": {
+   "top_is_prompt_author": 1.0,
+   "prompt_author_share": 0.6560629868146995
+  },
+  "exact Shapley, one seed": {
+   "top_is_prompt_author": {
+    "mean": 1.0,
+    "ci": 0.0
+   },
+   "prompt_author_share": {
+    "mean": 0.6535499428701248,
+    "ci": 0.008313437228666124
+   },
+   "per_output_misallocated": {
+    "mean": 0.04261103732349583,
+    "ci": 0.0039165706556432405
+   },
+   "revenue_misallocated": {
+    "mean": 0.03240970391734418,
+    "ci": 0.004612592136947205
+   }
+  },
+  "leave-one-out": {
+   "top_is_prompt_author": {
+    "mean": 0.694444457689921,
+    "ci": 0.04516785514387994
+   },
+   "prompt_author_share": {
+    "mean": 0.42694483849448456,
+    "ci": 0.04655253462502426
+   },
+   "per_output_misallocated": {
+    "mean": 0.44144063017077867,
+    "ci": 0.030127618494907412
+   },
+   "revenue_misallocated": {
+    "mean": 0.415033641570228,
+    "ci": 0.18681019917736885
+   }
+  },
+  "pay-by-volume": {
+   "top_is_prompt_author": 0.0833333358168602,
+   "prompt_author_share": 0.08333333333333333,
+   "per_output_misallocated": 0.6467663919880223,
+   "revenue_misallocated": 0.3543891647827703
+  },
+  "equal split": {
+   "top_is_prompt_author": 0.083333320915699,
+   "prompt_author_share": 0.08333333333333333,
+   "per_output_misallocated": 0.6446201864529052,
+   "revenue_misallocated": 0.3000720250380332
+  },
+  "leave-one-out (seed-averaged)": {
+   "top_is_prompt_author": 1.0,
+   "prompt_author_share": 0.5774261275166718,
+   "per_output_misallocated": 0.2543180464110299,
+   "revenue_misallocated": 0.25122549568999525
+  }
+ }
+}

@@ -1,0 +1,110 @@
+run12: 12 authors, 6 seeds, base 10,000 steps, temperature 0.7, --at-once 16 (the laptop (RTX 5060), Nov 2, 2026)
+Copied from the laptop's report of run12\analysis.txt and the hypotheses.py printout.
+
+Training times
+base model: 62 s
+seed 0: 4095 coalitions in 3155 s
+seed 1: 4095 coalitions in 3154 s
+seed 2: 4095 coalitions in 3159 s
+seed 3: 4095 coalitions in 3157 s
+seed 4: 4095 coalitions in 3159 s
+seed 5: 4095 coalitions in 3158 s
+(an earlier attempt at seed 0 with --at-once 32 ran 3 h 52 min without finishing and was stopped)
+
+==== run12\analysis.txt ====
+12 authors, 240 outputs, 6 seeds
+
+author           Shapley share     leave-one-out     pay-by-volume  Monte Carlo (33    text similarity  influence functi             LoGra
+austen_a         0.060 +/- 0.051      0.056 (x0.92)      0.068 (x1.13)      0.072 (x1.19)      0.083 (x1.38)      0.166 (x2.75)      0.144 (x2.39)
+austen_b         0.092 +/- 0.018      0.120 (x1.28)      0.071 (x0.75)      0.114 (x1.22)      0.083 (x0.89)      0.079 (x0.84)      0.236 (x2.52)
+dickens          0.131 +/- 0.025      0.020 (x0.15)      0.089 (x0.67)      0.000 (x0.00)      0.085 (x0.64)      0.109 (x0.83)      0.116 (x0.88)
+trollope         0.121 +/- 0.009      0.000 (x0.00)      0.075 (x0.62)      0.143 (x1.18)      0.085 (x0.70)      0.196 (x1.61)      0.277 (x2.28)
+shakespeare      0.159 +/- 0.030      0.345 (x2.18)      0.271 (x1.71)      0.168 (x1.06)      0.078 (x0.49)      0.000 (x0.00)      0.000 (x0.00)
+whitman          0.000 +/- 0.000      0.022 (xinf)      0.035 (xinf)      0.000 (xnan)      0.083 (xinf)      0.043 (xinf)      0.000 (xnan)
+twain            0.000 +/- 0.000      0.032 (xinf)      0.049 (xinf)      0.129 (xinf)      0.084 (xinf)      0.000 (xnan)      0.012 (xinf)
+doyle            0.090 +/- 0.029      0.087 (x0.95)      0.045 (x0.49)      0.092 (x1.00)      0.085 (x0.92)      0.000 (x0.00)      0.000 (x0.00)
+anne             0.115 +/- 0.033      0.166 (x1.44)      0.066 (x0.58)      0.000 (x0.00)      0.083 (x0.72)      0.000 (x0.00)      0.000 (x0.00)
+charlotte        0.086 +/- 0.020      0.000 (x0.00)      0.107 (x1.22)      0.184 (x2.09)      0.084 (x0.96)      0.000 (x0.00)      0.046 (x0.52)
+eliot            0.138 +/- 0.018      0.152 (x1.09)      0.090 (x0.65)      0.098 (x0.71)      0.084 (x0.61)      0.406 (x2.93)      0.169 (x1.22)
+emily            0.007 +/- 0.012      0.000 (xnan)      0.033 (xinf)      0.000 (xnan)      0.083 (xinf)      0.000 (xnan)      0.000 (xnan)
+
+method                       misallocated  top author
+leave-one-out                       0.331        0.28
+pay-by-volume                       0.257         nan
+Monte Carlo (33 models)             0.288        0.33
+text similarity                     0.272        0.19
+influence functions                 0.491        0.19
+LoGra                               0.424        0.17
+equal split                         0.273         nan
+
+Monte Carlo Shapley error by budget (leave-one-out: 0.331 at 13 models)
+      13 models  0.462
+      26 models  0.431
+      39 models  0.447
+      65 models  0.439
+     130 models  0.358
+     325 models  0.230
+    4095 models  0.034
+
+Overlap: gain on each author's held-out text (columns) from fine-tuning on one author (rows)
+              austen_a  austen_b   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+austen_a         0.134     0.047    -0.044    -0.008    -0.146    -0.153    -0.099    -0.056    -0.015    -0.066    -0.040    -0.057
+austen_b         0.056     0.153    -0.035    -0.004    -0.125    -0.145    -0.108    -0.041     0.003    -0.060    -0.011    -0.033
+dickens         -0.021    -0.005     0.087    -0.011    -0.083    -0.083     0.034    -0.018     0.005    -0.023    -0.022     0.006
+trollope        -0.005     0.007    -0.013     0.143    -0.077    -0.129    -0.068    -0.033    -0.016    -0.048    -0.009    -0.040
+shakespeare     -0.101    -0.110    -0.084    -0.077     0.165    -0.039    -0.103    -0.114    -0.118    -0.105    -0.112    -0.096
+whitman         -0.161    -0.182    -0.162    -0.159    -0.002     0.155    -0.207    -0.182    -0.193    -0.156    -0.178    -0.178
+twain           -0.097    -0.075    -0.055    -0.083    -0.119    -0.126     0.224    -0.079    -0.075    -0.081    -0.078    -0.061
+doyle           -0.049    -0.036    -0.020    -0.001    -0.097    -0.109    -0.046     0.113    -0.021    -0.056    -0.036    -0.034
+anne             0.022     0.032    -0.010    -0.001    -0.066    -0.071     0.004    -0.036     0.103    -0.020    -0.009     0.026
+charlotte        0.024     0.003     0.003     0.001    -0.057    -0.031    -0.013    -0.036     0.019     0.092    -0.010     0.031
+eliot            0.003     0.009     0.007     0.011    -0.091    -0.093    -0.032    -0.032    -0.006    -0.034     0.167    -0.021
+emily           -0.038     0.010    -0.036    -0.032    -0.094    -0.092     0.019    -0.067     0.024    -0.041    -0.035     0.164
+LoGra on held-out text vs leave-one-out retraining on it: correlation 0.38
+Second utility (held-out text): Shapley shares differ from the outputs' by 0.271 of revenue
+
+austen: Shapley credit 1.448 as two pseudo-authors, 1.750 pooled
+
+==== hypotheses.py printout ====
+12 authors, 240 outputs, 6 seeds; wrote run12\results.json
+
+method                                misallocated        top author
+pay-by-volume                                0.257
+equal split                                  0.273
+text similarity                              0.272             0.192
+influence functions                          0.491             0.192
+LoGra                                        0.424             0.171
+leave-one-out (seed-averaged)                0.331             0.283
+leave-one-out                      0.565 +/- 0.216   0.178 +/- 0.016
+exact Shapley, one seed            0.092 +/- 0.022   0.615 +/- 0.016
+random split                                 0.447
+
+H1: leave-one-out share / Shapley share, by group
+  pseudo-authors       Shapley 0.154  leave-one-out 0.241  ratio 1.56 +/- 1.31
+  Victorian cluster    Shapley 0.392  leave-one-out 0.187  ratio 0.48 +/- 0.52
+  Brontes              Shapley 0.203  leave-one-out 0.162  ratio 0.80 +/- 0.81
+  distinct styles      Shapley 0.250  leave-one-out 0.410  ratio 1.64 +/- 0.93
+  rank correlation, overlap vs leave-one-out's over-credit: 0.03
+
+H2: misallocated against leave-one-out / against Shapley
+  influence functions  0.672 / 0.491
+  LoGra                0.641 / 0.424
+
+H3: leave-one-out 0.565 at 13 models; Monte Carlo by budget:
+      13 models  0.512 +/- 0.023
+      26 models  0.504 +/- 0.023
+      39 models  0.483 +/- 0.025
+      52 models  0.470 +/- 0.018
+      78 models  0.440 +/- 0.013
+     104 models  0.408 +/- 0.018
+     156 models  0.359 +/- 0.022
+     260 models  0.296 +/- 0.020
+     520 models  0.218 +/- 0.019
+    4095 models  0.120 +/- 0.017
+  smallest budget where Monte Carlo beats leave-one-out on average: 13
+
+Pooling austen: split 1.448, pooled 1.750, difference 0.302 +/- 0.454
+
+Notes from the laptop check:
+- Play formatting in 4 of 36 samples ("[_Exeun", "WAN. Ben,", "FORED. But", "COLLOR. There"); "harpoon" in an Austen continuation (Moby Dick is a base book).
+- Overlap rows for austen_a..shakespeare and doyle match run8b to 3 decimals: same base model and likely the same random windows for one-author coalitions, so those coalitions are not an independent replication of run8b.

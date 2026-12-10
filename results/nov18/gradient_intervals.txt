@@ -1,0 +1,8 @@
+model 0: 76 s
+model 1: 75 s
+model 2: 77 s
+model 3: 78 s
+model 4: 78 s
+influence functions    misallocated 0.326 +/- 0.022  (per model: 0.339, 0.323, 0.335, 0.297, 0.338)
+LoGra                  misallocated 0.306 +/- 0.027  (per model: 0.294, 0.327, 0.302, 0.278, 0.328)
+TRAK, 1 model          misallocated 0.317 +/- 0.029  (per model: 0.305, 0.305, 0.293, 0.346, 0.337)

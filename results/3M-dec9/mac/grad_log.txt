@@ -1,0 +1,30 @@
+2026-12-09 17:52:01 runs/3M-ctx256-11a-v2: 11 authors, 352 held-out windows of 257, 2755584 parameters, 6 threads, torch 2.9.1; md5 full.pt 22d0dd058ef2268a1102d930b13651df, data 6784f99d94b2e6e7301d59d425b63d9c, this script 88c769870c31f41bc4750c4a6e3e0813; already done: nothing
+2026-12-09 17:52:01 done: text similarity in 0 s
+2026-12-09 17:52:11 done: LoGra in 10 s
+2026-12-09 17:52:17 runs/3M-ctx256-11a-v2: 11 authors, 352 held-out windows of 257, 2755584 parameters, 6 threads, torch 2.9.1; md5 full.pt 22d0dd058ef2268a1102d930b13651df, data 6784f99d94b2e6e7301d59d425b63d9c, this script 88c769870c31f41bc4750c4a6e3e0813; already done: ['text similarity', 'LoGra']
+2026-12-09 17:52:17 TRAK code: nov18/nov5/trak.py, md5 1c2fe427fd97362f1214c3ebf86de96b
+2026-12-09 18:11:35 done: TRAK, 1 model in 1158 s
+2026-12-09 18:11:35 influence functions, full: 255 training windows, 16 at once, authors already solved: []
+2026-12-09 18:25:10 influence functions, full: austen solved, 100 products, relative residual 1.7e-06, 815 s so far
+2026-12-09 18:38:48 influence functions, full: dickens solved, 100 products, relative residual 1.6e-06, 1633 s so far
+2026-12-09 18:52:22 influence functions, full: trollope solved, 100 products, relative residual 1.5e-06, 2447 s so far
+2026-12-09 19:06:00 influence functions, full: shakespeare solved, 100 products, relative residual 1.2e-06, 3264 s so far
+2026-12-09 19:31:46 influence functions, full: whitman solved, 100 products, relative residual 2.1e-06, 4811 s so far
+2026-12-09 19:46:12 influence functions, full: twain solved, 100 products, relative residual 1.4e-06, 5676 s so far
+2026-12-09 20:08:15 influence functions, full: doyle solved, 100 products, relative residual 1.8e-06, 7000 s so far
+2026-12-09 20:22:05 influence functions, full: anne solved, 100 products, relative residual 1.7e-06, 7830 s so far
+2026-12-09 20:35:48 influence functions, full: charlotte solved, 100 products, relative residual 1.6e-06, 8652 s so far
+2026-12-09 20:58:13 influence functions, full: eliot solved, 100 products, relative residual 1.4e-06, 9998 s so far
+2026-12-09 21:11:56 influence functions, full: emily solved, 100 products, relative residual 1.8e-06, 10821 s so far
+2026-12-09 21:12:07 done: influence functions in 10832 s
+2026-12-09 21:20:04 done: 8 more all-author models, 500 steps each, in 477 s
+2026-12-09 21:20:15 done: LoGra, model 0 in 11 s
+2026-12-09 21:20:26 done: LoGra, model 1 in 11 s
+2026-12-09 21:20:37 done: LoGra, model 2 in 11 s
+2026-12-09 21:20:47 done: LoGra, model 3 in 11 s
+2026-12-09 21:20:58 done: LoGra, model 4 in 11 s
+2026-12-09 21:21:08 done: LoGra, model 5 in 11 s
+2026-12-09 21:21:19 done: LoGra, model 6 in 11 s
+2026-12-09 21:21:30 done: LoGra, model 7 in 11 s
+2026-12-09 21:48:04 done: TRAK features, model 0 in 1594 s
+2026-12-09 21:48:04 done: TRAK, 1 model, model 0 in 0 s

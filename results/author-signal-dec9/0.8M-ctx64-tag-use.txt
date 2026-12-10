@@ -1,0 +1,12 @@
+Does the all-author model learn to use an author tag? 0.8M model, 64 context. Ran in the cloud container (CPU) Dec 9, 2026, 3:19 to 3:24 AM ET.
+Script: code/pilot/tag_use.py, with the base model of the tag test (0.8M-ctx64-tags.txt), steps 500,2000,6000.
+The all-author model is fine-tuned with a six-character author tag at the start of every window. Each held-out window is
+then scored after its own author's tag and after each of the other ten tags. This is the run's own output.
+
+model 4 layers, 128 dims, context 64; 440 held-out windows of 58 characters; chance 0.091
+  500 fine-tune steps (22 s): right tag minus wrong tags +0.0043 nats/char (standard error 0.0006); the right tag is the best of 11 for 0.166 of windows; loss after the right tag 1.544
+      by author: aust +0.002 dick +0.002 trol +0.001 shak +0.016 whit +0.011 twai +0.002 doyl +0.001 anne +0.004 char +0.004 elio +0.002 emil +0.002
+ 2000 fine-tune steps (71 s): right tag minus wrong tags +0.0130 nats/char (standard error 0.0012); the right tag is the best of 11 for 0.200 of windows; loss after the right tag 1.518
+      by author: aust +0.007 dick +0.009 trol +0.007 shak +0.028 whit +0.041 twai +0.007 doyl +0.012 anne +0.011 char +0.004 elio +0.008 emil +0.008
+ 6000 fine-tune steps (202 s): right tag minus wrong tags +0.0259 nats/char (standard error 0.0018); the right tag is the best of 11 for 0.305 of windows; loss after the right tag 1.480
+      by author: aust +0.021 dick +0.015 trol +0.015 shak +0.053 whit +0.076 twai +0.020 doyl +0.025 anne +0.016 char +0.014 elio +0.018 emil +0.013

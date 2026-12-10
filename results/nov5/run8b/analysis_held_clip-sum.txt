@@ -1,0 +1,36 @@
+8 authors, 8 outputs (held-out text), 6 seeds; wrote run8b\results_held_clip-sum.json
+
+method                                misallocated        top author
+pay-by-volume                                0.208                  
+equal split                                  0.096                  
+text similarity                              0.098             0.750
+influence functions                          0.111             0.500
+LoGra                                        0.137             0.125
+leave-one-out (seed-averaged)                0.090             1.000
+leave-one-out                      0.117 +/- 0.040   0.896 +/- 0.129
+exact Shapley, one seed            0.014 +/- 0.006   1.000 +/- 0.000
+random split                                 0.358                  
+
+H1: leave-one-out share / Shapley share, by group
+  pseudo-authors       Shapley 0.264  leave-one-out 0.269  ratio 1.02 +/- 0.19
+  Victorian cluster    Shapley 0.236  leave-one-out 0.215  ratio 0.91 +/- 0.19
+  distinct styles      Shapley 0.500  leave-one-out 0.515  ratio 1.03 +/- 0.14
+  rank correlation, overlap vs leave-one-out's over-credit: -0.05
+
+H2: misallocated against leave-one-out / against Shapley
+  influence functions  0.062 / 0.111
+  LoGra                0.093 / 0.137
+
+H3: leave-one-out 0.117 at 9 models; Monte Carlo by budget:
+       9 models  0.243 +/- 0.023
+      18 models  0.193 +/- 0.018
+      27 models  0.163 +/- 0.008
+      36 models  0.140 +/- 0.006
+      54 models  0.113 +/- 0.006
+      72 models  0.095 +/- 0.007
+     108 models  0.072 +/- 0.006
+     180 models  0.047 +/- 0.003
+     255 models  0.022 +/- 0.004
+  smallest budget where Monte Carlo beats leave-one-out on average: 54
+
+Pooling austen: split 0.274, pooled 0.252, difference -0.022 +/- 0.007

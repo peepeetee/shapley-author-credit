@@ -1,0 +1,313 @@
+######## run12x: 200 fresh LOO runs, 12 players, 12 texts, truth from 11 runs
+
+== run12x, total netting: equal split 0.2954
+   k  models    mean    2.5%   97.5%  beats equal
+   1      13  0.4417   0.217   0.862          21%
+   2      26  0.3978   0.194   0.805          30%
+   3      39  0.3737   0.181   0.724          37%
+   4      52  0.3527   0.180   0.701          42%
+   5      65  0.3408   0.179   0.647          45%
+   6      78  0.3328   0.173   0.647          48%
+   8     104  0.3171   0.176   0.606          54%
+  10     130  0.3080   0.176   0.566          55%
+  12     156  0.2991   0.176   0.541          59%
+  15     195  0.2930   0.178   0.520          61%
+  20     260  0.2820   0.180   0.478          66%
+  30     390  0.2703   0.186   0.421          73%
+  40     520  0.2610   0.189   0.380          80%
+  50     650  0.2571   0.194   0.355          84%
+  75     975  0.2521   0.203   0.327          91%
+ 100    1300  0.2489   0.209   0.300          97%
+ 150    1950  0.2463   0.222   0.274         100%
+ 200    2600  0.2458   0.246   0.246         100%
+CURVE_JSON {"run": "run12x", "netting": "total", "equal": 0.2954, "players": 12, "curve": {"1": 0.4417, "2": 0.3978, "3": 0.3737, "4": 0.3527, "5": 0.3408, "6": 0.3328, "8": 0.3171, "10": 0.308, "12": 0.2991, "15": 0.293, "20": 0.282, "30": 0.2703, "40": 0.261, "50": 0.2571, "75": 0.2521, "100": 0.2489, "150": 0.2463, "200": 0.2458}}
+all 200 runs averaged: misallocated 0.2458; bootstrap 95% 0.210 to 0.301; below the equal split in 96% of resamples
+two disjoint halves of 100 runs each differ by 0.0969 (95% 0.052 to 0.169)
+all-run LOO gives a text's own player the most credit for 11 of 12 texts (truth: 12)
+player         truth     LOO  95% lo  95% hi   ratio
+austen_a       0.054   0.081   0.061   0.100    1.49
+austen_b       0.121   0.179   0.156   0.213    1.48
+dickens        0.101   0.031   0.007   0.050    0.31
+trollope       0.095   0.114   0.096   0.132    1.20
+shakespeare    0.000   0.000   0.000   0.000       -
+whitman        0.000   0.033   0.008   0.053       -
+twain          0.017   0.065   0.046   0.083    3.89
+doyle          0.050   0.042   0.019   0.061    0.84
+anne           0.125   0.063   0.044   0.080    0.50
+charlotte      0.161   0.070   0.052   0.087    0.44
+eliot          0.178   0.238   0.208   0.283    1.34
+emily          0.098   0.082   0.063   0.100    0.84
+group ratios (LOO share / Shapley share), bootstrap 95%:
+  Austen halves    Shapley 0.175  LOO 0.260  ratio 1.48  (1.33 to 1.68)
+  Victorian        Shapley 0.373  LOO 0.383  ratio 1.03  (0.94 to 1.14)
+  Brontes          Shapley 0.385  LOO 0.216  ratio 0.56  (0.47 to 0.63)
+  distinct         Shapley 0.067  LOO 0.141  ratio 2.10  (1.41 to 2.62)
+mean LOO credit in standard errors: austen_a +5.6, austen_b +15.0, dickens +2.5, trollope +8.2, shakespeare -10.4, whitman +2.4, twain +4.9, doyle +3.1, anne +4.8, charlotte +5.3, eliot +17.3, emily +5.9
+
+== run12x, per-text netting: equal split 0.0837
+   k  models    mean    2.5%   97.5%  beats equal
+   1      13  0.1734   0.105   0.254           1%
+   2      26  0.1572   0.093   0.228           1%
+   3      39  0.1477   0.086   0.211           2%
+   4      52  0.1420   0.089   0.201           2%
+   5      65  0.1373   0.083   0.194           3%
+   6      78  0.1341   0.084   0.188           3%
+   8     104  0.1302   0.083   0.183           3%
+  10     130  0.1279   0.082   0.177           3%
+  12     156  0.1257   0.082   0.172           3%
+  15     195  0.1231   0.080   0.168           4%
+  20     260  0.1203   0.080   0.163           4%
+  30     390  0.1167   0.080   0.155           4%
+  40     520  0.1146   0.080   0.150           4%
+  50     650  0.1135   0.083   0.146           3%
+  75     975  0.1095   0.082   0.137           3%
+ 100    1300  0.1078   0.083   0.132           3%
+ 150    1950  0.1053   0.090   0.120           0%
+ 200    2600  0.1033   0.103   0.103           0%
+CURVE_JSON {"run": "run12x", "netting": "per-text", "equal": 0.0837, "players": 12, "curve": {"1": 0.1734, "2": 0.1572, "3": 0.1477, "4": 0.142, "5": 0.1373, "6": 0.1341, "8": 0.1302, "10": 0.1279, "12": 0.1257, "15": 0.1231, "20": 0.1203, "30": 0.1167, "40": 0.1146, "50": 0.1135, "75": 0.1095, "100": 0.1078, "150": 0.1053, "200": 0.1033}}
+all 200 runs averaged: misallocated 0.1033; bootstrap 95% 0.085 to 0.131; below the equal split in 2% of resamples
+two disjoint halves of 100 runs each differ by 0.0676 (95% 0.040 to 0.099)
+all-run LOO gives a text's own player the most credit for 11 of 12 texts (truth: 12)
+player         truth     LOO  95% lo  95% hi   ratio
+austen_a       0.066   0.078   0.064   0.090    1.19
+austen_b       0.093   0.123   0.108   0.137    1.32
+dickens        0.087   0.059   0.046   0.077    0.68
+trollope       0.080   0.095   0.081   0.108    1.19
+shakespeare    0.092   0.121   0.115   0.124    1.31
+whitman        0.066   0.042   0.035   0.049    0.64
+twain          0.057   0.073   0.063   0.088    1.29
+doyle          0.077   0.066   0.050   0.085    0.86
+anne           0.087   0.074   0.055   0.095    0.85
+charlotte      0.124   0.102   0.078   0.119    0.82
+eliot          0.100   0.096   0.085   0.108    0.95
+emily          0.071   0.070   0.055   0.088    0.98
+group ratios (LOO share / Shapley share), bootstrap 95%:
+  Austen halves    Shapley 0.159  LOO 0.202  ratio 1.27  (1.13 to 1.37)
+  Victorian        Shapley 0.268  LOO 0.250  ratio 0.94  (0.85 to 1.03)
+  Brontes          Shapley 0.282  LOO 0.245  ratio 0.87  (0.77 to 0.96)
+  distinct         Shapley 0.291  LOO 0.302  ratio 1.04  (0.98 to 1.11)
+
+######## rundup: 100 fresh LOO runs, 8 players, 8 texts, truth from 6 runs
+
+== rundup, total netting: equal split 0.3438
+   k  models    mean    2.5%   97.5%  beats equal
+   1       9  0.4168   0.161   0.734          34%
+   2      18  0.3772   0.169   0.755          49%
+   3      27  0.3534   0.163   0.681          57%
+   4      36  0.3331   0.163   0.673          64%
+   5      45  0.3219   0.161   0.658          68%
+   6      54  0.3136   0.163   0.599          72%
+   8      72  0.2993   0.165   0.552          77%
+  10      90  0.2902   0.175   0.512          81%
+  12     108  0.2846   0.178   0.464          84%
+  15     135  0.2779   0.183   0.433          88%
+  20     180  0.2717   0.192   0.387          92%
+  30     270  0.2665   0.207   0.349          97%
+  40     360  0.2637   0.214   0.328          99%
+  50     450  0.2625   0.222   0.311         100%
+  75     675  0.2611   0.237   0.288         100%
+ 100     900  0.2605   0.261   0.261         100%
+CURVE_JSON {"run": "rundup", "netting": "total", "equal": 0.3438, "players": 8, "curve": {"1": 0.4168, "2": 0.3772, "3": 0.3534, "4": 0.3331, "5": 0.3219, "6": 0.3136, "8": 0.2993, "10": 0.2902, "12": 0.2846, "15": 0.2779, "20": 0.2717, "30": 0.2665, "40": 0.2637, "50": 0.2625, "75": 0.2611, "100": 0.2605}}
+all 100 runs averaged: misallocated 0.2605; bootstrap 95% 0.221 to 0.312; below the equal split in 100% of resamples
+two disjoint halves of 50 runs each differ by 0.0942 (95% 0.040 to 0.171)
+all-run LOO gives a text's own player the most credit for 7 of 8 texts (truth: 7)
+player         truth     LOO  95% lo  95% hi   ratio
+austen_a       0.082   0.153   0.126   0.180    1.86
+dickens        0.145   0.073   0.039   0.102    0.50
+trollope       0.245   0.280   0.240   0.341    1.15
+shakespeare    0.000   0.000   0.000   0.000       -
+whitman        0.000   0.078   0.035   0.111       -
+twain          0.074   0.150   0.123   0.178    2.04
+doyle          0.236   0.124   0.090   0.153    0.52
+doyle_copy     0.218   0.142   0.112   0.171    0.65
+group ratios (LOO share / Shapley share), bootstrap 95%:
+  Doyle pair       Shapley 0.454  LOO 0.265  ratio 0.58  (0.49 to 0.67)
+  Victorian        Shapley 0.390  LOO 0.353  ratio 0.91  (0.81 to 1.04)
+  other distinct   Shapley 0.074  LOO 0.228  ratio 3.09  (2.42 to 3.64)
+mean LOO credit in standard errors: austen_a +6.9, dickens +3.5, trollope +15.2, shakespeare -4.7, whitman +3.2, twain +7.1, doyle +5.0, doyle_copy +6.1
+
+== rundup, per-text netting: equal split 0.0609
+   k  models    mean    2.5%   97.5%  beats equal
+   1       9  0.1512   0.076   0.227           1%
+   2      18  0.1298   0.066   0.209           1%
+   3      27  0.1157   0.058   0.184           3%
+   4      36  0.1056   0.054   0.168           5%
+   5      45  0.0994   0.051   0.155           7%
+   6      54  0.0951   0.048   0.148           8%
+   8      72  0.0891   0.047   0.135          10%
+  10      90  0.0845   0.045   0.129          14%
+  12     108  0.0820   0.044   0.123          16%
+  15     135  0.0786   0.043   0.118          18%
+  20     180  0.0745   0.043   0.109          22%
+  30     270  0.0718   0.044   0.101          24%
+  40     360  0.0699   0.046   0.096          25%
+  50     450  0.0693   0.047   0.092          23%
+  75     675  0.0691   0.054   0.084          14%
+ 100     900  0.0700   0.070   0.070           0%
+CURVE_JSON {"run": "rundup", "netting": "per-text", "equal": 0.0609, "players": 8, "curve": {"1": 0.1512, "2": 0.1298, "3": 0.1157, "4": 0.1056, "5": 0.0994, "6": 0.0951, "8": 0.0891, "10": 0.0845, "12": 0.082, "15": 0.0786, "20": 0.0745, "30": 0.0718, "40": 0.0699, "50": 0.0693, "75": 0.0691, "100": 0.07}}
+all 100 runs averaged: misallocated 0.0700; bootstrap 95% 0.047 to 0.092; below the equal split in 23% of resamples
+two disjoint halves of 50 runs each differ by 0.0515 (95% 0.025 to 0.086)
+all-run LOO gives a text's own player the most credit for 7 of 8 texts (truth: 7)
+player         truth     LOO  95% lo  95% hi   ratio
+austen_a       0.107   0.131   0.109   0.151    1.22
+dickens        0.115   0.095   0.073   0.122    0.83
+trollope       0.145   0.161   0.146   0.173    1.11
+shakespeare    0.140   0.161   0.154   0.166    1.15
+whitman        0.110   0.090   0.081   0.104    0.82
+twain          0.107   0.117   0.101   0.130    1.09
+doyle          0.142   0.120   0.102   0.140    0.85
+doyle_copy     0.134   0.125   0.109   0.146    0.94
+group ratios (LOO share / Shapley share), bootstrap 95%:
+  Doyle pair       Shapley 0.276  LOO 0.245  ratio 0.89  (0.79 to 1.00)
+  Victorian        Shapley 0.260  LOO 0.256  ratio 0.99  (0.88 to 1.09)
+  other distinct   Shapley 0.357  LOO 0.368  ratio 1.03  (0.98 to 1.08)
+
+######## run8b: 100 fresh LOO runs, 8 players, 8 texts, truth from 6 runs
+
+== run8b, total netting: equal split 0.2758
+   k  models    mean    2.5%   97.5%  beats equal
+   1       9  0.3822   0.148   0.783          31%
+   2      18  0.3196   0.139   0.672          46%
+   3      27  0.2804   0.126   0.569          58%
+   4      36  0.2600   0.116   0.530          65%
+   5      45  0.2455   0.112   0.458          71%
+   6      54  0.2324   0.108   0.443          76%
+   8      72  0.2176   0.110   0.398          83%
+  10      90  0.2084   0.110   0.360          87%
+  12     108  0.1994   0.106   0.327          91%
+  15     135  0.1898   0.108   0.305          94%
+  20     180  0.1831   0.112   0.275          98%
+  30     270  0.1742   0.122   0.236         100%
+  40     360  0.1710   0.128   0.220         100%
+  50     450  0.1687   0.132   0.211         100%
+  75     675  0.1666   0.145   0.189         100%
+ 100     900  0.1664   0.166   0.166         100%
+CURVE_JSON {"run": "run8b", "netting": "total", "equal": 0.2758, "players": 8, "curve": {"1": 0.3822, "2": 0.3196, "3": 0.2804, "4": 0.26, "5": 0.2455, "6": 0.2324, "8": 0.2176, "10": 0.2084, "12": 0.1994, "15": 0.1898, "20": 0.1831, "30": 0.1742, "40": 0.171, "50": 0.1687, "75": 0.1666, "100": 0.1664}}
+all 100 runs averaged: misallocated 0.1664; bootstrap 95% 0.132 to 0.208; below the equal split in 100% of resamples
+two disjoint halves of 50 runs each differ by 0.0870 (95% 0.039 to 0.148)
+all-run LOO gives a text's own player the most credit for 8 of 8 texts (truth: 8)
+player         truth     LOO  95% lo  95% hi   ratio
+austen_a       0.137   0.158   0.130   0.186    1.15
+austen_b       0.217   0.254   0.224   0.293    1.17
+dickens        0.208   0.095   0.065   0.123    0.46
+trollope       0.214   0.197   0.168   0.232    0.92
+shakespeare    0.000   0.000   0.000   0.000       -
+whitman        0.000   0.056   0.016   0.088       -
+twain          0.113   0.165   0.138   0.194    1.46
+doyle          0.111   0.074   0.041   0.099    0.66
+group ratios (LOO share / Shapley share), bootstrap 95%:
+  Austen halves    Shapley 0.354  LOO 0.412  ratio 1.16  (1.06 to 1.29)
+  Victorian        Shapley 0.422  LOO 0.293  ratio 0.69  (0.61 to 0.78)
+  distinct         Shapley 0.224  LOO 0.295  ratio 1.32  (1.07 to 1.51)
+mean LOO credit in standard errors: austen_a +7.3, austen_b +13.8, dickens +4.7, trollope +11.0, shakespeare -6.0, whitman +2.5, twain +8.0, doyle +3.9
+
+== run8b, per-text netting: equal split 0.0531
+   k  models    mean    2.5%   97.5%  beats equal
+   1       9  0.1433   0.082   0.231           0%
+   2      18  0.1216   0.061   0.184           1%
+   3      27  0.1139   0.061   0.171           1%
+   4      36  0.1088   0.058   0.162           2%
+   5      45  0.1050   0.057   0.155           2%
+   6      54  0.1024   0.058   0.152           2%
+   8      72  0.0988   0.057   0.143           1%
+  10      90  0.0960   0.056   0.139           2%
+  12     108  0.0934   0.056   0.135           1%
+  15     135  0.0907   0.056   0.128           2%
+  20     180  0.0878   0.055   0.122           1%
+  30     270  0.0837   0.055   0.113           2%
+  40     360  0.0814   0.056   0.107           1%
+  50     450  0.0798   0.058   0.101           1%
+  75     675  0.0788   0.066   0.092           0%
+ 100     900  0.0789   0.079   0.079           0%
+CURVE_JSON {"run": "run8b", "netting": "per-text", "equal": 0.0531, "players": 8, "curve": {"1": 0.1433, "2": 0.1216, "3": 0.1139, "4": 0.1088, "5": 0.105, "6": 0.1024, "8": 0.0988, "10": 0.096, "12": 0.0934, "15": 0.0907, "20": 0.0878, "30": 0.0837, "40": 0.0814, "50": 0.0798, "75": 0.0788, "100": 0.0789}}
+all 100 runs averaged: misallocated 0.0789; bootstrap 95% 0.058 to 0.101; below the equal split in 1% of resamples
+two disjoint halves of 50 runs each differ by 0.0459 (95% 0.020 to 0.076)
+all-run LOO gives a text's own player the most credit for 8 of 8 texts (truth: 8)
+player         truth     LOO  95% lo  95% hi   ratio
+austen_a       0.115   0.132   0.114   0.146    1.14
+austen_b       0.141   0.155   0.140   0.171    1.10
+dickens        0.141   0.114   0.095   0.136    0.81
+trollope       0.140   0.147   0.129   0.159    1.05
+shakespeare    0.132   0.170   0.163   0.174    1.29
+whitman        0.118   0.080   0.069   0.086    0.68
+twain          0.102   0.105   0.091   0.122    1.03
+doyle          0.111   0.097   0.082   0.120    0.87
+group ratios (LOO share / Shapley share), bootstrap 95%:
+  Austen halves    Shapley 0.257  LOO 0.287  ratio 1.12  (1.03 to 1.20)
+  Victorian        Shapley 0.280  LOO 0.261  ratio 0.93  (0.84 to 1.01)
+  distinct         Shapley 0.463  LOO 0.452  ratio 0.98  (0.93 to 1.03)
+
+######## run8c: 100 fresh LOO runs, 8 players, 8 texts, truth from 6 runs
+
+== run8c, total netting: equal split 0.2883
+   k  models    mean    2.5%   97.5%  beats equal
+   1       9  0.3711   0.171   0.788          35%
+   2      18  0.3139   0.139   0.693          53%
+   3      27  0.2866   0.130   0.585          60%
+   4      36  0.2597   0.125   0.483          70%
+   5      45  0.2458   0.128   0.426          76%
+   6      54  0.2363   0.127   0.409          81%
+   8      72  0.2259   0.130   0.368          86%
+  10      90  0.2156   0.125   0.334          91%
+  12     108  0.2118   0.130   0.323          93%
+  15     135  0.2064   0.133   0.302          96%
+  20     180  0.2026   0.139   0.281          98%
+  30     270  0.1985   0.149   0.254         100%
+  40     360  0.1956   0.153   0.242         100%
+  50     450  0.1951   0.161   0.233         100%
+  75     675  0.1949   0.175   0.216         100%
+ 100     900  0.1947   0.195   0.195         100%
+CURVE_JSON {"run": "run8c", "netting": "total", "equal": 0.2883, "players": 8, "curve": {"1": 0.3711, "2": 0.3139, "3": 0.2866, "4": 0.2597, "5": 0.2458, "6": 0.2363, "8": 0.2259, "10": 0.2156, "12": 0.2118, "15": 0.2064, "20": 0.2026, "30": 0.1985, "40": 0.1956, "50": 0.1951, "75": 0.1949, "100": 0.1947}}
+all 100 runs averaged: misallocated 0.1947; bootstrap 95% 0.161 to 0.232; below the equal split in 100% of resamples
+two disjoint halves of 50 runs each differ by 0.0741 (95% 0.032 to 0.128)
+all-run LOO gives a text's own player the most credit for 8 of 8 texts (truth: 8)
+player         truth     LOO  95% lo  95% hi   ratio
+austen_a       0.128   0.161   0.137   0.185    1.26
+austen_b       0.209   0.245   0.221   0.273    1.17
+dickens        0.208   0.082   0.056   0.104    0.39
+trollope       0.242   0.197   0.170   0.228    0.81
+shakespeare    0.000   0.000   0.000   0.000       -
+whitman        0.000   0.065   0.037   0.092       -
+twain          0.098   0.159   0.136   0.182    1.63
+doyle          0.114   0.091   0.062   0.116    0.80
+group ratios (LOO share / Shapley share), bootstrap 95%:
+  Austen halves    Shapley 0.337  LOO 0.405  ratio 1.20  (1.11 to 1.30)
+  Victorian        Shapley 0.451  LOO 0.279  ratio 0.62  (0.54 to 0.69)
+  distinct         Shapley 0.212  LOO 0.316  ratio 1.49  (1.30 to 1.66)
+mean LOO credit in standard errors: austen_a +9.2, austen_b +13.8, dickens +5.1, trollope +10.9, shakespeare -5.8, whitman +3.9, twain +9.2, doyle +5.1
+
+== run8c, per-text netting: equal split 0.0496
+   k  models    mean    2.5%   97.5%  beats equal
+   1       9  0.1411   0.079   0.224           0%
+   2      18  0.1247   0.068   0.189           0%
+   3      27  0.1181   0.066   0.178           0%
+   4      36  0.1146   0.064   0.172           0%
+   5      45  0.1125   0.064   0.166           0%
+   6      54  0.1110   0.065   0.161           0%
+   8      72  0.1078   0.066   0.156           0%
+  10      90  0.1060   0.066   0.152           0%
+  12     108  0.1045   0.067   0.147           0%
+  15     135  0.1017   0.067   0.143           0%
+  20     180  0.1002   0.069   0.136           0%
+  30     270  0.0983   0.069   0.130           0%
+  40     360  0.0965   0.071   0.124           0%
+  50     450  0.0961   0.074   0.120           0%
+  75     675  0.0954   0.081   0.110           0%
+ 100     900  0.0958   0.096   0.096           0%
+CURVE_JSON {"run": "run8c", "netting": "per-text", "equal": 0.0496, "players": 8, "curve": {"1": 0.1411, "2": 0.1247, "3": 0.1181, "4": 0.1146, "5": 0.1125, "6": 0.111, "8": 0.1078, "10": 0.106, "12": 0.1045, "15": 0.1017, "20": 0.1002, "30": 0.0983, "40": 0.0965, "50": 0.0961, "75": 0.0954, "100": 0.0958}}
+all 100 runs averaged: misallocated 0.0958; bootstrap 95% 0.074 to 0.120; below the equal split in 0% of resamples
+two disjoint halves of 50 runs each differ by 0.0478 (95% 0.023 to 0.075)
+all-run LOO gives a text's own player the most credit for 8 of 8 texts (truth: 8)
+player         truth     LOO  95% lo  95% hi   ratio
+austen_a       0.122   0.132   0.115   0.145    1.08
+austen_b       0.136   0.152   0.137   0.166    1.12
+dickens        0.134   0.095   0.081   0.117    0.71
+trollope       0.147   0.139   0.123   0.155    0.95
+shakespeare    0.133   0.176   0.168   0.181    1.32
+whitman        0.117   0.067   0.058   0.076    0.57
+twain          0.103   0.120   0.102   0.135    1.17
+doyle          0.109   0.118   0.097   0.141    1.09
+group ratios (LOO share / Shapley share), bootstrap 95%:
+  Austen halves    Shapley 0.258  LOO 0.285  ratio 1.10  (1.01 to 1.17)
+  Victorian        Shapley 0.280  LOO 0.234  ratio 0.84  (0.76 to 0.94)
+  distinct         Shapley 0.461  LOO 0.481  ratio 1.04  (0.99 to 1.10)

@@ -1,0 +1,44 @@
+runs/3M-ctx256-11a-v2: 11 authors, 352 held-out windows of 257, 2755584 parameters, 6 threads, torch 2.9.1; md5 full.pt 22d0dd058ef2268a1102d930b13651df, data 6784f99d94b2e6e7301d59d425b63d9c, this script 88c769870c31f41bc4750c4a6e3e0813; already done: nothing
+done: text similarity in 0 s
+done: LoGra in 10 s
+
+=== held-out text, methods without retraining; truth: exact Shapley on finished seed(s) [0]
+misallocated revenue (then: distance of the shares from averaged leave-one-out's over 50 fresh runs, from pay-by-volume's; texts whose own author is credited most)
+  equal split            0.274
+  pay-by-volume          0.287
+  leave-one-out, 50 runs 0.266
+  text similarity        0.268   (leave-one-out 0.177, volume 0.246; own author top for 11 of 11)
+  LoGra                  0.212   (leave-one-out 0.274, volume 0.126; own author top for 6 of 11)
+shares
+  exact Shapley          austen 0.097  dickens 0.133  trollope 0.112  shakespeare 0.080  whitman 0.000  twain 0.063  doyle 0.031  anne 0.070  charlotte 0.164  eliot 0.223  emily 0.028
+  leave-one-out          austen 0.086  dickens 0.057  trollope 0.094  shakespeare 0.120  whitman 0.074  twain 0.112  doyle 0.066  anne 0.030  charlotte 0.059  eliot 0.206  emily 0.096
+  pay-by-volume          austen 0.139  dickens 0.089  trollope 0.075  shakespeare 0.271  whitman 0.035  twain 0.049  doyle 0.045  anne 0.066  charlotte 0.107  eliot 0.090  emily 0.033
+  text similarity        austen 0.092  dickens 0.093  trollope 0.092  shakespeare 0.087  whitman 0.087  twain 0.090  doyle 0.092  anne 0.092  charlotte 0.092  eliot 0.092  emily 0.092
+  LoGra                  austen 0.161  dickens 0.104  trollope 0.091  shakespeare 0.151  whitman 0.032  twain 0.069  doyle 0.042  anne 0.083  charlotte 0.127  eliot 0.097  emily 0.044
+credit; rows: the author credited, columns: the author the text came from; each table scaled so that its largest entry is 1000
+  text similarity
+                  austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+  austen          +960.8    +917.4    +945.4    +735.3    +760.0    +855.3    +952.9    +924.9    +861.5    +955.6    +950.8
+  dickens         +918.1    +935.9    +948.7    +745.7    +785.3    +901.1    +957.4    +923.8    +873.7    +940.5    +977.9
+  trollope        +922.8    +927.0    +960.1    +736.2    +762.0    +866.0    +961.8    +910.2    +859.5    +952.2    +939.2
+  shakespeare     +843.3    +861.8    +868.6    +793.2    +756.1    +818.0    +891.9    +863.1    +816.2    +868.0    +879.2
+  whitman         +826.8    +859.6    +888.9    +743.4    +866.2    +841.9    +871.0    +838.4    +814.1    +853.6    +894.7
+  twain           +876.7    +903.1    +917.9    +732.9    +769.6    +952.2    +917.9    +884.1    +839.9    +903.8    +964.2
+  doyle           +901.2    +923.7    +945.0    +747.6    +774.5    +875.7    +982.0    +913.7    +868.5    +936.9    +944.6
+  anne            +936.2    +919.3    +934.7    +744.9    +772.4    +889.8    +941.7    +938.7    +869.3    +937.0    +986.0
+  charlotte       +929.9    +924.4    +942.3    +744.5    +779.0    +881.9    +952.2    +929.7    +887.4    +935.1    +981.3
+  eliot           +936.3    +922.6    +948.6    +732.4    +763.6    +860.1    +959.6    +917.9    +860.6    +969.7    +945.4
+  emily           +926.9    +928.2    +929.8    +736.5    +761.7    +881.0    +935.5    +930.4    +868.3    +930.3   +1000.0
+  LoGra
+                  austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+  austen          +602.9    +273.3    +296.0     +77.3     +23.6    +118.0    +159.0    +405.6    +159.5    +337.7    +204.3
+  dickens         +139.3    +224.4    +152.9     +63.7    +170.3    +238.1    +110.0    +190.5     +94.9    +215.0    +124.7
+  trollope        +211.0    +197.1    +149.9     +57.3     +37.3     +48.6    +128.0    +166.1    +133.8    +230.4    +146.7
+  shakespeare      +49.2     +95.0    +145.7   +1000.0    +209.5     +98.9    +170.5    +158.5    +272.3     +56.4    +250.2
+  whitman          +47.7      +9.9      -1.7     +75.5    +249.1      -3.2     +55.8     +18.4     +14.8     +23.8     +32.0
+  twain            +50.3     +81.3     +76.8     +59.1     +90.7    +382.0      +7.1     +75.0    +105.5    +108.2     +97.8
+  doyle            +84.3     +69.1    +109.5     -27.8     +34.9     -26.9    +176.9     +62.1     +62.0     +21.8    +128.4
+  anne            +200.3     +99.3    +105.5     +25.8     +52.6    +107.5     +53.6    +231.8     +87.2    +184.7    +226.6
+  charlotte        +42.7    +261.3    +253.6     +60.0     +85.7    +204.0    +166.9    +178.3    +424.3    +194.3    +238.0
+  eliot           +268.1    +106.1    +211.5     +96.0     -46.3     +42.3    +210.3    +165.9     +34.8    +338.5    +172.9
+  emily            +49.0     +61.4     +56.5     +38.7     +65.5    +122.5     +44.1     +75.5     +58.9     +27.2    +124.1

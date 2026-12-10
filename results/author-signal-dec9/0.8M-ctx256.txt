@@ -1,0 +1,111 @@
+Author-signal test, stage 0.8M-ctx256 (the old model size with the longer context). Ran on the MacBook (MPS) Dec 9, 2026, 2:15 to 2:29 AM ET, exit code 0.
+Script: code/pilot/signal_test.py. The base model was trained here for 20,000 steps.
+This is the run's own log, from the CONFIG line to the end.
+
+CONFIG layers=4 heads=4 dim=128 ctx=256 params=0.85M device=mps torch=2.9.1 authors=11 fine-tune steps=500 per-author=40
+  base step 2000: train loss 2.212 nats/char, 27 ms/step
+  base step 4000: train loss 1.599 nats/char, 27 ms/step
+  base step 6000: train loss 1.477 nats/char, 27 ms/step
+  base step 8000: train loss 1.393 nats/char, 27 ms/step
+  base step 10000: train loss 1.379 nats/char, 27 ms/step
+  base step 12000: train loss 1.340 nats/char, 27 ms/step
+  base step 14000: train loss 1.313 nats/char, 27 ms/step
+  base step 16000: train loss 1.306 nats/char, 27 ms/step
+  base step 18000: train loss 1.293 nats/char, 27 ms/step
+  base step 20000: train loss 1.298 nats/char, 27 ms/step
+base model: 20000 steps in 542 s
+base model loss (nats/char): 1.275 on its own training books, 1.384 on the authors' held-out text
+output model: fine-tuned in 16 s
+cached sampling matches the plain forward pass to within 1.53e-05
+  fine-tuned 11 models, 12 at once: 5.7 s per model
+  fine-tuned 12 models, 12 at once: 5.7 s per model
+  fine-tuned 12 models, 12 at once: 5.6 s per model
+output model loss on the authors' held-out text: 1.334 nats/char (base 1.384)
+  scored prompt length 32
+  scored prompt length 64
+  scored prompt length 128
+  scored prompt length 192
+
+RESULT layers=4 dim=128 ctx=256 params=0.85M steps=500: how often the prompt's author gets the most credit (chance 0.091); share = their share of credit
+prompt cont.  source             alone: names  share  rank   last-in: names  share   1 run  shifted labels
+    32    32  real text                 0.495  0.370  2.75            0.280  0.216   0.220           0.045
+    32    64  real text                 0.602  0.498  2.00            0.373  0.261   0.284           0.043
+    32   128  real text                 0.770  0.638  1.51            0.468  0.325   0.409           0.025
+    32    32  generated, T=0.7          0.123  0.106  5.86            0.095  0.094   0.095           0.102
+    32    64  generated, T=0.7          0.111  0.109  5.81            0.098  0.102   0.107           0.105
+    32   128  generated, T=0.7          0.125  0.127  5.77            0.109  0.103   0.116           0.105
+    32    32  generated, T=1.0          0.089  0.089  6.07            0.107  0.096   0.089           0.077
+    32    64  generated, T=1.0          0.100  0.094  5.92            0.114  0.111   0.111           0.093
+    32   128  generated, T=1.0          0.123  0.108  5.94            0.107  0.100   0.111           0.098
+    64    32  real text                 0.482  0.378  2.82            0.252  0.207   0.227           0.055
+    64    64  real text                 0.614  0.507  2.03            0.318  0.250   0.289           0.039
+    64   128  real text                 0.759  0.625  1.54            0.452  0.336   0.414           0.034
+    64    32  generated, T=0.7          0.098  0.105  5.80            0.111  0.102   0.107           0.109
+    64    64  generated, T=0.7          0.109  0.108  5.90            0.111  0.094   0.102           0.091
+    64   128  generated, T=0.7          0.114  0.124  5.75            0.102  0.094   0.107           0.100
+    64    32  generated, T=1.0          0.105  0.101  5.70            0.100  0.097   0.102           0.118
+    64    64  generated, T=1.0          0.114  0.112  5.76            0.109  0.103   0.095           0.100
+    64   128  generated, T=1.0          0.114  0.104  5.79            0.116  0.109   0.109           0.109
+   128    32  real text                 0.480  0.365  2.71            0.270  0.216   0.216           0.061
+   128    64  real text                 0.623  0.505  2.02            0.364  0.274   0.280           0.050
+   128   128  real text                 0.761  0.625  1.52            0.482  0.339   0.398           0.034
+   128    32  generated, T=0.7          0.116  0.107  5.72            0.109  0.097   0.098           0.086
+   128    64  generated, T=0.7          0.114  0.112  5.72            0.105  0.094   0.093           0.125
+   128   128  generated, T=0.7          0.114  0.111  5.79            0.109  0.115   0.125           0.102
+   128    32  generated, T=1.0          0.107  0.103  5.82            0.102  0.102   0.118           0.107
+   128    64  generated, T=1.0          0.100  0.109  5.76            0.125  0.108   0.109           0.125
+   128   128  generated, T=1.0          0.125  0.130  5.45            0.123  0.117   0.095           0.114
+   192    32  real text                 0.484  0.385  2.68            0.309  0.229   0.234           0.050
+   192    64  real text                 0.630  0.514  2.04            0.352  0.260   0.298           0.030
+   192    32  generated, T=0.7          0.098  0.106  5.61            0.102  0.111   0.120           0.089
+   192    64  generated, T=0.7          0.123  0.117  5.54            0.109  0.104   0.132           0.084
+   192    32  generated, T=1.0          0.098  0.105  5.65            0.093  0.109   0.109           0.111
+   192    64  generated, T=1.0          0.095  0.111  5.71            0.093  0.097   0.107           0.120
+
+With the prompt hidden from the scoring models (the continuation alone), alone-credit names the author:
+  prompt  32, continuation 128, real text          0.748
+  prompt  32, continuation 128, generated, T=0.7   0.118
+  prompt  32, continuation 128, generated, T=1.0   0.118
+  prompt  64, continuation 128, real text          0.748
+  prompt  64, continuation 128, generated, T=0.7   0.114
+  prompt  64, continuation 128, generated, T=1.0   0.123
+  prompt 128, continuation 128, real text          0.748
+  prompt 128, continuation 128, generated, T=0.7   0.109
+  prompt 128, continuation 128, generated, T=1.0   0.175
+  prompt 192, continuation  64, real text          0.634
+  prompt 192, continuation  64, generated, T=0.7   0.130
+  prompt 192, continuation  64, generated, T=1.0   0.118
+
+Per author (prompt and continuation of half the context), alone-credit naming rate:
+     austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+       0.82      0.60      0.65      0.85      0.95      0.90      0.85      0.53      0.80      0.72      0.70   real text
+       0.23      0.07      0.17      0.28      0.03      0.00      0.03      0.23      0.15      0.07      0.00   generated, T=0.7
+       0.12      0.10      0.07      0.47      0.03      0.03      0.07      0.12      0.20      0.10      0.05   generated, T=1.0
+
+Samples (prompt >>> continuation):
+  [austen, prompt 32, generated, T=0.7] ', my sister! You, who had seen a' >>> ' narrative on your hearts, and you come to be after the question, and grim hawn for your hands to give upon the same one--his ca'
+  [trollope, prompt 32, generated, T=0.7] 'e, sir,--cigar, sir?--ticket for' >>> ' the colnest of the dream:--\n\n"Who should thou, my lord, I worst the greatest dealing out of consciousness, that would not have '
+  [whitman, prompt 32, generated, T=0.7] " down.\n\nWashington's Monument Fe" >>> 'atherstaken, now to the colour was continually the once at her not a careless that it was a common of state consequence.\n\n"I hav'
+  [doyle, prompt 32, generated, T=0.7] 'ndy and I shall be ready for any' >>> "body's letter, and saw me, and yet I could give me to my face, my last words, or others, and stupidly clasped, I am not close ba"
+  [charlotte, prompt 32, generated, T=0.7] ' was passing round, giving his f' >>> 'ace, I would to do with him; it does not not carry?"\n\n"The second from the conference of the end of the sooth is guided as so st'
+  [emily, prompt 32, generated, T=0.7] 'ge. It was scarcely noon, and I ' >>> 'was great in excellent stort and fear; and not as to such energement of the perfection of both it. I did not know do at and my s'
+  [austen, prompt 32, generated, T=1.0] ', my sister! You, who had seen a' >>> " whip, and think I had a fast both husband and contents, and and elder Selbury. But you are it's blendering! I think that on his"
+  [trollope, prompt 32, generated, T=1.0] 'e, sir,--cigar, sir?--ticket for' >>> ' me. And it hath death, dissue and -here I will entroise. Around the cheered can soon attract here, and returned she with yell. '
+  [whitman, prompt 32, generated, T=1.0] " down.\n\nWashington's Monument Fe" >>> 'rnand, was through it her bloods in rude John."\n\nI cannot carently bright with our circles. Our fourteen thought so unterrupting'
+  [doyle, prompt 32, generated, T=1.0] 'ndy and I shall be ready for any' >>> ' being like windows, and suffer by day the woossong, stops threading to Miss Thatched to foudd the daughter supported in curious'
+  [charlotte, prompt 32, generated, T=1.0] ' was passing round, giving his f' >>> 'ace to his age by--questerkened, or any other surprise! He thinks, for his head hat--proper a little service, engaged How was th'
+  [emily, prompt 32, generated, T=1.0] 'ge. It was scarcely noon, and I ' >>> 'assure to the earth Hown will stay as cross, it is pursued by my duty.\n\nHe seems to buy me believed he looked up at him, and it '
+  [austen, prompt 128, generated, T=0.7] 'kill me at once. Had I died, in what peculiar misery should I have left you, my nurse, my friend, my sister! You, who had seen a' >>> ' close to his father, and I had constantly been expressing about himself though this fact if conference who had no proud of horr'
+  [trollope, prompt 128, generated, T=0.7] ' immediately that he was a stranger, and understood what he wanted. "One shilling, sir,--thank ye, sir,--cigar, sir?--ticket for' >>> ' still of notice. Old dead assert and my soul."\n\n"You might have been understood, my lord! And I thought my handsome orator when'
+  [whitman, prompt 128, generated, T=0.7] "ith the rifle, a half-ironical smile curving its phantom lips, Like one of Ossian's ghosts looks down.\n\nWashington's Monument Fe" >>> 'rrand made over it, The conduct of a careless life the sun on the other in the fraughter could be deeply changeled that he had b'
+  [doyle, prompt 128, generated, T=0.7] 'ng first endangered it. Are you strong enough to stand?"\n\n "Give me another mouthful of that brandy and I shall be ready for any' >>> ' other action or surround the proved and conversed of the soul of his looks rolled on his the others of his great permitted."\n\n"'
+  [charlotte, prompt 128, generated, T=0.7] 'doubt not they had tried to keep him away, but he was come.\n\nThe girls stood in a semicircle; he was passing round, giving his f' >>> "ather and tears becomes bear the will slight in the table by the charge of the chavalrymen's grace, and were were very night, an"
+  [emily, prompt 128, generated, T=0.7] 'th\' hills; and a rough road," he answered.\n\nA sudden impulse seized me to visit Thrushcross Grange. It was scarcely noon, and I ' >>> 'really was so struck them. He was ready to his definite mind and running to the burn of the house; and he placed that he was the'
+  [austen, prompt 128, generated, T=1.0] 'kill me at once. Had I died, in what peculiar misery should I have left you, my nurse, my friend, my sister! You, who had seen a' >>> 'ny time: I must not handsome quick up my wife, and then threw memays in a modern loaf, conscious eye breather who had not hear t'
+  [trollope, prompt 128, generated, T=1.0] ' immediately that he was a stranger, and understood what he wanted. "One shilling, sir,--thank ye, sir,--cigar, sir?--ticket for' >>> ' your so-_a haer_!"\n\n"So good sheets that scarlowed for such a musketated," replied the stogether.\n\n"It is not."\n\nTomma detected'
+  [whitman, prompt 128, generated, T=1.0] "ith the rifle, a half-ironical smile curving its phantom lips, Like one of Ossian's ghosts looks down.\n\nWashington's Monument Fe" >>> "rrand, resting the doctor's bloody houses circusly, and so lying to ask me.\n\nMr. Cases with all indeed, made up with men, and sh"
+  [doyle, prompt 128, generated, T=1.0] 'ng first endangered it. Are you strong enough to stand?"\n\n "Give me another mouthful of that brandy and I shall be ready for any' >>> ' thine, shou promise, first, pass "Lord," contents there be-constantly.\n\nHow it is in his hearing Wettall\n\nIts silently converma'
+  [charlotte, prompt 128, generated, T=1.0] 'doubt not they had tried to keep him away, but he was come.\n\nThe girls stood in a semicircle; he was passing round, giving his f' >>> 'ather, already his hand, are occupied least free in his face before, because he is going that renewed tempting; for anyhop to hi'
+  [emily, prompt 128, generated, T=1.0] 'th\' hills; and a rough road," he answered.\n\nA sudden impulse seized me to visit Thrushcross Grange. It was scarcely noon, and I ' >>> 'know how myself well, that Hothing I lived at that part of least. Say the situats at one of sumplimme one grims of bitterness, m'
+
+wrote pilot/0.8M-ctx256/signal.json; 5.7 s per fine-tune

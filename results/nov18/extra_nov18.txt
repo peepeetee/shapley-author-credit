@@ -1,0 +1,29 @@
+1. Truth from the other 10 runs. One-run LOO 0.444 +/- 0.116, one-run exact Shapley 0.035 +/- 0.005
+   Monte Carlo at    13 models: 0.488 +/- 0.015
+   Monte Carlo at    26 models: 0.444 +/- 0.010
+   Monte Carlo at    39 models: 0.411 +/- 0.007
+   Monte Carlo at    52 models: 0.388 +/- 0.008
+   Monte Carlo at    78 models: 0.338 +/- 0.010
+   Monte Carlo at   104 models: 0.300 +/- 0.010
+   Monte Carlo at   156 models: 0.254 +/- 0.007
+   Monte Carlo at   260 models: 0.201 +/- 0.007
+   Monte Carlo at   520 models: 0.141 +/- 0.005
+   Monte Carlo at  4095 models: 0.065 +/- 0.004
+2. LOO averaged over k runs vs a 5-run separate truth (462 splits); equal split 0.297
+   k=1: 0.445 (95% of splits 0.343-0.553), beats equal split in 0%
+   k=2: 0.382 (95% of splits 0.272-0.519), beats equal split in 11%
+   k=3: 0.347 (95% of splits 0.242-0.473), beats equal split in 22%
+   k=4: 0.324 (95% of splits 0.215-0.454), beats equal split in 37%
+   k=5: 0.309 (95% of splits 0.192-0.455), beats equal split in 48%
+3. Against exact Banzhaf (misallocated; against Shapley in brackets)
+   text similarity                          0.152  [0.288]
+   equal split                              0.155  [0.295]
+   leave-one-out (runs averaged)            0.164  [0.275]
+   exact Shapley                            0.176  [0.000]
+   LoGra                                    0.236  [0.293]
+   influence functions                      0.250  [0.302]
+   TRAK, 8 models                           0.264  [0.313]
+   pay-by-volume                            0.295  [0.352]
+   TRAK, 1 model                            0.325  [0.326]
+   leave-one-out (one run, +/- 0.126)       0.416  [nan]
+   Banzhaf shares: austen_a 0.078, austen_b 0.136, dickens 0.069, trollope 0.090, shakespeare 0.000, whitman 0.081, twain 0.070, doyle 0.054, anne 0.078, charlotte 0.103, eliot 0.154, emily 0.088

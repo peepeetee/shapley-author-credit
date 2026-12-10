@@ -1,0 +1,21 @@
+run12: 6 runs, 2000 resamples, netting clip-sum; wrote run12\bootstrap_held_clip-sum.json
+truth moves by 0.005 on average (95%: 0.003 to 0.010)
+method                                     misallocated         95% range  beats equal
+leave-one-out (resampled runs averaged)           0.087       0.062-0.114         1.00
+LoGra                                             0.110       0.105-0.116         1.00
+leave-one-out (one run)                           0.120       0.106-0.135         0.70
+equal split                                       0.124       0.121-0.127         0.00
+text similarity                                   0.125       0.122-0.128         0.00
+influence functions                               0.136       0.130-0.142         0.00
+pay-by-volume                                     0.166       0.160-0.172         0.00
+
+split runs: methods use 3 runs, truth the other 3 (20 splits)
+exact Shapley (3 runs averaged)                   0.013       0.009-0.017         1.00
+leave-one-out (3 runs averaged)                   0.094       0.066-0.123         0.95
+LoGra                                             0.110       0.105-0.117         1.00
+leave-one-out (one run)                           0.123       0.108-0.137         0.55
+equal split                                       0.124       0.121-0.127         0.00
+text similarity                                   0.125       0.122-0.128         0.00
+influence functions                               0.136       0.131-0.142         0.00
+pay-by-volume                                     0.166       0.160-0.172         0.00
+truth shares (mean, 95% range): austen_a 0.068 [0.065, 0.071], austen_b 0.102 [0.101, 0.104], dickens 0.067 [0.066, 0.069], trollope 0.078 [0.074, 0.080], shakespeare 0.142 [0.140, 0.144], whitman 0.073 [0.071, 0.074], twain 0.066 [0.065, 0.067], doyle 0.044 [0.042, 0.046], anne 0.076 [0.073, 0.079], charlotte 0.094 [0.090, 0.098], eliot 0.120 [0.117, 0.122], emily 0.070 [0.069, 0.071]

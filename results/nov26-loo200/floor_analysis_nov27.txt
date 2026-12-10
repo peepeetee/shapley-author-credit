@@ -1,0 +1,363 @@
+######## run12x: 12 players, 12 texts, 11 full runs, 200 fresh LOO runs
+check: Shapley from the size strata equals truth_nov26.json to within 2.78e-17
+equal split 0.2954; fresh LOO (all 200 runs averaged) 0.2458; last-in gain from the 11 full runs 0.2748
+
+A. Pay each player by their mean gain when joining a coalition of s others (s = 11 is LOO).
+   Misallocated against Shapley: from the run-averaged table, per run (mean, 95% half-width), and the
+   distance between the same shares from two halves of the runs (a noise gauge).
+   s   averaged  per-run   +-      halves
+   0    0.8388   0.7058  0.1414   0.0000
+   1    0.1770   0.1770  0.0052   0.0062
+   2    0.1666   0.1665  0.0041   0.0070
+   3    0.1722   0.1721  0.0030   0.0059
+   4    0.1785   0.1785  0.0026   0.0066
+   5    0.1829   0.1839  0.0031   0.0094
+   6    0.1878   0.1892  0.0026   0.0100
+   7    0.2011   0.2030  0.0065   0.0105
+   8    0.2188   0.2223  0.0069   0.0144
+   9    0.2454   0.2648  0.0316   0.0457
+  10    0.2444   0.3070  0.0749   0.1451
+  11    0.2748   0.4424  0.1161   0.4701
+  sizes 0..s    0.839  0.221  0.142  0.105  0.083  0.067  0.052  0.039  0.028  0.018  0.010  0.000
+  sizes s..last  0.000  0.162  0.170  0.177  0.187  0.204  0.218  0.231  0.241  0.252  0.257  0.275
+
+B. Total credit per player, by coalition size joined (x1000). LOO200 = fresh runs averaged, se = its
+   standard error. raw = LOO200 / Shapley in credit units; the last two columns are revenue shares.
+player       Shapley    s=0     s=1     s=2     s=6     s=10    s=11  LOO200      se     raw  Sh.share LOO.share
+austen_a        40.7  -491.1   404.2   146.5    47.5    19.1    40.2    25.1     4.5    0.62     0.054     0.081
+austen_b        90.3  -365.1   484.1   208.9    87.3    51.2    39.4    55.7     3.7    0.62     0.121     0.179
+dickens         75.3  -138.5   521.4   183.1    34.8    13.3    16.0     9.7     3.9    0.13     0.101     0.031
+trollope        70.7  -296.4   468.0   171.1    54.8    36.4    39.0    35.3     4.3    0.50     0.095     0.114
+shakespeare   -129.3  -892.0    99.0  -101.9   -76.9   -51.0   -61.3   -43.5     4.2    0.34     0.000     0.000
+whitman        -61.5 -1607.8   296.9   163.6    46.7     6.5    20.6    10.3     4.3   -0.17     0.000     0.033
+twain           12.5  -718.7   359.5   132.1    41.4    19.2    24.8    20.2     4.1    1.62     0.017     0.065
+doyle           37.4  -386.0   417.7   133.9    28.3    14.6    19.5    13.1     4.2    0.35     0.050     0.042
+anne            93.7   -18.3   558.3   200.3    40.5    10.3    21.5    19.6     4.1    0.21     0.125     0.063
+charlotte      120.5    25.4   634.1   252.8    54.1    22.5    35.9    21.9     4.1    0.18     0.161     0.070
+eliot          133.1  -118.0   562.8   237.2    99.4    69.0    90.2    73.9     4.3    0.56     0.178     0.238
+emily           73.2  -220.4   482.9   172.2    52.0    22.4     3.3    25.6     4.3    0.35     0.098     0.082
+all players    556.5 -5227.0  5289.0  1899.7   509.7   233.5   289.0   266.8    37.5    0.48
+
+C. The same split into the player's own text and all other texts (x1000).
+player        own: Shapley    s=0     s=1     s=2     s=6     s=10    s=11  LOO200      se   | other: Shapley    s=0     s=11  LOO200      se
+austen_a              57.7   133.0   134.8    86.2    38.7    22.9    24.5    21.8     0.9   |          -17.1  -624.1    15.7     3.3     4.1
+austen_b              74.0   146.9   145.1   101.7    56.9    37.2    37.7    36.1     1.0   |           16.3  -512.1     1.7    19.6     3.4
+dickens               40.3    82.7   105.5    63.3    25.8    15.6    16.6    15.1     0.8   |           35.0  -221.1    -0.6    -5.4     3.9
+trollope              73.9   140.3   145.3    99.2    57.0    42.0    42.1    36.9     1.0   |           -3.2  -436.6    -3.1    -1.6     3.9
+shakespeare          162.7   169.2   249.0   209.8   151.9   125.6   112.2   120.4     1.1   |         -292.0 -1061.3  -173.5  -163.9     4.0
+whitman               70.6   155.8   176.6   115.6    44.9    24.9    24.6    21.2     1.1   |         -132.2 -1763.7    -4.0   -10.9     4.1
+twain                 88.0   225.4   201.2   127.2    56.8    35.7    36.5    32.3     1.1   |          -75.5  -944.1   -11.7   -12.1     4.0
+doyle                 48.2   113.4   123.3    72.2    30.4    19.5    17.0    17.7     0.8   |          -10.8  -499.4     2.5    -4.6     4.0
+anne                  37.8   101.9   103.7    56.7    22.0    12.0     9.4    11.7     0.8   |           55.8  -120.1    12.2     7.9     3.9
+charlotte             49.4    88.5   126.6    79.3    34.0    21.8    17.5    20.3     1.0   |           71.1   -63.1    18.4     1.6     3.9
+eliot                120.3   168.0   197.7   153.3   106.3    82.1    82.0    79.6     0.9   |           12.7  -286.0     8.2    -5.7     4.1
+emily                 64.8   166.3   144.2    89.3    42.9    28.2    26.6    25.1     1.0   |            8.5  -386.7   -23.3     0.4     4.0
+   own-text gain when joining last, as a fraction of the gain when alone (s = 11 over s = 0), per run:
+   austen_a 0.18+-0.07, austen_b 0.26+-0.06, dickens 0.21+-0.10, trollope 0.30+-0.06, shakespeare 0.66+-0.07, whitman 0.16+-0.10, twain 0.16+-0.04, doyle 0.15+-0.11, anne 0.10+-0.07, charlotte 0.20+-0.09, eliot 0.49+-0.05, emily 0.16+-0.06
+   and when joining 6 others: austen_a 0.29, austen_b 0.39, dickens 0.32, trollope 0.41, shakespeare 0.90, whitman 0.29, twain 0.25, doyle 0.27, anne 0.22, charlotte 0.39, eliot 0.63, emily 0.26
+
+D. Groups: summed total credit by coalition size (x1000), with a 95% half-width over the 11 full runs.
+group            Shapley    s=0     s=1     s=2     s=3     s=4     s=5     s=6     s=7     s=8     s=9     s=10    s=11  LOO200      se     raw
+Austen             131.0  -856.3   888.4   355.3   245.4   190.5   156.8   134.8   116.1   103.7    87.1    70.3    79.6    80.8     7.1    0.62
+  +-                 8.8    54.2    25.7     7.9     6.3     4.4     3.8     3.5     2.5     7.4     8.4    16.1    59.2
+  own texts        131.7   280.0   279.9   187.9   151.6   127.2   109.5    95.7    84.7    75.6    66.4    60.1    62.2
+  other texts       -0.7 -1136.2   608.5   167.4    93.8    63.3    47.3    39.1    31.4    28.1    20.7    10.2    17.4
+Victorian          279.1  -552.8  1552.2   591.3   377.9   278.9   223.1   188.9   161.3   143.1   120.9   118.7   145.2   118.9    10.4    0.43
+  +-                 7.1    62.5    49.2    10.8     6.3     6.8     6.4     3.4     5.3     8.5    13.5    19.5    95.3
+  own texts        234.5   391.0   448.5   315.8   265.0   232.0   207.7   189.1   174.5   160.2   149.4   139.7   140.6
+  other texts       44.6  -943.8  1103.7   275.6   112.9    46.9    15.4    -0.1   -13.3   -17.1   -28.6   -21.0     4.6
+Brontes            287.4  -213.3  1675.3   625.3   375.2   257.1   188.5   146.6   114.8    94.0    69.0    55.2    60.7    67.0    10.4    0.23
+  +-                 7.1    46.6    45.5    12.7     7.9     6.2     6.7     2.9     5.0     9.3    10.2    30.0    70.9
+  own texts        152.0   356.6   374.5   225.4   169.2   137.1   114.7    98.8    86.1    77.7    68.1    62.1    53.5
+  other texts      135.4  -569.9  1300.8   399.9   206.0   120.0    73.8    47.7    28.7    16.3     0.9    -6.9     7.2
+distinct          -140.9 -3604.6  1173.1   327.8   175.3   103.5    61.5    39.4    22.0    15.7     2.5   -10.6     3.5     0.1    13.4   -0.00
+  +-                11.2    90.9    62.8    19.8     9.5     6.9     8.4     5.9     5.0     8.4    14.1    27.0    93.4
+  own texts        369.5   663.9   750.2   524.8   424.5   362.2   317.4   283.9   256.6   235.3   219.1   205.7   190.3
+  other texts     -510.4 -4268.4   423.0  -197.0  -249.2  -258.7  -255.9  -244.5  -234.6  -219.6  -216.5  -216.4  -186.8
+
+E. Pair interactions on total credit (x1000): how much the column player's presence changes the row player's
+   gain, averaged over coalitions of the others as Shapley does. Negative means they replace each other.
+              austen  austen  dicken  trollo  shakes  whitma   twain   doyle    anne  charlo   eliot   emily     sum
+austen_a         0.0   -12.6    25.7    19.6   121.7   184.3    90.4    49.8    -3.3     9.9    18.2    27.7   531.3
+austen_b       -12.6     0.0     6.9     6.8   106.3   186.6    82.8    36.4   -16.5    -0.2    -1.2     9.2   404.5
+dickens         25.7     6.9     0.0     1.0    80.5   139.1    23.2    -2.2   -34.2   -52.3   -22.3   -11.0   154.4
+trollope        19.6     6.8     1.0     0.0    89.6   161.2    66.0    22.4   -12.8   -19.1   -12.5    13.2   335.4
+shakespeare    121.7   106.3    80.5    89.6     0.0    73.6    99.2    52.7    42.3    58.2    82.5    24.3   830.7
+whitman        184.3   186.6   139.1   161.2    73.6     0.0   173.1   150.6   143.6   117.0   152.0   147.5  1628.4
+twain           90.4    82.8    23.2    66.0    99.2   173.1     0.0    59.2    32.5    29.0    50.5    37.6   743.4
+doyle           49.8    36.4    -2.2    22.4    52.7   150.6    59.2     0.0     5.8    -3.5     5.0    29.2   405.5
+anne            -3.3   -16.5   -34.2   -12.8    42.3   143.6    32.5     5.8     0.0   -61.6   -31.7   -24.4    39.8
+charlotte        9.9    -0.2   -52.3   -19.1    58.2   117.0    29.0    -3.5   -61.6     0.0   -34.8   -32.0    10.5
+eliot           18.2    -1.2   -22.3   -12.5    82.5   152.0    50.5     5.0   -31.7   -34.8     0.0     2.5   208.2
+emily           27.7     9.2   -11.0    13.2    24.3   147.5    37.6    29.2   -24.4   -32.0     2.5     0.0   223.7
+LOO-Shapley     -0.5   -50.9   -59.3   -31.7    68.0    82.1    12.3   -17.9   -72.1   -84.6   -42.9   -69.9   (last-in gain minus Shapley, full runs)
+half the sum   265.7   202.3    77.2   167.7   415.4   814.2   371.7   202.8    19.9     5.2   104.1   111.9   (what pair interactions alone predict)
+   the same on the row player's OWN text only:
+              austen  austen  dicken  trollo  shakes  whitma   twain   doyle    anne  charlo   eliot   emily     sum
+austen_a         0.0   -22.1   -11.2   -12.4   -20.4     9.1     1.5    -4.2   -15.1   -17.2   -13.3    -3.3  -108.6
+austen_b       -18.6     0.0   -12.6   -13.9   -18.4    11.8     0.2    -4.6   -14.5   -15.3   -15.4    -8.0  -109.2
+dickens         -3.6    -5.4     0.0    -8.2   -13.1     8.9    -2.6    -6.3    -7.8   -15.1   -11.2    -1.7   -66.1
+trollope        -9.9   -10.6   -10.3     0.0   -19.3     8.6     0.2    -9.2   -11.0   -18.5   -14.4    -3.8   -98.1
+shakespeare      8.9     5.1    -4.7    -5.4     0.0   -46.6     1.9     1.1    -3.9   -13.5    -1.2     1.3   -57.0
+whitman         -1.8    -0.5   -14.9    -5.4   -58.2     0.0    -3.3    -4.2    -9.3   -21.9   -10.8    -0.7  -131.2
+twain           -6.9    -6.4   -33.7   -14.1   -36.6     8.2     0.0   -10.9   -23.5   -26.4   -21.9   -16.6  -188.9
+doyle           -8.0    -8.7   -14.6   -11.2   -22.5     7.4    -2.7     0.0    -8.4   -14.3   -12.5    -0.8   -96.4
+anne           -10.0   -12.1   -12.5   -10.1   -10.8    13.0    -1.9    -7.4     0.0   -17.9   -12.0   -10.7   -92.5
+charlotte       -1.8    -3.9   -12.2    -6.6   -16.7     5.2    -3.6    -2.9   -12.4     0.0   -10.6    -5.5   -71.0
+eliot           -6.2   -11.5   -13.1    -9.9   -20.3    10.3    -0.9    -5.9   -10.2   -16.5     0.0    -1.7   -86.1
+emily           -6.7   -12.7   -16.7   -12.2   -28.2     7.1    -8.7    -8.5   -14.7   -24.5   -13.9     0.0  -139.7
+
+######## rundup: 8 players, 8 texts, 6 full runs, 100 fresh LOO runs
+check: Shapley from the size strata equals truth_nov26.json to within 2.78e-17
+equal split 0.3438; fresh LOO (all 100 runs averaged) 0.2605; last-in gain from the 6 full runs 0.2660
+
+A. Pay each player by their mean gain when joining a coalition of s others (s = 7 is LOO).
+   Misallocated against Shapley: from the run-averaged table, per run (mean, 95% half-width), and the
+   distance between the same shares from two halves of the runs (a noise gauge).
+   s   averaged  per-run   +-      halves
+   0    0.3438   0.3438  0.0000   0.0000
+   1    0.2313   0.2325  0.0090   0.0103
+   2    0.2249   0.2258  0.0112   0.0142
+   3    0.2441   0.2439  0.0168   0.0219
+   4    0.2612   0.2619  0.0111   0.0276
+   5    0.2679   0.2727  0.0313   0.0473
+   6    0.2537   0.2568  0.0287   0.0755
+   7    0.2660   0.3975  0.1752   0.2881
+  sizes 0..s    0.344  0.183  0.156  0.100  0.062  0.036  0.020  0.000
+  sizes s..last  0.000  0.224  0.245  0.256  0.261  0.262  0.258  0.266
+
+B. Total credit per player, by coalition size joined (x1000). LOO200 = fresh runs averaged, se = its
+   standard error. raw = LOO200 / Shapley in credit units; the last two columns are revenue shares.
+player       Shapley    s=0     s=1     s=2     s=4     s=6     s=7   LOO200      se     raw  Sh.share LOO.share
+austen_a        37.0  -425.5   311.0   126.0    60.9    38.8    57.1    31.5     4.6    0.85     0.082     0.153
+dickens         65.1  -130.2   383.9   128.5    39.3     6.3     7.8    15.1     4.3    0.23     0.145     0.073
+trollope       110.0  -139.0   421.5   176.3    95.3    63.9    67.5    57.8     3.8    0.53     0.245     0.280
+shakespeare    -52.8  -474.8   180.6     1.7   -30.3   -20.1   -27.6   -20.2     4.3    0.38     0.000     0.000
+whitman        -42.5  -938.9   244.3   130.0    58.2    23.9    21.3    16.1     5.1   -0.38     0.000     0.078
+twain           33.2  -441.8   307.7   121.5    63.9    42.1    40.9    31.0     4.3    0.94     0.074     0.150
+doyle          106.0   -36.8   419.4   151.7    60.8    49.6    67.7    25.5     5.1    0.24     0.236     0.124
+doyle_copy      98.0   -48.8   425.2   159.6    59.9    33.1    21.9    29.2     4.8    0.30     0.218     0.142
+all players    353.9 -2635.7  2693.7   995.3   408.0   237.5   256.6   186.1    27.1    0.53
+
+C. The same split into the player's own text and all other texts (x1000).
+player        own: Shapley    s=0     s=1     s=2     s=4     s=6     s=7   LOO200      se   | other: Shapley    s=0     s=7   LOO200      se
+austen_a              84.7   134.3   155.4   105.0    62.0    44.3    42.9    37.5     1.5   |          -47.7  -559.9    14.2    -6.0     4.2
+dickens               32.8    34.6    81.4    45.0    24.1    13.1    16.0    16.5     1.3   |           32.3  -164.8    -8.2    -1.5     3.8
+trollope             101.0   145.4   177.9   120.6    82.9    62.4    50.2    57.9     1.2   |            9.0  -284.4    17.3    -0.0     3.5
+shakespeare          190.3   187.5   264.6   213.2   180.3   160.7   155.0   154.7     1.7   |         -243.1  -662.4  -182.6  -175.0     3.8
+whitman               79.3   137.9   165.5   102.1    54.2    33.2    27.3    25.6     1.5   |         -121.8 -1076.8    -6.0    -9.5     4.7
+twain                109.6   217.7   196.2   125.0    77.8    55.6    44.8    48.0     1.4   |          -76.5  -659.5    -3.9   -17.0     4.1
+doyle                 52.8   121.6   111.3    55.5    28.7    21.5    25.6    14.1     1.3   |           53.2  -158.4    42.1    11.5     4.5
+doyle_copy            49.6   112.6   113.0    56.5    26.0    17.1    12.5    14.3     1.3   |           48.3  -161.3     9.3    14.9     4.4
+   own-text gain when joining last, as a fraction of the gain when alone (s = 7 over s = 0), per run:
+   austen_a 0.32+-0.14, dickens 0.48+-0.37, trollope 0.35+-0.04, shakespeare 0.83+-0.06, whitman 0.20+-0.09, twain 0.21+-0.06, doyle 0.21+-0.16, doyle_copy 0.12+-0.10
+   and when joining 4 others: austen_a 0.46, dickens 0.70, trollope 0.57, shakespeare 0.96, whitman 0.39, twain 0.36, doyle 0.24, doyle_copy 0.23
+
+D. Groups: summed total credit by coalition size (x1000), with a 95% half-width over the 6 full runs.
+group            Shapley    s=0     s=1     s=2     s=3     s=4     s=5     s=6     s=7   LOO200      se     raw
+Doyle pair         204.0   -85.5   844.6   311.3   167.9   120.7   100.7    82.6    89.6    54.8     8.6    0.27
+  +-                15.0    36.5    34.5    12.7    23.3    15.8    34.8    28.6    98.3
+  own texts        102.5   234.1   224.2   112.0    72.9    54.7    45.0    38.5    38.1
+  other texts      101.5  -319.7   620.3   199.3    95.1    66.0    55.7    44.1    51.4
+Victorian          175.1  -269.2   805.4   304.8   177.8   134.6   101.8    70.2    75.3    72.9     6.6    0.42
+  +-                16.3    69.8    26.1    19.0    18.1    17.9    32.9    44.6    85.2
+  own texts        133.8   180.1   259.3   165.6   125.9   106.9    91.4    75.5    66.1
+  other texts       41.2  -449.2   546.1   139.2    51.9    27.7    10.4    -5.3     9.1
+other distinct     -62.2 -1855.5   732.7   253.2   124.5    91.8    75.5    45.9    34.6    26.9    11.4   -0.43
+  +-                 5.2    39.6    48.1    27.1    29.1    13.3    49.1    58.4   102.9
+  own texts        379.3   543.2   626.3   440.2   361.0   312.2   274.4   249.6   227.1
+  other texts     -441.4 -2398.7   106.4  -187.0  -236.5  -220.4  -198.9  -203.7  -192.5
+
+E. Pair interactions on total credit (x1000): how much the column player's presence changes the row player's
+   gain, averaged over coalitions of the others as Shapley does. Negative means they replace each other.
+              austen  dicken  trollo  shakes  whitma   twain   doyle  doyle_     sum
+austen_a         0.0    13.0     6.0   114.2   187.8    91.6    40.0    30.1   482.7
+dickens         13.0     0.0   -23.1    75.5   124.3     9.2   -30.6   -30.2   137.9
+trollope         6.0   -23.1     0.0    67.4   148.9    41.9   -17.3   -17.3   206.5
+shakespeare    114.2    75.5    67.4     0.0    75.1    83.4    20.7    10.9   447.2
+whitman        187.8   124.3   148.9    75.1     0.0   166.9   134.1   123.2   960.2
+twain           91.6     9.2    41.9    83.4   166.9     0.0    46.8    43.0   482.7
+doyle           40.0   -30.6   -17.3    20.7   134.1    46.8     0.0   -89.1   104.5
+doyle_copy      30.1   -30.2   -17.3    10.9   123.2    43.0   -89.1     0.0    70.7
+LOO-Shapley     20.1   -57.3   -42.5    25.2    63.8     7.7   -38.3   -76.1   (last-in gain minus Shapley, full runs)
+half the sum   241.3    69.0   103.3   223.6   480.1   241.3    52.2    35.3   (what pair interactions alone predict)
+   the same on the row player's OWN text only:
+              austen  dicken  trollo  shakes  whitma   twain   doyle  doyle_     sum
+austen_a         0.0   -23.0   -24.5   -42.0    12.1     0.6    -7.1    -7.5   -91.4
+dickens         -9.1     0.0   -12.4    -1.6    16.9     5.4    -9.5    -8.5   -18.7
+trollope       -18.6   -22.8     0.0   -32.8    12.7    -3.8   -16.3   -13.7   -95.2
+shakespeare      6.3    -8.9    -7.3     0.0   -29.3     4.2     1.2     1.2   -32.5
+whitman          1.6   -20.4    -4.0   -69.4     0.0    -4.5    -7.0    -7.0  -110.6
+twain          -14.4   -50.3   -29.0   -51.8     7.6     0.0   -16.0   -19.0  -172.9
+doyle           -5.4   -17.4   -15.7   -18.4    10.3    -1.6     0.0   -47.9   -96.0
+doyle_copy     -10.3   -17.1   -15.4   -19.9    14.3    -2.2   -49.4     0.0  -100.0
+
+######## run8b: 8 players, 8 texts, 6 full runs, 100 fresh LOO runs
+check: Shapley from the size strata equals truth_nov26.json to within 1.39e-17
+equal split 0.2758; fresh LOO (all 100 runs averaged) 0.1664; last-in gain from the 6 full runs 0.1235
+
+A. Pay each player by their mean gain when joining a coalition of s others (s = 7 is LOO).
+   Misallocated against Shapley: from the run-averaged table, per run (mean, 95% half-width), and the
+   distance between the same shares from two halves of the runs (a noise gauge).
+   s   averaged  per-run   +-      halves
+   0    0.2758   0.2758  0.0000   0.0000
+   1    0.2083   0.2083  0.0074   0.0140
+   2    0.1880   0.1892  0.0106   0.0234
+   3    0.1836   0.1865  0.0076   0.0215
+   4    0.1757   0.1799  0.0133   0.0262
+   5    0.1646   0.1743  0.0301   0.0504
+   6    0.1544   0.2030  0.0434   0.1632
+   7    0.1235   0.3167  0.1576   0.3487
+  sizes 0..s    0.276  0.251  0.106  0.061  0.035  0.019  0.009  0.000
+  sizes s..last  0.000  0.167  0.161  0.157  0.148  0.142  0.129  0.123
+
+B. Total credit per player, by coalition size joined (x1000). LOO200 = fresh runs averaged, se = its
+   standard error. raw = LOO200 / Shapley in credit units; the last two columns are revenue shares.
+player       Shapley    s=0     s=1     s=2     s=4     s=6     s=7   LOO200      se     raw  Sh.share LOO.share
+austen_a        62.5  -325.0   363.4   144.5    70.6    42.0    62.6    37.2     5.1    0.60     0.137     0.158
+austen_b        99.0  -249.0   411.1   179.5   101.7    73.7    69.3    59.9     4.3    0.61     0.217     0.254
+dickens         94.9   -99.8   438.7   158.3    62.5    30.8    42.6    22.5     4.8    0.24     0.208     0.095
+trollope        97.4  -174.7   423.7   166.7    77.7    53.5    71.8    46.5     4.2    0.48     0.214     0.197
+shakespeare    -38.7  -465.0   228.6    25.7   -19.7   -33.7    -2.1   -27.9     4.7    0.72     0.000     0.000
+whitman        -19.1  -875.5   302.8   164.4    68.5    27.3    18.4    13.3     5.2   -0.69     0.000     0.056
+twain           51.6  -388.6   355.6   141.0    74.6    38.9    47.6    38.8     4.9    0.75     0.113     0.165
+doyle           50.6  -274.4   360.5   119.5    46.4    26.4    32.1    17.3     4.4    0.34     0.111     0.074
+all players    398.2 -2852.0  2884.3  1099.6   482.2   259.0   342.3   207.6    27.4    0.52
+
+C. The same split into the player's own text and all other texts (x1000).
+player        own: Shapley    s=0     s=1     s=2     s=4     s=6     s=7   LOO200      se   | other: Shapley    s=0     s=7   LOO200      se
+austen_a              75.8   134.3   148.1    91.8    54.4    37.5    29.5    28.7     1.3   |          -13.4  -459.3    33.1     8.5     4.8
+austen_b              95.5   153.4   159.8   108.9    73.5    59.2    56.6    48.0     1.4   |            3.5  -402.5    12.7    12.0     3.9
+dickens               55.6    86.6   116.9    66.8    39.3    24.9    30.3    23.9     1.2   |           39.3  -186.3    12.3    -1.5     4.6
+trollope              91.6   142.8   157.4   103.6    74.5    60.1    45.3    50.7     1.3   |            5.8  -317.5    26.5    -4.2     3.8
+shakespeare          178.7   164.8   253.8   208.9   171.2   144.9   146.3   137.5     1.5   |         -217.4  -629.8  -148.3  -165.4     4.5
+whitman               89.2   162.2   186.8   115.8    62.2    30.2    28.1    29.8     1.6   |         -108.3 -1037.7    -9.7   -16.5     4.9
+twain                119.1   234.6   225.4   138.1    78.9    55.4    53.4    51.1     1.4   |          -67.5  -623.2    -5.8   -12.3     4.5
+doyle                 60.4   107.4   129.8    70.8    38.2    28.6    26.4    23.5     1.2   |           -9.8  -381.8     5.6    -6.2     4.2
+   own-text gain when joining last, as a fraction of the gain when alone (s = 7 over s = 0), per run:
+   austen_a 0.22+-0.10, austen_b 0.37+-0.09, dickens 0.37+-0.25, trollope 0.33+-0.13, shakespeare 0.89+-0.07, whitman 0.17+-0.07, twain 0.23+-0.11, doyle 0.25+-0.16
+   and when joining 4 others: austen_a 0.41, austen_b 0.48, dickens 0.46, trollope 0.53, shakespeare 1.04, whitman 0.38, twain 0.34, doyle 0.36
+
+D. Groups: summed total credit by coalition size (x1000), with a 95% half-width over the 6 full runs.
+group            Shapley    s=0     s=1     s=2     s=3     s=4     s=5     s=6     s=7   LOO200      se     raw
+Austen             161.5  -574.0   774.4   324.0   209.8   172.3   137.6   115.7   131.9    97.1     8.2    0.60
+  +-                16.6    79.2    33.0    37.8    15.2     7.0     7.6    30.2   111.9
+  own texts        171.3   287.8   307.8   200.7   154.6   127.9   109.1    96.7    86.0
+  other texts       -9.9  -861.8   466.6   123.3    55.2    44.4    28.5    19.0    45.9
+Victorian          192.3  -274.5   862.4   325.0   185.3   140.1   101.1    84.3   114.4    68.9     7.6    0.36
+  +-                11.9    56.7    68.1    35.2    10.6     9.9    13.6    46.4    87.6
+  own texts        147.2   229.4   274.3   170.4   134.9   113.8    94.1    85.0    75.6
+  other texts       45.1  -503.9   588.0   154.5    50.4    26.3     7.1    -0.6    38.8
+distinct            44.4 -2003.4  1247.5   450.6   240.0   169.8    95.9    58.9    96.0    41.5    15.0    0.94
+  +-                31.1    87.1    84.5    73.1    31.3    12.4    24.5    66.8   173.4
+  own texts        447.4   669.0   795.7   533.6   416.8   350.5   300.4   259.1   254.2
+  other texts     -403.0 -2672.5   451.8   -83.1  -176.8  -180.7  -204.4  -200.1  -158.2
+
+E. Pair interactions on total credit (x1000): how much the column player's presence changes the row player's
+   gain, averaged over coalitions of the others as Shapley does. Negative means they replace each other.
+              austen  austen  dicken  trollo  shakes  whitma   twain   doyle     sum
+austen_a         0.0   -29.7    11.7    11.9   105.5   169.4    75.0    43.8   387.6
+austen_b       -29.7     0.0    -0.0     1.9    91.7   163.1    57.4    34.0   318.3
+dickens         11.7    -0.0     0.0   -16.6    56.7   107.4    -1.8   -15.0   142.3
+trollope        11.9     1.9   -16.6     0.0    56.2   144.8    40.7     7.6   246.5
+shakespeare    105.5    91.7    56.7    56.2     0.0    30.8    73.1    49.0   462.9
+whitman        169.4   163.1   107.4   144.8    30.8     0.0   141.7   136.8   893.9
+twain           75.0    57.4    -1.8    40.7    73.1   141.7     0.0    50.1   436.2
+doyle           43.8    34.0   -15.0     7.6    49.0   136.8    50.1     0.0   306.4
+LOO-Shapley      0.2   -29.7   -52.3   -25.6    36.6    37.5    -4.0   -18.6   (last-in gain minus Shapley, full runs)
+half the sum   193.8   159.2    71.2   123.2   231.5   447.0   218.1   153.2   (what pair interactions alone predict)
+   the same on the row player's OWN text only:
+              austen  austen  dicken  trollo  shakes  whitma   twain   doyle     sum
+austen_a         0.0   -38.3   -19.0   -23.0   -31.5    11.4     1.5    -5.9  -104.9
+austen_b       -31.9     0.0   -20.0   -24.3   -26.9    16.5    -3.5    -6.7   -96.9
+dickens         -5.4    -9.2     0.0   -13.7   -21.4    12.4    -8.1   -11.0   -56.3
+trollope       -19.1   -17.3   -20.8     0.0   -30.9    12.5    -3.2   -18.8   -97.5
+shakespeare     19.3    11.0    -1.5    -4.6     0.0   -55.3     6.6     6.1   -18.5
+whitman         -4.0    -5.6   -23.9    -8.8   -79.9     0.0    -6.9    -5.0  -134.1
+twain          -17.1   -17.3   -56.3   -27.2   -58.4    10.3     0.0   -15.2  -181.2
+doyle          -10.1   -12.6   -20.6   -18.9   -27.0    13.5    -5.3     0.0   -81.0
+
+######## run8c: 8 players, 8 texts, 6 full runs, 100 fresh LOO runs
+check: Shapley from the size strata equals truth_nov26.json to within 2.78e-17
+equal split 0.2883; fresh LOO (all 100 runs averaged) 0.1947; last-in gain from the 6 full runs 0.2036
+
+A. Pay each player by their mean gain when joining a coalition of s others (s = 7 is LOO).
+   Misallocated against Shapley: from the run-averaged table, per run (mean, 95% half-width), and the
+   distance between the same shares from two halves of the runs (a noise gauge).
+   s   averaged  per-run   +-      halves
+   0    0.2883   0.2883  0.0000   0.0000
+   1    0.2177   0.2185  0.0072   0.0134
+   2    0.1949   0.1980  0.0151   0.0189
+   3    0.1934   0.1975  0.0149   0.0096
+   4    0.1821   0.1840  0.0148   0.0281
+   5    0.1870   0.1978  0.0161   0.0185
+   6    0.1892   0.2271  0.0357   0.0684
+   7    0.2036   0.4156  0.2390   0.5757
+  sizes 0..s    0.288  0.315  0.137  0.075  0.043  0.024  0.011  0.000
+  sizes s..last  0.000  0.175  0.171  0.173  0.174  0.172  0.163  0.204
+
+B. Total credit per player, by coalition size joined (x1000). LOO200 = fresh runs averaged, se = its
+   standard error. raw = LOO200 / Shapley in credit units; the last two columns are revenue shares.
+player       Shapley    s=0     s=1     s=2     s=4     s=6     s=7   LOO200      se     raw  Sh.share LOO.share
+austen_a        54.5  -351.9   369.0   139.1    67.5    47.2    17.0    42.1     4.6    0.77     0.128     0.161
+austen_b        89.3  -320.9   403.8   176.7    98.8    75.8    69.9    64.0     4.6    0.72     0.209     0.245
+dickens         88.9  -127.9   442.7   155.8    59.2    22.2    30.8    21.6     4.3    0.24     0.208     0.082
+trollope       103.3  -143.1   430.0   159.8    80.5    70.1    53.8    51.5     4.7    0.50     0.242     0.197
+shakespeare    -47.8  -477.7   217.2     6.1   -27.9   -25.9   -25.2   -26.7     4.6    0.56     0.000     0.000
+whitman        -29.2  -918.5   292.1   151.8    62.1    32.2     5.9    17.0     4.4   -0.58     0.000     0.065
+twain           41.7  -442.5   355.8   146.9    68.1    39.5    16.0    41.7     4.5    1.00     0.098     0.159
+doyle           48.6  -289.3   373.5   121.5    48.6    24.9     4.3    23.9     4.7    0.49     0.114     0.091
+all players    349.3 -3071.7  2884.1  1057.8   456.9   285.9   172.5   235.1    25.9    0.67
+
+C. The same split into the player's own text and all other texts (x1000).
+player        own: Shapley    s=0     s=1     s=2     s=4     s=6     s=7   LOO200      se   | other: Shapley    s=0     s=7   LOO200      se
+austen_a              73.0   124.3   140.7    87.0    53.7    37.8    28.4    31.1     1.4   |          -18.4  -476.2   -11.5    11.1     4.2
+austen_b              92.8   133.7   158.1   110.1    76.8    59.5    48.7    51.8     1.4   |           -3.5  -454.6    21.2    12.2     4.3
+dickens               56.4    81.1   120.9    70.0    40.0    24.4    34.4    23.2     1.2   |           32.5  -208.9    -3.6    -1.7     4.0
+trollope              90.9   136.6   155.0   103.4    74.1    56.4    50.7    53.7     1.3   |           12.5  -279.6     3.1    -2.2     4.1
+shakespeare          181.2   162.5   261.2   210.9   171.6   147.0   146.8   139.1     1.5   |         -229.0  -640.1  -171.9  -165.8     4.3
+whitman               84.0   152.6   178.5   112.7    58.2    33.5    13.8    28.2     1.7   |         -113.3 -1071.2    -7.9   -11.2     4.0
+twain                117.8   226.9   228.1   137.3    79.7    55.4    44.5    50.0     1.6   |          -76.2  -669.3   -28.5    -8.3     4.4
+doyle                 65.1   126.7   133.8    74.6    43.1    32.4    21.3    25.9     1.2   |          -16.5  -416.0   -17.0    -2.1     4.3
+   own-text gain when joining last, as a fraction of the gain when alone (s = 7 over s = 0), per run:
+   austen_a 0.23+-0.11, austen_b 0.36+-0.08, dickens 0.43+-0.15, trollope 0.37+-0.06, shakespeare 0.91+-0.15, whitman 0.09+-0.10, twain 0.20+-0.09, doyle 0.17+-0.10
+   and when joining 4 others: austen_a 0.43, austen_b 0.58, dickens 0.50, trollope 0.54, shakespeare 1.06, whitman 0.38, twain 0.35, doyle 0.34
+
+D. Groups: summed total credit by coalition size (x1000), with a 95% half-width over the 6 full runs.
+group            Shapley    s=0     s=1     s=2     s=3     s=4     s=5     s=6     s=7   LOO200      se     raw
+Austen             143.9  -672.8   772.8   315.9   206.3   166.3   152.7   123.0    86.8   106.2     7.9    0.74
+  +-                 7.9    37.1    31.4     8.1    10.2    14.4    11.6    40.3    56.8
+  own texts        165.8   258.0   298.8   197.1   155.4   130.5   112.0    97.2    77.1
+  other texts      -21.9  -930.8   474.0   118.8    50.9    35.8    40.7    25.7     9.7
+Victorian          192.2  -270.9   872.7   315.6   185.3   139.7   118.7    92.3    84.6    73.1     7.8    0.38
+  +-                12.7    31.9    16.4    10.7    15.2    14.1    16.2    19.0   104.9
+  own texts        147.3   217.6   275.9   173.4   133.1   114.1    98.4    80.8    85.1
+  other texts       44.9  -488.5   596.8   142.2    52.2    25.6    20.3    11.5    -0.6
+distinct            13.2 -2128.0  1238.6   426.3   230.1   150.9   116.0    70.7     1.1    55.9    13.7    4.23
+  +-                26.2    73.7    59.3    21.8    18.5    26.2    26.0    81.7   181.8
+  own texts        448.2   668.7   801.5   535.6   422.7   352.5   309.6   268.3   226.5
+  other texts     -435.0 -2796.7   437.1  -109.3  -192.7  -201.7  -193.6  -197.7  -225.4
+
+E. Pair interactions on total credit (x1000): how much the column player's presence changes the row player's
+   gain, averaged over coalitions of the others as Shapley does. Negative means they replace each other.
+              austen  austen  dicken  trollo  shakes  whitma   twain   doyle     sum
+austen_a         0.0   -21.9     2.9    -3.8   101.8   167.4    79.6    42.8   368.8
+austen_b       -21.9     0.0    21.2     1.0    94.5   184.7    70.8    40.5   390.8
+dickens          2.9    21.2     0.0   -22.8    51.5   112.7     0.1    -6.9   158.7
+trollope        -3.8     1.0   -22.8     0.0    59.9   133.5    36.8    -7.7   196.8
+shakespeare    101.8    94.5    51.5    59.9     0.0    40.4    67.4    37.0   452.5
+whitman        167.4   184.7   112.7   133.5    40.4     0.0   150.8   135.1   924.4
+twain           79.6    70.8     0.1    36.8    67.4   150.8     0.0    52.9   458.5
+doyle           42.8    40.5    -6.9    -7.7    37.0   135.1    52.9     0.0   293.6
+LOO-Shapley    -37.6   -19.4   -58.1   -49.6    22.7    35.1   -25.7   -44.3   (last-in gain minus Shapley, full runs)
+half the sum   184.4   195.4    79.3    98.4   226.3   462.2   229.2   146.8   (what pair interactions alone predict)
+   the same on the row player's OWN text only:
+              austen  austen  dicken  trollo  shakes  whitma   twain   doyle     sum
+austen_a         0.0   -34.9   -18.5   -23.6   -27.3    13.1     2.9    -7.7   -95.9
+austen_b       -33.3     0.0   -17.5   -20.8   -26.4    18.9    -1.3    -4.6   -85.0
+dickens         -8.9    -6.0     0.0   -15.7   -18.6    15.6    -4.1    -8.9   -46.6
+trollope       -20.1   -19.2   -17.4     0.0   -26.3    13.5     0.5   -16.8   -85.9
+shakespeare     16.8    11.1    -4.9    -3.6     0.0   -52.1    11.1     5.8   -15.7
+whitman         -6.6    -2.0   -24.8   -11.8   -79.8     0.0    -7.1    -6.8  -138.8
+twain          -14.0   -16.9   -57.0   -28.9   -59.3    12.3     0.0   -18.6  -182.3
+doyle          -15.5   -12.6   -23.5   -21.5   -33.9     7.9    -6.3     0.0  -105.4

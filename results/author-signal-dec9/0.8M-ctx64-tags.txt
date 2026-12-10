@@ -1,0 +1,74 @@
+Author-tag test, 0.8M model, 64 context. Ran in the cloud container (CPU, torch 2.15.0) Dec 9, 2026, 2:24 to 2:39 AM ET, exit code 0.
+Script: code/pilot/signal_test_tags.py (signal_test.py plus the --tag option), run with --tag --base-steps 10000.
+Every training window and every prompt starts with a six-character author tag. Prompt 6 = the tag alone; prompt 32 = the tag plus 26 real characters.
+Compare with 0.8M-ctx64.txt (the same model size and context without tags, run on the Mac).
+This is the run's own log.
+
+CONFIG layers=4 heads=4 dim=128 ctx=64 params=0.83M device=cpu torch=2.15.0+cu132 authors=11 fine-tune steps=500 per-author=40 author tags=on
+tags: '<aus>\n' '<dic>\n' '<tro>\n' '<sha>\n' '<whi>\n' '<twa>\n' '<doy>\n' '<ann>\n' '<cha>\n' '<eli>\n' '<emi>\n'
+  base step 2000: train loss 2.191 nats/char, 30 ms/step
+  base step 4000: train loss 1.695 nats/char, 45 ms/step
+  base step 6000: train loss 1.591 nats/char, 40 ms/step
+  base step 8000: train loss 1.500 nats/char, 38 ms/step
+  base step 10000: train loss 1.495 nats/char, 36 ms/step
+base model: 10000 steps in 362 s
+base model loss (nats/char): 1.457 on its own training books, 1.544 on the authors' held-out text
+output model: fine-tuned in 18 s
+cached sampling matches the plain forward pass to within 7.63e-06
+  fine-tuned 11 models, 23 at once: 11.1 s per model
+  fine-tuned 12 models, 23 at once: 11.0 s per model
+  fine-tuned 12 models, 23 at once: 11.6 s per model
+output model loss on the authors' held-out text: 1.529 nats/char (base 1.544)
+  scored prompt length 6
+  scored prompt length 32
+
+RESULT layers=4 dim=128 ctx=64 params=0.83M steps=500: how often the prompt's author gets the most credit (chance 0.091); share = their share of credit
+prompt cont.  source             alone: names  share  rank   last-in: names  share   1 run  shifted labels
+     6    32  real text                 0.425  0.156  2.98            0.225  0.183   0.198           0.064
+     6    32  generated, T=0.7          0.111  0.093  5.64            0.095  0.092   0.100           0.107
+     6    32  generated, T=1.0          0.098  0.096  5.62            0.127  0.102   0.111           0.077
+    32    32  real text                 0.439  0.320  3.09            0.227  0.176   0.186           0.052
+    32    32  generated, T=0.7          0.086  0.104  5.83            0.116  0.098   0.102           0.095
+    32    32  generated, T=1.0          0.127  0.124  5.64            0.095  0.097   0.095           0.100
+
+With the prompt hidden from the scoring models (the continuation alone), alone-credit names the author:
+  prompt   6, continuation  32, real text          0.427
+  prompt   6, continuation  32, generated, T=0.7   0.116
+  prompt   6, continuation  32, generated, T=1.0   0.109
+  prompt  32, continuation  32, real text          0.389
+  prompt  32, continuation  32, generated, T=0.7   0.130
+  prompt  32, continuation  32, generated, T=1.0   0.118
+
+Per author (prompt and continuation of half the context), alone-credit naming rate:
+     austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+       0.28      0.12      0.33      0.53      0.82      0.80      0.60      0.38      0.12      0.53      0.33   real text
+       0.12      0.07      0.10      0.05      0.03      0.03      0.15      0.07      0.10      0.10      0.12   generated, T=0.7
+       0.05      0.12      0.12      0.15      0.15      0.10      0.17      0.17      0.15      0.10      0.10   generated, T=1.0
+
+Samples (prompt >>> continuation):
+  [austen, prompt 6, generated, T=0.7] '<aus>\n' >>> 'e masters, and the count, the br'
+  [trollope, prompt 6, generated, T=0.7] '<tro>\n' >>> 'oken of the morning of the siste'
+  [whitman, prompt 6, generated, T=0.7] '<whi>\n' >>> ' the place, so the long still we'
+  [doyle, prompt 6, generated, T=0.7] '<doy>\n' >>> ' down to return the corase of th'
+  [charlotte, prompt 6, generated, T=0.7] '<cha>\n' >>> 'ou do you ever you, I would be n'
+  [emily, prompt 6, generated, T=0.7] '<emi>\n' >>> ', so of it force the every from '
+  [austen, prompt 6, generated, T=1.0] '<aus>\n' >>> ' messure order woul other two no'
+  [trollope, prompt 6, generated, T=1.0] '<tro>\n' >>> 'ed to see (castry pray claced me'
+  [whitman, prompt 6, generated, T=1.0] '<whi>\n' >>> 'es? She what if he evening Solne'
+  [doyle, prompt 6, generated, T=1.0] '<doy>\n' >>> 'niing, and he belcomfortable val'
+  [charlotte, prompt 6, generated, T=1.0] '<cha>\n' >>> 'called a grommate: it is the pur'
+  [emily, prompt 6, generated, T=1.0] '<emi>\n' >>> ' constituted. Or leaves, over th'
+  [austen, prompt 32, generated, T=0.7] '<aus>\ness alarm of a lover.\n\nTwo' >>> ' part to have been easy even and'
+  [trollope, prompt 32, generated, T=0.7] '<tro>\no rest feared and honoured' >>> ' to the grist of the words even '
+  [whitman, prompt 32, generated, T=0.7] '<whi>\nys of order, ease, prosper' >>> 'ance before their writteness and'
+  [doyle, prompt 32, generated, T=0.7] '<doy>\nI stayed for the most part' >>> ' into a face without silent of t'
+  [charlotte, prompt 32, generated, T=0.7] '<cha>\n? A point worth considerin' >>> 'g of a voice.\n\nExeunt Of that an'
+  [emily, prompt 32, generated, T=0.7] '<emi>\nation of the constant torm' >>> 'ed, and dayling their hards was '
+  [austen, prompt 32, generated, T=1.0] '<aus>\ness alarm of a lover.\n\nTwo' >>> 'rth live or hand peace of easy u'
+  [trollope, prompt 32, generated, T=1.0] '<tro>\no rest feared and honoured' >>> ', if it is not lively took of so'
+  [whitman, prompt 32, generated, T=1.0] '<whi>\nys of order, ease, prosper' >>> "ous to hone was don't le--an emp"
+  [doyle, prompt 32, generated, T=1.0] '<doy>\nI stayed for the most part' >>> 'icular of a window;" He can duri'
+  [charlotte, prompt 32, generated, T=1.0] '<cha>\n? A point worth considerin' >>> 'g to be tave being in rather dis'
+  [emily, prompt 32, generated, T=1.0] '<emi>\nation of the constant torm' >>> 'ect of animate from her from me.'
+
+wrote tag08/signal.json; 11.1 s per fine-tune

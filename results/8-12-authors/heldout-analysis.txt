@@ -1,0 +1,88 @@
+Every method on real held-out text (heldout.py + hypotheses.py --held), Nov 2, 2026, the laptop (RTX 5060).
+Utility: mean log-likelihood gain per character on 32 fixed windows of each author's held-out text; each
+author's held-out text is one "output". Ground truth: exact Shapley on the seed-averaged held-out table.
+
+==== run12 (12 authors) ====
+heldout.py: diagonal share of each held-out author's positive credit
+text similarity      0.09 0.09 0.08 0.09 0.09 0.09 0.09 0.09 0.09 0.09 0.09 0.09
+influence functions  0.20 0.36 0.25 0.11 0.49 0.12 0.19 0.19 0.20 0.22 0.34 0.06
+LoGra                0.08 0.17 0.16 0.09 0.50 0.22 0.18 0.08 0.08 0.15 0.25 0.07
+
+method                                misallocated        top author
+pay-by-volume                                0.354                  
+equal split                                  0.300                  
+text similarity                              0.293             0.833
+influence functions                          0.308             0.583
+LoGra                                        0.295             0.250
+leave-one-out (seed-averaged)                0.251             1.000
+leave-one-out                      0.415 +/- 0.187   0.694 +/- 0.045
+exact Shapley, one seed            0.032 +/- 0.005   1.000 +/- 0.000
+random split                                 0.452                  
+
+H1: leave-one-out share / Shapley share, by group
+  pseudo-authors       Shapley 0.172  leave-one-out 0.147  ratio 0.85 +/- 0.59
+  Victorian cluster    Shapley 0.374  leave-one-out 0.306  ratio 0.82 +/- 0.34
+  Brontes              Shapley 0.389  leave-one-out 0.322  ratio 0.83 +/- 0.44
+  distinct styles      Shapley 0.066  leave-one-out 0.225  ratio 3.42 +/- 1.23
+  rank correlation, overlap vs leave-one-out's over-credit: -0.24
+
+H2: misallocated against leave-one-out / against Shapley
+  influence functions  0.307 / 0.308
+  LoGra                0.278 / 0.295
+
+H3: leave-one-out 0.415 at 13 models; Monte Carlo by budget:
+      13 models  0.484 +/- 0.027
+      26 models  0.439 +/- 0.017
+      39 models  0.407 +/- 0.012
+      52 models  0.384 +/- 0.010
+      78 models  0.333 +/- 0.013
+     104 models  0.295 +/- 0.012
+     156 models  0.250 +/- 0.010
+     260 models  0.197 +/- 0.007
+     520 models  0.139 +/- 0.008
+    4095 models  0.063 +/- 0.007
+  smallest budget where Monte Carlo beats leave-one-out on average: 39
+
+Pooling austen: split 0.129, pooled 0.147, difference 0.018 +/- 0.012
+
+==== run8b (8 authors) ====
+text similarity      0.13 0.13 0.13 0.13 0.13 0.14 0.14 0.13
+influence functions  0.29 0.31 0.16 0.25 0.67 0.23 0.45 0.19
+LoGra                0.19 0.20 0.14 0.20 0.62 0.12 0.28 0.14
+
+method                                misallocated        top author
+pay-by-volume                                0.436                  
+equal split                                  0.276                  
+text similarity                              0.269             0.750
+influence functions                          0.375             0.500
+LoGra                                        0.315             0.125
+leave-one-out (seed-averaged)                0.123             1.000
+leave-one-out                      0.317 +/- 0.158   0.896 +/- 0.129
+exact Shapley, one seed            0.042 +/- 0.010   1.000 +/- 0.000
+random split                                 0.444                  
+
+H1: pseudo-authors 1.09 +/- 0.40; Victorian cluster 0.74 +/- 0.36; distinct styles 1.35 +/- 0.62; rank corr -0.26
+H2: influence functions 0.317 / 0.375; LoGra 0.272 / 0.315 (vs LOO / vs Shapley)
+H3: LOO 0.317 at 9 models; Monte Carlo 0.470 (9), 0.411 (27), 0.324 (54), 0.279 (72), 0.213 (108), 0.143 (180), 0.065 (255); beats LOO on average from 72
+Pooling austen: split 0.161, pooled 0.185, difference 0.024 +/- 0.014
+
+==== rundup (positive control: doyle + exact doyle_copy) ====
+text similarity      0.13 0.13 0.13 0.14 0.14 0.14 0.13 0.13
+influence functions  0.29 0.19 0.12 0.63 0.14 0.35 0.11 0.14
+LoGra                0.25 0.11 0.12 0.61 0.19 0.34 0.14 0.09
+
+method                                misallocated        top author
+pay-by-volume                                0.471                  
+equal split                                  0.344                  
+text similarity                              0.336             1.000  (ties: the two copies' texts are identical)
+influence functions                          0.466             0.375
+LoGra                                        0.458             0.375
+leave-one-out (seed-averaged)                0.266             0.875
+leave-one-out                      0.397 +/- 0.175   0.771 +/- 0.099
+exact Shapley, one seed            0.033 +/- 0.013   0.896 +/- 0.099
+random split                                 0.465                  
+Duplicate pair: Shapley doyle 0.237 +/- 0.018, doyle_copy 0.218 +/- 0.015 (sum 0.45); LOO seed-averaged 0.238 / 0.077,
+per seed 0.191 +/- 0.080 / 0.073 +/- 0.061; influence functions 0.056 / 0.089; LoGra 0.075 / 0.087.
+H1 (pseudo-authors here is austen_a alone, meaningless): Victorian 0.62 +/- 0.39; distinct 1.67 +/- 0.89; rank corr 0.38
+H2: influence functions 0.437 / 0.466; LoGra 0.387 / 0.458
+H3: LOO 0.397 at 9; Monte Carlo 0.502 (9), 0.394 (27), 0.302 (54), 0.201 (108), 0.059 (255)

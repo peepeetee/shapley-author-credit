@@ -1,0 +1,52 @@
+Author-signal test, stage 0.8M-ctx64 (the old study's model size and context). Ran on the MacBook (MPS) Dec 9, 2026, 2:11 to 2:15 AM ET, exit code 0.
+Script: code/pilot/signal_test.py. The base model was trained here for 10,000 steps.
+This is the run's own log, from the CONFIG line to the end.
+
+CONFIG layers=4 heads=4 dim=128 ctx=64 params=0.83M device=mps torch=2.9.1 authors=11 fine-tune steps=500 per-author=40
+  base step 2000: train loss 2.185 nats/char, 19 ms/step
+  base step 4000: train loss 1.686 nats/char, 19 ms/step
+  base step 6000: train loss 1.570 nats/char, 19 ms/step
+  base step 8000: train loss 1.513 nats/char, 19 ms/step
+  base step 10000: train loss 1.491 nats/char, 19 ms/step
+base model: 10000 steps in 188 s
+base model loss (nats/char): 1.439 on its own training books, 1.537 on the authors' held-out text
+output model: fine-tuned in 11 s
+cached sampling matches the plain forward pass to within 1.14e-05
+  fine-tuned 11 models, 23 at once: 2.0 s per model
+  fine-tuned 12 models, 23 at once: 2.0 s per model
+  fine-tuned 12 models, 23 at once: 1.9 s per model
+output model loss on the authors' held-out text: 1.500 nats/char (base 1.537)
+  scored prompt length 32
+
+RESULT layers=4 dim=128 ctx=64 params=0.83M steps=500: how often the prompt's author gets the most credit (chance 0.091); share = their share of credit
+prompt cont.  source             alone: names  share  rank   last-in: names  share   1 run  shifted labels
+    32    32  real text                 0.425  0.319  3.17            0.232  0.169   0.205           0.055
+    32    32  generated, T=0.7          0.082  0.088  5.93            0.116  0.109   0.114           0.075
+    32    32  generated, T=1.0          0.089  0.087  6.03            0.091  0.080   0.077           0.084
+
+With the prompt hidden from the scoring models (the continuation alone), alone-credit names the author:
+  prompt  32, continuation  32, real text          0.382
+  prompt  32, continuation  32, generated, T=0.7   0.084
+  prompt  32, continuation  32, generated, T=1.0   0.100
+
+Per author (prompt and continuation of half the context), alone-credit naming rate:
+     austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+       0.33      0.20      0.30      0.57      0.70      0.55      0.50      0.40      0.35      0.42      0.35   real text
+       0.07      0.10      0.10      0.10      0.05      0.00      0.10      0.15      0.05      0.12      0.05   generated, T=0.7
+       0.07      0.05      0.17      0.12      0.07      0.03      0.07      0.15      0.05      0.15      0.03   generated, T=1.0
+
+Samples (prompt >>> continuation):
+  [austen, prompt 32, generated, T=0.7] ' needless alarm of a lover.\n\nTwo' >>> ' saw be the night refloot, and t'
+  [trollope, prompt 32, generated, T=0.7] 'ires to rest feared and honoured' >>> ' to say nothing the dreadful inc'
+  [whitman, prompt 32, generated, T=0.7] 'ese days of order, ease, prosper' >>> 'ily on a doubt and there?"\n\n"You'
+  [doyle, prompt 32, generated, T=0.7] 'case. I stayed for the most part' >>> 'y of a led of courage with a lit'
+  [charlotte, prompt 32, generated, T=0.7] 'it not? A point worth considerin' >>> "g, when I don't know the little "
+  [emily, prompt 32, generated, T=0.7] 'aggravation of the constant torm' >>> ' the cheerful time bed some as t'
+  [austen, prompt 32, generated, T=1.0] ' needless alarm of a lover.\n\nTwo' >>> 'rd lord, Her voye. Persics and e'
+  [trollope, prompt 32, generated, T=1.0] 'ires to rest feared and honoured' >>> ' one of that he did his so dorse'
+  [whitman, prompt 32, generated, T=1.0] 'ese days of order, ease, prosper' >>> '. No conse? Wift ty, coming her '
+  [doyle, prompt 32, generated, T=1.0] 'case. I stayed for the most part' >>> 'y so could give merce. She givem'
+  [charlotte, prompt 32, generated, T=1.0] 'it not? A point worth considerin' >>> 'g talk me, you proceed to sit on'
+  [emily, prompt 32, generated, T=1.0] 'aggravation of the constant torm' >>> "s' circumstance in ound is in th"
+
+wrote pilot/0.8M-ctx64/signal.json; 2.0 s per fine-tune

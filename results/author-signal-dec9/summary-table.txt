@@ -1,0 +1,54 @@
+Author-signal test, all stages (Mac, Dec 9, 2026). Every number below is read by signal_table.py from the stage logs
+in this folder. 11 authors, 40 prompts per author (440 texts per row), chance = 0.091.
+"alone"   = the prompt's author is the one whose own model (base + that author) gains most on the text.
+"last-in" = the prompt's author is the one whose removal from the all-author model costs most (2-run average).
+
+stage                  params  ctx steps base loss authors output model     s/tune
+0.8M-ctx64              0.83M   64   500     1.439   1.537        1.500    1.9-2.0
+0.8M-ctx256             0.85M  256   500     1.275   1.384        1.334    5.6-5.7
+3M-ctx256               2.76M  256   500     1.172   1.313        1.250  13.1-13.2
+10M-ctx256             10.82M  256   500     1.115   1.285        1.215  29.2-29.7
+3M-ctx256-steps2000     2.76M  256  2000     1.172   1.313        1.230  52.2-52.6
+("base loss" = nats per character on the base model's own books; "authors" = the base model on the 11 authors' held-out
+ text; "output model" = the all-author model on that text; "s/tune" = seconds per fine-tuned model.)
+
+How often the prompt's author is named, alone:
+stage                        real 32+32      real 32+128     real 128+128    gen 0.7 32+32  gen 0.7 128+128   gen 0.7 192+64    gen 1.0 32+32  gen 1.0 128+128    gen min-max
+0.8M-ctx64                        0.425              -                -              0.082              -                -              0.089              -      0.082-0.089
+0.8M-ctx256                       0.495            0.770            0.761            0.123            0.114            0.123            0.089            0.125    0.089-0.125
+3M-ctx256                         0.505            0.759            0.745            0.118            0.148            0.152            0.098            0.127    0.098-0.152
+10M-ctx256                        0.486            0.766            0.755            0.130            0.139            0.145            0.102            0.136    0.093-0.150
+3M-ctx256-steps2000               0.480            0.709            0.705            0.118            0.125            0.130            0.093            0.116    0.093-0.164
+
+How often the prompt's author is named, last-in:
+stage                        real 32+32      real 32+128     real 128+128    gen 0.7 32+32  gen 0.7 128+128   gen 0.7 192+64    gen 1.0 32+32  gen 1.0 128+128    gen min-max
+0.8M-ctx64                        0.232              -                -              0.116              -                -              0.091              -      0.091-0.116
+0.8M-ctx256                       0.280            0.468            0.482            0.095            0.109            0.109            0.107            0.123    0.093-0.125
+3M-ctx256                         0.314            0.523            0.507            0.109            0.136            0.132            0.111            0.114    0.100-0.161
+10M-ctx256                        0.286            0.541            0.520            0.105            0.159            0.155            0.111            0.130    0.105-0.168
+3M-ctx256-steps2000               0.343            0.573            0.555            0.111            0.130            0.152            0.105            0.118    0.082-0.168
+
+(Columns are prompt+continuation in characters; real = the real text that follows the prompt; gen 0.7 / 1.0 = the
+ all-author model's continuation at that temperature; gen min-max = over every generated row of the stage's table.)
+
+Per author, alone, prompt and continuation of half the context each (real text / generated at T=0.7):
+  0.8M-ctx64
+        austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+          0.33      0.20      0.30      0.57      0.70      0.55      0.50      0.40      0.35      0.42      0.35   real text
+          0.07      0.10      0.10      0.10      0.05      0.00      0.10      0.15      0.05      0.12      0.05   generated, T=0.7
+  0.8M-ctx256
+        austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+          0.82      0.60      0.65      0.85      0.95      0.90      0.85      0.53      0.80      0.72      0.70   real text
+          0.23      0.07      0.17      0.28      0.03      0.00      0.03      0.23      0.15      0.07      0.00   generated, T=0.7
+  3M-ctx256
+        austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+          0.80      0.60      0.68      1.00      0.93      0.93      0.72      0.53      0.78      0.78      0.47   real text
+          0.10      0.07      0.20      0.55      0.03      0.05      0.03      0.17      0.15      0.23      0.05   generated, T=0.7
+  10M-ctx256
+        austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+          0.88      0.60      0.78      1.00      0.82      0.93      0.68      0.53      0.80      0.85      0.45   real text
+          0.17      0.05      0.23      0.60      0.03      0.03      0.05      0.12      0.07      0.15      0.03   generated, T=0.7
+  3M-ctx256-steps2000
+        austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+          0.90      0.62      0.72      1.00      0.57      0.88      0.57      0.53      0.90      0.80      0.25   real text
+          0.20      0.10      0.15      0.57      0.00      0.03      0.00      0.05      0.17      0.10      0.00   generated, T=0.7
