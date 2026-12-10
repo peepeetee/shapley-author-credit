@@ -33,10 +33,13 @@ code/       the study's modules: data (books.py), model (model.py), coalition ru
             credit methods (credit.py, similarity.py, influence.py, logra.py, trak.py), analysis scripts,
             and the checks (test_*.py). BOOKS.md lists every Gutenberg book used.
 rerun/      the 2.76M / 256-context runs: rerun.py, loo_rerun.py, summary.py, grad_rerun.py, compare.py,
-            the queue scripts run_rerun.sh / run_more.sh, and their checks (test_*.py, test_*.sh)
+            the queue scripts run_rerun.sh / run_more.sh, and their checks (test_*.py, test_*.sh).
+            trak_original.py is the TRAK file grad_rerun.py ran with; code/trak.py is a later copy with fixes
+            for Apple's MPS backend that gives the same numbers on CPU and CUDA. (The 3M run's log names this
+            file by its old path; only grad_rerun.py's default --trak-file was changed when it moved.)
 pilot/      the author-signal test: does generated text carry the author of its prompt? (signal_test.py)
-analysis/   scripts behind specific report numbers and figures (nov26/, fig3m/, nov5/), timing benchmarks
-nov18/nov5/ the Nov 5 trak.py, at the path grad_rerun.py loads it from (see the note there)
+analysis/   scripts behind specific report numbers and figures (stage2-queue/, stage4-loo-analysis/, figures-3M/),
+            timing benchmarks
 results/    the small tables behind the report's numbers (see "Results in this repository" below)
 ```
 
@@ -46,7 +49,7 @@ Nothing here contains book text or model weights. Both are rebuilt by the comman
 
 - Python 3.10 or newer and PyTorch 2.3 or newer (`torch.nn.attention.sdpa_kernel` is used). That is all the
   study code needs.
-- matplotlib for the figure scripts, numpy for `analysis/nov26/loo_exact_nov26.py`.
+- matplotlib for the figure scripts, numpy for `analysis/stage4-loo-analysis/loo_exact_nov26.py`.
 
 ```
 pip install -r requirements.txt
@@ -69,7 +72,7 @@ python code/test_influence.py    # influence functions vs retraining on logistic
 python code/test_logra.py        # LoGra vs retraining on softmax regression
 python code/test_trak.py         # TRAK vs retraining
 python code/similarity.py        # text-similarity self-check
-python rerun/test_grad_rerun.py code/trak.py   # grad_rerun.py's pieces against the code/ methods
+python rerun/test_grad_rerun.py rerun/grad_rerun.py rerun/trak_original.py   # grad_rerun.py's pieces against the code/ methods
 ```
 
 `rerun/test_rerun.sh`, `rerun/test_grad_e2e.sh`, `rerun/test_more.sh` and `rerun/test_mutants.sh` run the whole
@@ -132,7 +135,7 @@ Report numbers side by side with a rerun, and figures:
 
 ```
 python rerun/compare.py 3M=runs/3M/summary.json
-python analysis/fig3m/figures_3m.py runs/3M/summary-2seeds.txt figures-3m/
+python analysis/figures-3M/figures_3m.py runs/3M/summary-2seeds.txt figures-3m/
 ```
 
 ## Step 4: the earlier study (0.8M model, 64 context, 12 authors)
@@ -150,8 +153,8 @@ python code/checks.py data.pt run12x                  # does Shapley credit each
 python code/extra_nov18.py data.pt run12x             # Monte Carlo vs a separate truth; Banzhaf target (needs 10+ runs)
 python code/gradient_intervals.py data.pt run12x --models 5
 python code/loo_runs.py data.pt run12x --runs 200     # fresh leave-one-out runs: run12x/loo_runs.pt
-python analysis/nov26/loo_exact_nov26.py run12x/loo_runs.pt run12x/results_held_trak_total.json
-python analysis/nov26/effort_figure_v2.py run12x/results_held_trak_total.json loo_curve.json figures/   # Figure 1 right
+python analysis/stage4-loo-analysis/loo_exact_nov26.py run12x/loo_runs.pt run12x/results_held_trak_total.json
+python analysis/stage4-loo-analysis/effort_figure_v2.py run12x/results_held_trak_total.json loo_curve.json figures/   # Figure 1 right
 ```
 
 The positive control (an exact copy of Doyle as a second player):
@@ -161,10 +164,10 @@ python code/duplicate.py data.pt data_dup.pt --keep austen_a,dickens,trollope,sh
 python code/coalitions.py data_dup.pt rundup --base-steps 10000 --temperature 0.7
 ```
 
-`analysis/nov5/queue_nov5.py` and `finalize_nov5.sh` are the overnight queue that produced run8c and run12x; they
+`analysis/stage2-queue/queue_nov5.py` and `finalize_nov5.sh` are the overnight queue that produced run8c and run12x; they
 are kept as a record of the exact options. The 8-author runs use `--authors 8`.
 
-Known gap: `analysis/nov26/loo_analysis_nov26.py` and `floor_analysis_nov27.py` read a `truth_nov26.json` (exact
+Known gap: `analysis/stage4-loo-analysis/loo_analysis_nov26.py` and `floor_analysis_nov27.py` read a `truth_nov26.json` (exact
 Shapley credit per text) written by a short helper that was not kept. The same truth is in
 `results_held_trak_total.json` (`"shapley_share_pooled_seeds"`), which `loo_exact_nov26.py` uses.
 
@@ -191,19 +194,20 @@ for the 12-author runs.
 
 ## Results in this repository
 
-All small text and JSON tables; each file names the run it came from.
+All small text and JSON tables, one folder per stage of the study in the order it was done; each file names the run
+it came from.
 
 | Folder | What | Report |
 |---|---|---|
-| `results/3M-dec9/mac/` | 2.76M main run on the Mac: seed 0 summary (+ JSON), run logs, first gradient-method table | Results, Appendix D |
-| `results/3M-dec9/laptop/` | an independent 2.76M run with its own base model (seed 0), and 0.8M baseline tables | Appendix D, Table 1 |
-| `results/author-signal-dec9/`, `results/pilot-signal/` | the author-signal test, all stages | Appendix B |
-| `results/8-12-authors/` | the Nov 2 runs: 8 and 12 authors, held-out analysis, checks, positive control | Results, Appendix B |
-| `results/nov5/` | per-run results and bootstrap tables for run12, run12x, run8b, run8c, rundup | Figures 1-2, Appendix A |
-| `results/nov18/` | Monte Carlo vs a separate truth, Banzhaf target, gradient-method intervals, first 20 LOO runs | Results, Appendix C |
-| `results/nov26-loo200/` | the 200 fresh LOO runs: analysis, exact subset scoring, floor analysis, Figure 1 right curve | Results, Appendix C |
+| `results/stage1-8-and-12-authors/` | the Nov 2 runs: 8 and 12 authors, held-out analysis, checks, positive control | Results, Appendix B |
+| `results/stage2-more-runs-and-trak/` | per-run results and bootstrap tables for run12, run12x, run8b, run8c, rundup | Figures 1-2, Appendix A |
+| `results/stage3-separate-truth-checks/` | Monte Carlo vs a separate truth, Banzhaf target, gradient-method intervals, first 20 LOO runs | Results, Appendix C |
+| `results/stage4-200-loo-runs/` | the 200 fresh LOO runs: analysis, exact subset scoring, floor analysis, Figure 1 right curve | Results, Appendix C |
+| `results/stage5-author-signal-test/` | the author-signal test, all stages | Appendix B |
+| `results/stage6-3M-main/mac/` | 2.76M main run on the Mac: seed 0 summary (+ JSON), run logs, first gradient-method table | Results, Appendix D |
+| `results/stage6-3M-main/laptop/` | an independent 2.76M run with its own base model (seed 0), and 0.8M baseline tables | Appendix D, Table 1 |
 
-<!-- RESULTS STILL TO COME: the files below arrive Dec 10, 2026; add them to results/3M-dec9/mac/ -->
+<!-- RESULTS STILL TO COME: the files below arrive Dec 10, 2026; add them to results/stage6-3M-main/mac/ -->
 **Still to add (Dec 10, 2026):** `summary-2seeds.txt` and `summary.json` for the two-seed 2.76M table,
 `compare-mac-2seeds.txt`, the final gradient-method table (`mac-grad-2seeds-final.txt`), and the 0.8M / 64-context
 baseline on the same 11 authors (`0.8M-ctx64-11a-v2/summary.txt`).

@@ -1,6 +1,6 @@
 """One table from the author-signal logs in a folder (every number is read from the logs, none is typed).
 
-    python signal_table.py results/author-signal-dec9 > summary-table.txt
+    python signal_table.py results/stage5-author-signal-test > summary-table.txt
 """
 import re
 import sys

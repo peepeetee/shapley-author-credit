@@ -406,7 +406,7 @@ def main():
     p.add_argument("--only", default="similarity,logra,trak,influence", help="methods to compute, in this order")
     p.add_argument("--models", type=int, default=0, help="more all-author models to fine-tune and repeat the methods on")
     p.add_argument("--if-models", type=int, default=4, help="how many of them get influence functions")
-    p.add_argument("--trak-file", default="nov18/nov5/trak.py", help="the trak.py to use (the Nov 5 original)")
+    p.add_argument("--trak-file", default="rerun/trak_original.py", help="the trak.py to use (the original TRAK file)")
     p.add_argument("--stop-after", type=int, help="stop after this many author solves of influence functions (restart test)")
     p.add_argument("--print", action="store_true", help="only print the table from what is saved")
     args = p.parse_args()

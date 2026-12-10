@@ -34,7 +34,7 @@ if [ "$1" = unit ]; then
   export CREDIT_LAYERS=2 CREDIT_HEADS=2 CREDIT_DIM=16 CREDIT_CTX=32 PYTHONPATH=$HERE:$ROOT0_/code QUICK=1
   for f in $M/u*.py; do
     tried=$((tried + 1))
-    if $PY $HERE/test_grad_rerun.py $f $ROOT0_/nov18/nov5/trak.py > $f.log 2>&1; then echo "NOT CAUGHT: $(basename $f)"
+    if $PY $HERE/test_grad_rerun.py $f $ROOT0_/rerun/trak_original.py > $f.log 2>&1; then echo "NOT CAUGHT: $(basename $f)"
     else caught=$((caught + 1)); echo "caught: $(basename $f .py): $(grep -h "AssertionError" $f.log | tail -1 | cut -c1-120)"; fi
   done
 else

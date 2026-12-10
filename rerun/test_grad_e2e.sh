@@ -10,7 +10,7 @@ T=$1; SCRIPT=${2:-$ROOT0_/rerun/grad_rerun.py}
 SRC=${SRC:?set SRC to a finished tiny rerun.py run folder (4 authors, 4 seeds)}
 PY=${PY:-python3}
 HERE=$ROOT0_/rerun   # PYTHONPATH below also needs code/
-TRAK=${TRAK:-$ROOT0_/nov18/nov5/trak.py}
+TRAK=${TRAK:-$ROOT0_/rerun/trak_original.py}
 DATA=${DATA:-$(pwd)/data11.pt}   # built by code/books.py
 export CREDIT_LAYERS=2 CREDIT_HEADS=2 CREDIT_DIM=32 CREDIT_CTX=128 PYTHONPATH=$HERE:$ROOT0_/code PYTHONUNBUFFERED=1
 rm -rf "$T"; mkdir -p "$T"; cd "$T" || exit 1

@@ -34,7 +34,7 @@ def load(path, name):
 
 
 G = load(sys.argv[1] if len(sys.argv) > 1 else "grad_rerun.py", "grad_rerun_under_test")
-TRAK = load(sys.argv[2] if len(sys.argv) > 2 else "nov18/nov5/trak.py", "trak_file")
+TRAK = load(sys.argv[2] if len(sys.argv) > 2 else "rerun/trak_original.py", "trak_file")
 assert CTX == 32, "run with CREDIT_LAYERS=2 CREDIT_HEADS=2 CREDIT_DIM=16 CREDIT_CTX=32"
 
 
