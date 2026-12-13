@@ -1,0 +1,119 @@
+2026-12-09 10:39:01 base model: 20000 steps in 117 s
+2026-12-09 10:39:13 11 authors, 2047 coalitions, sets 32+32@0.7, 40 outputs per author; done so far: [0, 0]
+2026-12-09 10:40:04 seed 0: 64/2047 coalitions, 0.80 s each, 0.44 h left in this seed
+2026-12-09 10:40:55 seed 0: 128/2047 coalitions, 0.80 s each, 0.43 h left in this seed
+2026-12-09 10:41:46 seed 0: 192/2047 coalitions, 0.80 s each, 0.41 h left in this seed
+2026-12-09 10:42:37 seed 0: 256/2047 coalitions, 0.80 s each, 0.40 h left in this seed
+2026-12-09 10:43:28 seed 0: 320/2047 coalitions, 0.80 s each, 0.38 h left in this seed
+2026-12-09 10:44:19 seed 0: 384/2047 coalitions, 0.80 s each, 0.37 h left in this seed
+2026-12-09 10:45:10 seed 0: 448/2047 coalitions, 0.80 s each, 0.35 h left in this seed
+2026-12-09 10:46:01 seed 0: 512/2047 coalitions, 0.80 s each, 0.34 h left in this seed
+2026-12-09 10:46:52 seed 0: 576/2047 coalitions, 0.80 s each, 0.33 h left in this seed
+2026-12-09 10:47:43 seed 0: 640/2047 coalitions, 0.80 s each, 0.31 h left in this seed
+2026-12-09 10:48:34 seed 0: 704/2047 coalitions, 0.80 s each, 0.30 h left in this seed
+2026-12-09 10:49:25 seed 0: 768/2047 coalitions, 0.80 s each, 0.28 h left in this seed
+2026-12-09 10:50:16 seed 0: 832/2047 coalitions, 0.80 s each, 0.27 h left in this seed
+2026-12-09 10:51:06 seed 0: 896/2047 coalitions, 0.80 s each, 0.25 h left in this seed
+2026-12-09 10:51:57 seed 0: 960/2047 coalitions, 0.80 s each, 0.24 h left in this seed
+2026-12-09 10:52:48 seed 0: 1024/2047 coalitions, 0.80 s each, 0.23 h left in this seed
+2026-12-09 10:53:39 seed 0: 1088/2047 coalitions, 0.80 s each, 0.21 h left in this seed
+2026-12-09 10:54:30 seed 0: 1152/2047 coalitions, 0.80 s each, 0.20 h left in this seed
+2026-12-09 10:55:21 seed 0: 1216/2047 coalitions, 0.80 s each, 0.18 h left in this seed
+2026-12-09 10:56:12 seed 0: 1280/2047 coalitions, 0.80 s each, 0.17 h left in this seed
+2026-12-09 10:57:02 seed 0: 1344/2047 coalitions, 0.80 s each, 0.16 h left in this seed
+2026-12-09 10:57:53 seed 0: 1408/2047 coalitions, 0.80 s each, 0.14 h left in this seed
+2026-12-09 10:58:44 seed 0: 1472/2047 coalitions, 0.80 s each, 0.13 h left in this seed
+2026-12-09 10:59:35 seed 0: 1536/2047 coalitions, 0.80 s each, 0.11 h left in this seed
+2026-12-09 11:00:26 seed 0: 1600/2047 coalitions, 0.80 s each, 0.10 h left in this seed
+2026-12-09 11:01:17 seed 0: 1664/2047 coalitions, 0.80 s each, 0.08 h left in this seed
+2026-12-09 11:02:08 seed 0: 1728/2047 coalitions, 0.80 s each, 0.07 h left in this seed
+2026-12-09 11:02:59 seed 0: 1792/2047 coalitions, 0.80 s each, 0.06 h left in this seed
+2026-12-09 11:03:50 seed 0: 1856/2047 coalitions, 0.80 s each, 0.04 h left in this seed
+2026-12-09 11:04:41 seed 0: 1920/2047 coalitions, 0.80 s each, 0.03 h left in this seed
+2026-12-09 11:05:32 seed 0: 1984/2047 coalitions, 0.80 s each, 0.01 h left in this seed
+2026-12-09 11:06:22 seed 0: 2047/2047 coalitions, 0.80 s each, 0.00 h left in this seed
+2026-12-09 11:06:22 seed 0 finished
+2026-12-09 11:07:13 seed 1: 64/2047 coalitions, 0.80 s each, 0.44 h left in this seed
+2026-12-09 11:08:04 seed 1: 128/2047 coalitions, 0.80 s each, 0.43 h left in this seed
+2026-12-09 11:08:55 seed 1: 192/2047 coalitions, 0.80 s each, 0.41 h left in this seed
+2026-12-09 11:09:46 seed 1: 256/2047 coalitions, 0.80 s each, 0.40 h left in this seed
+2026-12-09 11:10:37 seed 1: 320/2047 coalitions, 0.80 s each, 0.38 h left in this seed
+2026-12-09 11:11:28 seed 1: 384/2047 coalitions, 0.80 s each, 0.37 h left in this seed
+2026-12-09 11:12:19 seed 1: 448/2047 coalitions, 0.80 s each, 0.35 h left in this seed
+2026-12-09 11:13:10 seed 1: 512/2047 coalitions, 0.80 s each, 0.34 h left in this seed
+2026-12-09 11:14:01 seed 1: 576/2047 coalitions, 0.80 s each, 0.33 h left in this seed
+2026-12-09 11:14:52 seed 1: 640/2047 coalitions, 0.80 s each, 0.31 h left in this seed
+2026-12-09 11:15:43 seed 1: 704/2047 coalitions, 0.80 s each, 0.30 h left in this seed
+2026-12-09 11:16:34 seed 1: 768/2047 coalitions, 0.80 s each, 0.28 h left in this seed
+2026-12-09 11:17:25 seed 1: 832/2047 coalitions, 0.80 s each, 0.27 h left in this seed
+2026-12-09 11:18:16 seed 1: 896/2047 coalitions, 0.80 s each, 0.25 h left in this seed
+2026-12-09 11:19:07 seed 1: 960/2047 coalitions, 0.80 s each, 0.24 h left in this seed
+2026-12-09 11:19:58 seed 1: 1024/2047 coalitions, 0.80 s each, 0.23 h left in this seed
+2026-12-09 11:20:49 seed 1: 1088/2047 coalitions, 0.80 s each, 0.21 h left in this seed
+2026-12-09 11:21:39 seed 1: 1152/2047 coalitions, 0.80 s each, 0.20 h left in this seed
+2026-12-09 11:22:31 seed 1: 1216/2047 coalitions, 0.80 s each, 0.18 h left in this seed
+2026-12-09 11:23:21 seed 1: 1280/2047 coalitions, 0.80 s each, 0.17 h left in this seed
+2026-12-09 11:24:12 seed 1: 1344/2047 coalitions, 0.80 s each, 0.16 h left in this seed
+2026-12-09 12:11:14 11 authors, 2047 coalitions, sets 32+32@0.7, 40 outputs per author; done so far: [2047, 1344]
+2026-12-09 12:12:06 seed 1: 1408/2047 coalitions, 0.82 s each, 0.15 h left in this seed
+2026-12-09 12:12:57 seed 1: 1472/2047 coalitions, 0.81 s each, 0.13 h left in this seed
+2026-12-09 12:13:48 seed 1: 1536/2047 coalitions, 0.81 s each, 0.11 h left in this seed
+2026-12-09 12:14:39 seed 1: 1600/2047 coalitions, 0.80 s each, 0.10 h left in this seed
+2026-12-09 12:15:31 seed 1: 1664/2047 coalitions, 0.80 s each, 0.09 h left in this seed
+2026-12-09 12:16:22 seed 1: 1728/2047 coalitions, 0.80 s each, 0.07 h left in this seed
+2026-12-09 12:17:13 seed 1: 1792/2047 coalitions, 0.80 s each, 0.06 h left in this seed
+2026-12-09 12:18:04 seed 1: 1856/2047 coalitions, 0.80 s each, 0.04 h left in this seed
+2026-12-09 12:18:55 seed 1: 1920/2047 coalitions, 0.80 s each, 0.03 h left in this seed
+2026-12-09 12:19:46 seed 1: 1984/2047 coalitions, 0.80 s each, 0.01 h left in this seed
+2026-12-09 12:20:36 seed 1: 2047/2047 coalitions, 0.80 s each, 0.00 h left in this seed
+2026-12-09 12:20:36 seed 1 finished
+2026-12-09 14:13:56 leave-one-out run 0: 12 s
+2026-12-09 14:14:05 leave-one-out run 1: 9 s
+2026-12-09 14:14:15 leave-one-out run 2: 9 s
+2026-12-09 14:14:24 leave-one-out run 3: 10 s
+2026-12-09 14:14:34 leave-one-out run 4: 10 s
+2026-12-09 14:14:44 leave-one-out run 5: 9 s
+2026-12-09 14:14:53 leave-one-out run 6: 9 s
+2026-12-09 14:15:02 leave-one-out run 7: 9 s
+2026-12-09 14:15:12 leave-one-out run 8: 9 s
+2026-12-09 14:15:21 leave-one-out run 9: 9 s
+2026-12-09 14:15:30 leave-one-out run 10: 9 s
+2026-12-09 14:15:39 leave-one-out run 11: 9 s
+2026-12-09 14:15:49 leave-one-out run 12: 9 s
+2026-12-09 14:15:58 leave-one-out run 13: 9 s
+2026-12-09 14:16:07 leave-one-out run 14: 9 s
+2026-12-09 14:16:16 leave-one-out run 15: 9 s
+2026-12-09 14:16:26 leave-one-out run 16: 9 s
+2026-12-09 14:16:35 leave-one-out run 17: 9 s
+2026-12-09 14:16:44 leave-one-out run 18: 9 s
+2026-12-09 14:16:56 leave-one-out run 19: 11 s
+2026-12-09 14:17:05 leave-one-out run 20: 9 s
+2026-12-09 14:17:14 leave-one-out run 21: 9 s
+2026-12-09 14:17:24 leave-one-out run 22: 9 s
+2026-12-09 14:17:33 leave-one-out run 23: 9 s
+2026-12-09 14:17:43 leave-one-out run 24: 10 s
+2026-12-09 14:17:53 leave-one-out run 25: 10 s
+2026-12-09 14:18:03 leave-one-out run 26: 10 s
+2026-12-09 14:18:12 leave-one-out run 27: 10 s
+2026-12-09 14:18:22 leave-one-out run 28: 10 s
+2026-12-09 14:18:32 leave-one-out run 29: 10 s
+2026-12-09 14:18:41 leave-one-out run 30: 10 s
+2026-12-09 14:18:51 leave-one-out run 31: 10 s
+2026-12-09 14:19:01 leave-one-out run 32: 10 s
+2026-12-09 14:19:10 leave-one-out run 33: 10 s
+2026-12-09 14:19:20 leave-one-out run 34: 10 s
+2026-12-09 14:19:30 leave-one-out run 35: 10 s
+2026-12-09 14:19:39 leave-one-out run 36: 10 s
+2026-12-09 14:19:49 leave-one-out run 37: 10 s
+2026-12-09 14:19:58 leave-one-out run 38: 10 s
+2026-12-09 14:20:08 leave-one-out run 39: 10 s
+2026-12-09 14:20:17 leave-one-out run 40: 10 s
+2026-12-09 14:20:27 leave-one-out run 41: 10 s
+2026-12-09 14:20:37 leave-one-out run 42: 10 s
+2026-12-09 14:20:46 leave-one-out run 43: 10 s
+2026-12-09 14:20:56 leave-one-out run 44: 10 s
+2026-12-09 14:21:05 leave-one-out run 45: 10 s
+2026-12-09 14:21:15 leave-one-out run 46: 10 s
+2026-12-09 14:21:25 leave-one-out run 47: 10 s
+2026-12-09 14:21:34 leave-one-out run 48: 10 s
+2026-12-09 14:21:44 leave-one-out run 49: 10 s

@@ -43,7 +43,8 @@ analysis/   scripts behind specific report numbers and figures (stage2-queue/, s
 results/    the small tables behind the report's numbers (see "Results in this repository" below)
 ```
 
-Nothing here contains book text or model weights. Both are rebuilt by the commands below.
+Nothing here contains model weights or the books' text, which are rebuilt by the commands below. The only text
+from the (public-domain) books is the short prompts inside the `outputs.pt` files in `results/raw-tables/`.
 
 ## Requirements
 
@@ -167,9 +168,9 @@ python code/coalitions.py data_dup.pt rundup --base-steps 10000 --temperature 0.
 `analysis/stage2-queue/queue_nov5.py` and `finalize_nov5.sh` are the overnight queue that produced run8c and run12x; they
 are kept as a record of the exact options. The 8-author runs use `--authors 8`.
 
-Known gap: `analysis/stage4-loo-analysis/loo_analysis_nov26.py` and `floor_analysis_nov27.py` read a `truth_nov26.json` (exact
-Shapley credit per text) written by a short helper that was not kept. The same truth is in
-`results_held_trak_total.json` (`"shapley_share_pooled_seeds"`), which `loo_exact_nov26.py` uses.
+`analysis/stage4-loo-analysis/loo_analysis_nov26.py` and `floor_analysis_nov27.py` read `truth_nov26.json` (exact
+Shapley credit per text for run12x, rundup, run8b and run8c), written by `analysis/stage4-loo-analysis/dump_truth_nov26.py`
+(run it from the folder that holds the run folders). The file itself is in `results/stage4-200-loo-runs/`.
 
 ## Step 5: the author-signal test
 
@@ -206,6 +207,7 @@ it came from.
 | `results/stage5-author-signal-test/` | the author-signal test, all stages | Appendix B |
 | `results/stage6-3M-main/mac/` | 2.76M main run on the Mac: seed 0 summary (+ JSON), run logs, first gradient-method table | Results, Appendix D |
 | `results/stage6-3M-main/laptop/` | an independent 2.76M run with its own base model (seed 0), and 0.8M baseline tables | Appendix D, Table 1 |
+| `results/raw-tables/` | the raw tables the laptop runs saved (`utility.pt`, `loo_runs.pt`, `outputs.pt`, method credits), so every table above can be recomputed without training; see its README | Appendices B-D |
 
 <!-- RESULTS STILL TO COME: the files below arrive Dec 10, 2026; add them to results/stage6-3M-main/mac/ -->
 **Still to add (Dec 10, 2026):** `summary-2seeds.txt` and `summary.json` for the two-seed 2.76M table,
@@ -224,10 +226,9 @@ meant for a GitHub Release (or Zenodo) on this repository:
 | `runs/3M-ctx256-11a-v2/outputs.pt`, `methods_held.pt`, `methods_grad_runs.pt` | about 1 MB | Mac |
 | `runs/3M-ctx256-11a-v2/base.pt`, `full.pt` (2.76M base and all-author weights, optional) | 11 MB each | Mac |
 | `runs/0.8M-ctx64-11a-v2/utility.pt`, `loo_runs.pt` | a few MB | Mac (written Dec 10) |
-| 3M laptop run `utility.pt`, `loo_runs.pt` | about 23 MB | laptop |
-| run12x / run8b / run8c / rundup `utility.pt` and the 200-run `loo_runs.pt` | a few MB each | laptop |
 
-With `utility.pt` and `loo_runs.pt` in a run folder, `rerun/summary.py` (or `code/hypotheses.py` for the 12-author
+The laptop's tables (the 0.8M 12- and 8-author runs and the laptop's 2.76M and 0.8M 11-author runs) are already in
+`results/raw-tables/`; their model weights are not shared. With `utility.pt` and `loo_runs.pt` in a run folder, `rerun/summary.py` (or `code/hypotheses.py` for the 12-author
 runs) rebuilds every table without any training. `data11.pt` / `data.pt` are not shared because they contain the
 book text; build them with step 2.
 

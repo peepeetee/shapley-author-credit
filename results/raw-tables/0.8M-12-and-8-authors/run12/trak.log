@@ -1,0 +1,5 @@
+TRAK on the all-author model: 60 s
+TRAK with 8 models: 512 s in all
+TRAK, 1 model    own author's share of each text's positive credit: 0.19 0.18 0.20 0.21 0.48 0.15 0.17 0.12 0.21 0.27 0.25 0.12
+TRAK, 8 models   own author's share of each text's positive credit: 0.16 0.12 0.16 0.17 0.53 0.17 0.21 0.11 0.11 0.24 0.24 0.07
+wrote run12\methods_trak.pt
