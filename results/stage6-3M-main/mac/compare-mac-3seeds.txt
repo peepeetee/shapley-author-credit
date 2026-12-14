@@ -1,0 +1,285 @@
+Side by side: the Mac's 3M table with a third seed (2.76M parameters, 256-character context, the rerun's 11
+authors, THREE seeds of exact Shapley on the Mac's one base model, 50 fresh leave-one-out runs), beside the
+two-seed table the report uses, seed 0 alone, the laptop's one 3M seed and the Mac's 10M seed. Held-out text
+unless a line says otherwise. Made Dec 13, 2026, 5:24 PM ET by code/rerun/compare.py and tools/cross3s.py from
+mac-summary-3seeds.txt, mac-summary-2seeds.txt, mac-summary-seed0.txt, laptop-summary-seed0.txt and
+mac-10M-summary-seed0-loo50.txt in this folder (the block at the end also reads mac-grad-2seeds-final.txt and
+mac-grad-3seeds.txt). It adds to compare-mac-2seeds.txt and answers one question: does a third seed change
+what the two seeds showed?
+
+Short answer (my reading; details below): no. The third seed is 0.034 and 0.035 from the first two, which are
+0.032 apart, and it moved the truth by 0.010. On held-out text every misallocation row moved by 0.011 or less
+and the main table's comparisons all came out on the same side: averaged leave-one-out is level with the
+equal split (0.265 against 0.270; it was 0.260 against 0.264), pay-by-volume is worse (0.298), one
+leave-one-out run is worse (0.339), and Monte Carlo Shapley passes the equal split between 144 and 240 models
+and reaches 0.154 at 600. One detail of the methods without retraining moved: TRAK on the main model is now
+equal to the equal split (0.270 both) instead of just under it. It is still one base model and 50
+leave-one-out runs.
+
+What the columns rest on
+- Mac 3M (3 seeds): three seeds of all 2,047 coalitions on the Mac's one base model (seed 0 finished Dec 9 at
+  11:51 AM, seed 1 Dec 9 at 10:08 PM, seed 2 Dec 13 at 5:07 PM) and the same 50 fresh leave-one-out runs as
+  before. The truth is the average of the three seeds. Seed 2 ran on Dec 13 from 5:05 AM to 5:07 PM in one
+  try. The Mac ran at about half speed from about 8 AM on (21.15 s per coalition over the whole seed). That
+  costs time; I know of no way it could change the arithmetic, and seed 2 sits as close to the other two
+  seeds as they sit to each other. mac-summary-3seeds.txt has the md5 of the Mac's
+  runs/3M-ctx256-11a-v2/summary-3seeds.txt (ca5df0c0aaeb57eee1bdc75441d3bd4d, 168 lines, 17,481 bytes). The
+  Mac's summary-2seeds.txt still has its md5 of Dec 9 (27a709e4a334755a9eda866d012f0514).
+- Only the truth changed. tools/truthcheck.py finds the 48 lines that depend only on the fresh runs or on the
+  data identical in the two-seed and the three-seed table (the leave-one-out shares, the pay-by-volume
+  shares, the leave-one-out credit tables and the fresh-run part of the "top-credited author" lines), and it
+  checks that the first line says seeds [0, 1, 2] with 2,047 coalitions each and that every row "exact
+  Shapley, one seed" carries three numbers. It fails on each of 7 planted faults and on the two-seed table put
+  in the new table's place, and it passes on 2 planted changes in lines that depend on the truth.
+- How the rows are graded (the summary's own header line): the equal split, pay-by-volume and the fresh
+  leave-one-out rows against the three seeds averaged; one seed's own leave-one-out ("one full run") and
+  Monte Carlo Shapley against the other two seeds averaged. In the two-seed column the same rows are graded
+  against the two seeds averaged and against the other seed.
+- "Exact Shapley, one seed" (0.030, 0.025, 0.032) is one seed against the average of the other two. Two seeds
+  averaged are less noisy than one, so this is a smaller distance than seed against seed, and it is not the
+  same measure as the two-seed table's 0.032. The seed-against-seed distances are in the block at the end.
+- The block at the end derives each seed's own table from the printed ones: exact Shapley is linear in the
+  utility and the truth is exact Shapley on the utility averaged over the seeds, so seed 1 = 2 x (two seeds) -
+  seed 0 and seed 2 = 3 x (three seeds) - 2 x (two seeds), cell by cell. No run printed seed 1 or seed 2
+  alone. The printed cells have one decimal, so the block first reproduces 28 known numbers and prints
+  nothing new if one is off (by more than 0.004 for a derived seed, 0.003 for the gradient shares, 0.0015
+  for the rest); among them are the four printed seed distances 0.032, 0.030, 0.025 and 0.032, which come
+  out exactly. The rounding band it prints redraws every printed cell within its rounding.
+- The rows from "group ratio" down are computed from the printed credit tables (one decimal), so read them to
+  two decimals. The same holds for the lines "graded against each truth" in the block, where the two-seed
+  equal split comes out at 0.265 for the printed 0.264.
+- The methods without retraining: mac-grad-3seeds.txt is what rerun/grad_rerun.py --print printed on the Mac
+  at 5:13 PM (md5 28f782b7647b89f1befc8c802c69dc32, 90 lines, 10,457 bytes). With --print the script computes
+  no method again and writes nothing (read in the code); it grades the saved outputs of Dec 9 and 10 against
+  the truth in the utility table, which now has three seeds. Their distances from averaged leave-one-out and
+  from pay-by-volume are unchanged, as they should be.
+- The intervals behind "all fresh runs" redraw the 50 leave-one-out runs and hold the truth fixed. Laptop 3M
+  and Mac 10M have one seed each, so their "one full run" and Monte Carlo rows are graded against the same
+  seed and are flattered.
+
+How to read it (my reading of the numbers below)
+- The truth is stable across seeds. The three seeds are 0.032, 0.034 and 0.035 apart (the last two derived;
+  rounding bands 0.033 to 0.036 and 0.033 to 0.037). The two-seed truth and the three-seed truth are 0.010
+  apart, and each seed alone is 0.020, 0.016 and 0.022 from the three-seed truth. No exact Shapley share moved
+  by more than 0.004: Emily Bronte 0.026 to 0.022, Austen 0.091 to 0.088, Trollope 0.108 to 0.111, Anne Bronte
+  0.073 to 0.076.
+- The base model still matters more than the seed: the three-seed truth is 0.103 from the laptop's 3M shares
+  (0.102 with two seeds) and 0.065 from the Mac's 10M shares (0.068).
+- Averaged leave-one-out is still level with the equal split: 0.265 over 50 runs (0.251 to 0.285 when the
+  runs are redrawn) against 0.270; with two seeds 0.260 (0.245 to 0.279) against 0.264. Graded against each
+  seed alone, leave-one-out minus the equal split is -0.008, -0.007 and -0.002, so it is never clearly ahead
+  and never behind on this base model. One run gives 0.339 and beats the equal split 24% of the time, as
+  before; 20 runs give 0.268 and 50 runs 0.265, so more runs stop helping at about the equal split.
+- Pay-by-volume moved the most, from 0.287 to 0.298: it is at 0.320 against seed 2 alone and at 0.288 and
+  0.289 against seeds 0 and 1. It is worse than the equal split against every truth.
+- Monte Carlo Shapley at 12, 144, 240, 480 and 600 models: 0.484, 0.309, 0.257, 0.172, 0.154 (two seeds:
+  0.479, 0.312, 0.259, 0.172, 0.151). It passes the equal split between 144 and 240 models, and at 600 models
+  it is at 0.154 where leave-one-out at the same cost is at 0.265.
+- One seed's own leave-one-out (not the fresh runs) is 0.277, 0.374 and 0.423 for the three seeds, and it now
+  names the text's author 0.970 of the time, which is 32 of 33; with two seeds it was 1.000, so the one miss
+  is seed 2's (my inference from the two numbers). Exact Shapley and the 50 runs averaged name every text's
+  author, one fresh run 0.993, and exact Shapley window by window 0.909 (0.895 with two seeds).
+- Why leave-one-out levels off, unchanged: its own-text credit is 0.59 of Shapley's. The swap test takes it
+  from 0.265 to 0.203, which removes 23%, as with two seeds (0.260 to 0.200); the other way round gives 0.301
+  (0.294). Against each seed alone the swap removes 28%, 19% and 25%. Group ratios: Austen 0.98, Victorians
+  0.76, Brontes 0.70, distinct styles 2.05 (two seeds: 0.94, 0.77, 0.70, 2.04).
+- Generated text still does not carry its author: exact Shapley names the prompt's author 0.136 (32+32
+  characters) and 0.175 (128+128) of the time (two seeds 0.136 and 0.170; chance 0.091). Pay-by-volume stays
+  the best cheap rule there (0.204 and 0.159; equal split 0.408 and 0.370; leave-one-out over 50 runs 0.322
+  and 0.298). In those two sections the rows graded against the averaged truth and the Monte Carlo rows moved
+  by 0.006 or less.
+- The methods without retraining, on the main model, against three seeds (two seeds in brackets): text
+  similarity 0.265 (0.259), LoGra 0.214 (0.208), TRAK with one model 0.270 (0.263), influence functions 0.251
+  (0.243), TRAK with 8 models 0.243 (0.234); the equal split is 0.270 (0.264). Every score rose by 0.006 to
+  0.009, about as much as the equal split, but TRAK with one model is now equal to the equal split, not
+  0.001 under it. Over every all-author model: TRAK 0.251 +/- 0.015 (9 models; 7 below the equal split and 1
+  equal to it; with two seeds 0.244 +/- 0.015 and 8 below), LoGra 0.271 +/- 0.022 (0.264 +/- 0.022),
+  influence functions 0.281 +/- 0.026 (5 models; 0.272 +/- 0.025). So TRAK is still the only one of the three
+  under the equal split on average, and its interval still ends under it. These intervals are over the
+  models and hold the truth fixed.
+What I would write. If the report moves to three seeds: three seeds of exact Shapley, 0.032 to 0.035 apart;
+equal split 0.270, pay-by-volume 0.298, leave-one-out 0.339 with one run and 0.265 with 50 (0.251 to 0.285),
+Monte Carlo Shapley 0.154 at 600 models; one base model, 50 leave-one-out runs. If it stays at two seeds, one
+sentence covers it: a third seed moved no row of the main table by more than 0.011 and changed no comparison.
+
+
+Mac 3M (3 seeds): mac-summary-3seeds.txt (text), 11 authors, 3 seed(s), 50 fresh leave-one-out runs
+Mac 3M (2 seeds): mac-summary-2seeds.txt (text), 11 authors, 2 seed(s), 50 fresh leave-one-out runs
+Mac 3M (seed 0 only): mac-summary-seed0.txt (text), 11 authors, 1 seed(s), 50 fresh leave-one-out runs
+laptop 3M (1 seed): laptop-summary-seed0.txt (text), 11 authors, 1 seed(s), 50 fresh leave-one-out runs
+Mac 10M (1 seed, 50 runs): mac-10M-summary-seed0-loo50.txt (text), 11 authors, 1 seed(s), 50 fresh leave-one-out runs
+
+section: held-out text. Misallocated revenue against exact Shapley unless the row says otherwise.
+The report column: 0.8M model, 64 context, 12 authors (Austen in two halves), 11 full runs, 200 fresh runs.
+                                                                                report                 Mac 3M (3 seeds)                 Mac 3M (2 seeds)             Mac 3M (seed 0 only)               laptop 3M (1 seed)        Mac 10M (1 seed, 50 runs)
+models per leave-one-out run                                                        13                               12                               12                               12                               12                               12
+equal split                                                                      0.295                            0.270                            0.264                            0.274                            0.291                            0.294
+pay-by-volume                                                                     0.35                            0.298                            0.287                            0.287                            0.322                            0.300
+exact Shapley, one run against the others                                        0.035                            0.029                            0.032                                                                                                   
+leave-one-out, one full run                                                0.44 +-0.12              0.277, 0.374, 0.423                     0.266, 0.369                            0.279                            0.398                            0.213
+one full run and Monte Carlo are graded against                            all 11 runs                the other seed(s)                the other seed(s)        the same seed (flattered)        the same seed (flattered)        the same seed (flattered)
+leave-one-out, 1 fresh run                                                       0.442                            0.339                            0.335                            0.334                            0.389                            0.369
+leave-one-out, 10 fresh runs                                                     0.308                            0.273                            0.268                            0.271                            0.305                            0.321
+leave-one-out, 20 fresh runs                                                     0.282                            0.268                            0.262                            0.267                            0.302                            0.320
+leave-one-out, 50 fresh runs                                                     0.257                            0.265                            0.260                            0.266                            0.299                            0.319
+leave-one-out, all fresh runs                         0.246 (200 runs; 0.210 to 0.301)  0.265 (50 runs; 0.251 to 0.285)  0.260 (50 runs; 0.245 to 0.279)  0.266 (50 runs; 0.250 to 0.284)  0.299 (50 runs; 0.278 to 0.324)  0.319 (50 runs; 0.301 to 0.339)
+Monte Carlo Shapley, 1 x leave-one-out's models                                   0.49                            0.484                            0.479                            0.477                            0.515                            0.515
+Monte Carlo Shapley, 12 x                                                         0.25                            0.309                            0.312                            0.306                            0.333                            0.302
+Monte Carlo Shapley, 20 x                                                         0.20                            0.257                            0.259                            0.257                            0.271                            0.244
+Monte Carlo Shapley, 40 x                                                         0.14                            0.172                            0.172                            0.164                            0.174                            0.153
+names the text's author: exact Shapley                                            1.00                             1.00                             1.00                             1.00                             1.00                             1.00
+names the text's author: one leave-one-out run                                    0.69                             0.99                             0.99                             0.99                             1.00                             1.00
+names the text's author: averaged leave-one-out                                   0.92                             1.00                             1.00                             1.00                             1.00                             1.00
+Shapley share of Shakespeare                                                     0.000                            0.080                            0.081                            0.080                            0.066                            0.104
+Shapley share of Whitman                                                         0.000                            0.000                            0.000                            0.000                            0.000                            0.000
+group ratio, Austen                                                  1.48 (two halves)                             0.98                             0.94                             0.89                             1.06                             0.81
+group ratio, Victorians                                                           1.03                             0.76                             0.77                             0.76                             0.75                             0.76
+group ratio, Brontes                                                              0.56                             0.70                             0.70                             0.71                             0.58                             0.64
+group ratio, distinct styles                                                      2.10                             2.05                             2.04                             2.13                             2.44                             2.23
+Brontes: part of Shapley credit earned on other texts                             0.47                             0.24                             0.25                             0.25                             0.29                             0.25
+leave-one-out's own-text credit / Shapley's                                       0.49                             0.59                             0.59                             0.59                             0.58                             0.59
+swap: leave-one-out own + Shapley other                                          0.131                            0.203                            0.200                            0.192                            0.160                            0.116
+swap: Shapley own + leave-one-out other                                          0.229                            0.301                            0.294                            0.301                            0.340                            0.334
+
+Mac 3M (3 seeds): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  austen            +103.6    -32.2     +61.1    -20.0          0.088      0.086
+  dickens            +63.5    +47.7     +32.3     -5.1          0.137      0.057
+  trollope           +92.4     -2.5     +54.3     -9.4          0.111      0.094
+  shakespeare       +235.8   -170.9    +181.5   -123.8          0.080      0.121
+  whitman           +103.4   -180.7     +38.9     -3.7          0.000      0.074
+  twain             +118.3    -65.0     +58.9     -5.4          0.066      0.112
+  doyle              +68.6    -39.5     +33.6     -2.2          0.036      0.066
+  anne               +36.8    +24.8     +13.1     +1.4          0.076      0.030
+  charlotte          +57.8    +77.5     +27.0     +1.2          0.166      0.059
+  eliot             +143.6    +35.3    +103.7     -4.8          0.220      0.207
+  emily              +68.7    -51.1     +42.3     +3.5          0.022      0.096
+
+Mac 3M (2 seeds): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  austen            +103.3    -27.8     +61.1    -20.0          0.091      0.086
+  dickens            +63.5    +49.5     +32.3     -5.1          0.137      0.057
+  trollope           +92.3     -3.3     +54.3     -9.4          0.108      0.094
+  shakespeare       +236.1   -169.1    +181.5   -123.8          0.081      0.121
+  whitman           +103.5   -179.6     +38.9     -3.7          0.000      0.074
+  twain             +118.6    -65.9     +58.9     -5.4          0.064      0.112
+  doyle              +68.9    -38.1     +33.6     -2.2          0.037      0.066
+  anne               +36.8    +23.8     +13.1     +1.4          0.073      0.030
+  charlotte          +57.7    +78.8     +27.0     +1.2          0.165      0.059
+  eliot             +143.6    +37.2    +103.7     -4.8          0.219      0.207
+  emily              +68.6    -47.3     +42.3     +3.5          0.026      0.096
+
+Mac 3M (seed 0 only): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  austen            +101.8    -22.2     +61.1    -20.0          0.097      0.086
+  dickens            +63.1    +46.0     +32.3     -5.1          0.132      0.057
+  trollope           +92.5     +0.2     +54.3     -9.4          0.113      0.094
+  shakespeare       +237.4   -171.0    +181.5   -123.8          0.081      0.121
+  whitman           +103.0   -183.7     +38.9     -3.7          0.000      0.074
+  twain             +117.1    -65.3     +58.9     -5.4          0.063      0.112
+  doyle              +68.7    -43.5     +33.6     -2.2          0.031      0.066
+  anne               +36.7    +21.1     +13.1     +1.4          0.070      0.030
+  charlotte          +57.3    +77.7     +27.0     +1.2          0.164      0.059
+  eliot             +142.7    +40.5    +103.7     -4.8          0.222      0.207
+  emily              +68.0    -45.2     +42.3     +3.5          0.028      0.096
+
+laptop 3M (1 seed): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  anne               +48.3    +33.3     +25.0     -3.2          0.108      0.054
+  austen            +102.7    -25.9     +66.4    -23.1          0.102      0.108
+  charlotte          +60.2    +81.3     +25.4     -1.1          0.188      0.060
+  dickens            +61.6    +48.6     +32.4     -2.5          0.146      0.074
+  doyle              +85.3    -39.1     +48.9     -1.9          0.061      0.117
+  eliot             +118.1    +31.3     +79.0    -17.8          0.198      0.152
+  emily              +51.3    -48.0     +27.7     -3.2          0.004      0.061
+  shakespeare       +214.8   -165.4    +157.4   -121.8          0.066      0.088
+  trollope           +79.0     -8.6     +47.1     -6.3          0.093      0.101
+  twain             +107.5    -83.1     +51.0     -9.2          0.032      0.104
+  whitman           +105.4   -168.5     +38.1     -6.0          0.000      0.080
+
+Mac 10M (1 seed, 50 runs): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  austen            +108.8     +1.9     +64.6    -23.3          0.112      0.091
+  dickens            +71.1    +69.0     +37.9    -11.0          0.142      0.059
+  trollope          +100.1     +9.1     +57.5    -12.9          0.110      0.098
+  shakespeare       +238.1   -135.3    +183.1   -124.6          0.104      0.129
+  whitman           +107.4   -192.5     +42.1     -6.0          0.000      0.079
+  twain             +127.0    -59.9     +62.6     -4.3          0.068      0.128
+  doyle              +72.2    -65.1     +36.4     -8.0          0.007      0.063
+  anne               +39.6    +45.1     +16.0    -12.0          0.086      0.009
+  charlotte          +64.8    +94.6     +28.4     -6.2          0.161      0.049
+  eliot             +143.9    +64.5    +104.2    -15.2          0.211      0.196
+  emily              +66.8    -83.6     +42.3     +2.7          0.000      0.099
+
+Distances and sums over the summaries' shares (computed by tools/cross3s.py from the printed credit tables and rows,
+with compare.py's own functions; the first 28 lines repeat known numbers as a check)
+  CHECK (0.032 printed, two seeds): seed 0 against seed 1 (seed 1 derived)                                0.032
+  CHECK (0.030 printed): seed 0 against seeds 1 and 2 averaged (derived)                                  0.030
+  CHECK (0.025 printed): seed 1 against seeds 0 and 2 averaged (derived)                                  0.025
+  CHECK (0.032 printed): seed 2 against seeds 0 and 1 averaged (derived)                                  0.032
+  CHECK (0.270 printed): equal split against the three-seed truth                                         0.270
+  CHECK (0.265 printed): averaged leave-one-out (50 runs) against the three-seed truth                    0.265
+  CHECK (0.298 printed): pay-by-volume against the three-seed truth                                       0.298
+  CHECK (0.203 printed): swap, three seeds: leave-one-out own + Shapley other                             0.203
+  CHECK (0.301 printed): swap, three seeds: Shapley own + leave-one-out other                             0.301
+  CHECK (0.102 before): two-seed truth against the laptop's 3M                                            0.102
+  CHECK (0.068 before): two-seed truth against the Mac's 10M                                              0.068
+  CHECK (0.265 printed): text similarity shares against the three-seed truth's printed shares             0.264
+  CHECK (0.214 printed): LoGra shares against the three-seed truth's printed shares                       0.214
+  CHECK (0.270 printed): TRAK, 1 model shares against the three-seed truth's printed shares               0.269
+  CHECK (0.251 printed): influence functions shares against the three-seed truth's printed shares         0.251
+  CHECK (0.243 printed): TRAK, 8 models shares against the three-seed truth's printed shares              0.242
+  CHECK (0.278 +/- 0.017 printed): LoGra, mean of the 8 more models                                       0.278
+  CHECK (0.278 +/- 0.017 printed): LoGra, 95% t half-width over the 8 more models                         0.017
+  CHECK (0.249 +/- 0.017 printed): TRAK, 1 model, mean of the 8 more models                               0.249
+  CHECK (0.249 +/- 0.017 printed): TRAK, 1 model, 95% t half-width over the 8 more models                 0.017
+  CHECK (0.289 +/- 0.023 printed): influence functions, mean of the 4 more models                         0.288
+  CHECK (0.289 +/- 0.023 printed): influence functions, 95% t half-width over the 4 more models           0.023
+  CHECK (0.244 +/- 0.015 before): TRAK, 1 model over all models, two seeds: mean                          0.244
+  CHECK (0.244 +/- 0.015 before): TRAK, 1 model over all models, two seeds: half-width                    0.015
+  CHECK (0.264 +/- 0.022 before): LoGra over all models, two seeds: mean                                  0.264
+  CHECK (0.264 +/- 0.022 before): LoGra over all models, two seeds: half-width                            0.022
+  CHECK (0.272 +/- 0.025 before): influence functions over all models, two seeds: mean                    0.272
+  CHECK (0.272 +/- 0.025 before): influence functions over all models, two seeds: half-width              0.025
+  seed 0 against seed 2 (derived)                                                                         0.034
+  seed 1 against seed 2 (derived)                                                                         0.035
+  two-seed truth against three-seed truth (what the third seed moved)                                     0.010
+  seed 0 alone against the three-seed truth                                                               0.020
+  seed 1 alone against the three-seed truth (derived)                                                     0.016
+  seed 2 alone against the three-seed truth (derived)                                                     0.022
+  three-seed truth against the laptop's 3M (two base models of one size)                                  0.103
+  three-seed truth against the Mac's 10M (one seed)                                                       0.065
+  averaged leave-one-out on the two machines (unchanged by the third seed)                                0.129
+  pay nothing for other texts (Shapley own-text credit only), three seeds                                 0.349
+  leave-one-out own-text credit only, three seeds                                                         0.353
+  averaged leave-one-out (50 runs) and the equal split, graded against each truth:
+    seed 0 alone             leave-one-out 0.266   equal split 0.273   difference -0.008   pay-by-volume 0.288   swap test 0.266 to 0.192 (28%)
+    seed 1 alone (derived)   leave-one-out 0.254   equal split 0.261   difference -0.007   pay-by-volume 0.289   swap test 0.254 to 0.206 (19%)
+    seed 2 alone (derived)   leave-one-out 0.280   equal split 0.282   difference -0.002   pay-by-volume 0.320   swap test 0.280 to 0.210 (25%)
+    two seeds                leave-one-out 0.260   equal split 0.265   difference -0.005   pay-by-volume 0.288   swap test 0.260 to 0.200 (23%)
+    three seeds              leave-one-out 0.265   equal split 0.270   difference -0.005   pay-by-volume 0.298   swap test 0.265 to 0.203 (23%)
+  rounding band of the derived seed-to-seed distances (every printed cell redrawn within +-0.05, 2,000 times; 95%):
+    seed 0 against seed 1    0.031 to 0.033
+    seed 0 against seed 2    0.033 to 0.036
+    seed 1 against seed 2    0.033 to 0.037
+  methods without retraining, every all-author model (the main one and the more models): mean, 95% t half-width, models below the equal split
+    two seeds    TRAK, 1 model        0.244 +/- 0.015   (9 models; main model 0.263; 8 of 9 below the equal split's 0.264, 0 equal to it at three decimals)
+    two seeds    LoGra                0.264 +/- 0.022   (9 models; main model 0.208; 4 of 9 below the equal split's 0.264, 1 equal to it at three decimals)
+    two seeds    influence functions  0.272 +/- 0.025   (5 models; main model 0.243; 1 of 5 below the equal split's 0.264, 1 equal to it at three decimals)
+    two seeds    TRAK, 8 models       0.234, text similarity 0.259, equal split 0.264
+    three seeds  TRAK, 1 model        0.251 +/- 0.015   (9 models; main model 0.270; 7 of 9 below the equal split's 0.270, 1 equal to it at three decimals)
+    three seeds  LoGra                0.271 +/- 0.022   (9 models; main model 0.214; 4 of 9 below the equal split's 0.270, 0 equal to it at three decimals)
+    three seeds  influence functions  0.281 +/- 0.026   (5 models; main model 0.251; 1 of 5 below the equal split's 0.270, 0 equal to it at three decimals)
+    three seeds  TRAK, 8 models       0.243, text similarity 0.265, equal split 0.270
+  exact Shapley shares   author: seed 0, seed 1 (derived), seed 2 (derived), two seeds, three seeds, laptop 3M, Mac 10M
+    austen       0.097  0.086  0.080  0.091  0.088  0.102  0.112
+    dickens      0.132  0.141  0.137  0.137  0.137  0.146  0.142
+    trollope     0.113  0.103  0.117  0.108  0.111  0.093  0.110
+    shakespeare  0.081  0.081  0.077  0.081  0.080  0.066  0.104
+    whitman      0.000  0.000  0.000  0.000  0.000  0.000  0.000
+    twain        0.063  0.065  0.069  0.064  0.066  0.032  0.068
+    doyle        0.031  0.044  0.033  0.037  0.036  0.061  0.007
+    anne         0.070  0.076  0.081  0.073  0.076  0.108  0.086
+    charlotte    0.164  0.166  0.169  0.165  0.166  0.188  0.161
+    eliot        0.222  0.215  0.223  0.219  0.220  0.198  0.211
+    emily        0.028  0.024  0.013  0.026  0.022  0.004  0.000

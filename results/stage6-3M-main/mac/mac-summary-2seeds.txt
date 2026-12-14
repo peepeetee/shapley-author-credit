@@ -1,0 +1,168 @@
+runs/3M-ctx256-11a-v2: 11 authors, 500 fine-tune steps, seeds finished [0, 1], coalitions done per seed [2047, 2047], 50 fresh leave-one-out runs
+
+=== held-out text: 11 texts, 2 finished seed(s)
+    graded against exact Shapley on: all seeds averaged (equal split, pay-by-volume, fresh leave-one-out runs); the other seed(s) (one seed's leave-one-out, Monte Carlo)
+exact Shapley shares:   austen 0.091  dickens 0.136  trollope 0.108  shakespeare 0.081  whitman 0.000  twain 0.064  doyle 0.037  anne 0.073  charlotte 0.165  eliot 0.219  emily 0.026
+leave-one-out shares:   austen 0.086  dickens 0.057  trollope 0.094  shakespeare 0.120  whitman 0.074  twain 0.112  doyle 0.066  anne 0.030  charlotte 0.059  eliot 0.206  emily 0.096   (50 fresh runs averaged)
+pay-by-volume shares:   austen 0.139  dickens 0.089  trollope 0.075  shakespeare 0.271  whitman 0.035  twain 0.049  doyle 0.045  anne 0.066  charlotte 0.107  eliot 0.090  emily 0.033
+top-credited author is the text's author (chance 0.091): exact Shapley 1.000, one seed's leave-one-out 1.000, one fresh leave-one-out run 0.993, all 50 averaged 1.000
+misallocated revenue:
+  equal split                       0.264
+  pay-by-volume                     0.287
+  leave-one-out, one seed           0.266, 0.369
+  exact Shapley, one seed           0.032   (one seed against the other seeds: how far apart two runs of the truth are)
+  leave-one-out,   1 fresh runs     0.335   (95% of subsets 0.218 to 0.491; beats equal split 24%; 12 models)
+  leave-one-out,   2 fresh runs     0.298   (95% of subsets 0.211 to 0.445; beats equal split 33%; 24 models)
+  leave-one-out,   5 fresh runs     0.277   (95% of subsets 0.220 to 0.347; beats equal split 39%; 60 models)
+  leave-one-out,  10 fresh runs     0.268   (95% of subsets 0.234 to 0.309; beats equal split 48%; 120 models)
+  leave-one-out,  20 fresh runs     0.262   (95% of subsets 0.241 to 0.285; beats equal split 57%; 240 models)
+  leave-one-out,  50 fresh runs     0.260   (all the runs; redrawing the runs, 95% 0.245 to 0.279; 600 models)
+  Monte Carlo Shapley,   12 models  0.479   (used 11 on average)
+  Monte Carlo Shapley,   24 models  0.442   (used 21 on average)
+  Monte Carlo Shapley,   48 models  0.418   (used 43 on average)
+  Monte Carlo Shapley,   60 models  0.405   (used 57 on average)
+  Monte Carlo Shapley,   96 models  0.350   (used 93 on average)
+  Monte Carlo Shapley,  120 models  0.327   (used 117 on average)
+  Monte Carlo Shapley,  144 models  0.312   (used 140 on average)
+  Monte Carlo Shapley,  240 models  0.259   (used 237 on average)
+  Monte Carlo Shapley,  480 models  0.172   (used 478 on average)
+  Monte Carlo Shapley,  600 models  0.151   (used 598 on average)
+credit in 0.001 nats per character; rows: the author credited, columns: the author the text came from
+  exact Shapley
+                  austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+  austen          +103.3      -2.4      +4.8     -12.4     -20.3      -8.9      +1.2      +7.5      -6.2      +8.4      +0.5
+  dickens           +4.7     +63.5      +7.0      -3.4      -3.4     +13.9      +5.0      +9.7      +6.1      +2.8      +7.1
+  trollope         +10.3      +3.9     +92.3      -6.4     -11.4      -5.5      +4.4      +0.6      +0.5      +4.3      -4.0
+  shakespeare      -20.4     -12.8     -17.0    +236.1     +13.8     -27.4     -20.2     -22.5     -16.1     -25.4     -21.1
+  whitman          -24.2     -15.9     -17.8      +3.0    +103.5     -21.8     -18.4     -21.6     -16.5     -23.2     -23.2
+  twain             -9.1      -4.5      -9.6      -7.0      -8.9    +118.6      -6.6      -6.1      -5.5      -5.0      -3.6
+  doyle             -1.1      +5.0      -0.0     -12.5     -13.0      -7.5     +68.9      -0.7      -3.5      -2.9      -1.9
+  anne             +13.5      +2.5      +1.7      -7.4     -10.9      +3.7      -2.3     +36.8      +7.2      +3.1     +12.7
+  charlotte         +7.9      +8.4      +4.8      -0.7      +6.2      +0.2      +2.1     +17.8     +57.7     +12.6     +19.5
+  eliot            +13.6      +5.3     +12.1      -0.8      -6.2      +0.9      +4.4      +4.7      +1.3    +143.6      +1.9
+  emily             -0.8      -2.1      -8.4     -13.2     -18.7      +3.1      -8.7      +5.3      +1.5      -5.3     +68.6
+  leave-one-out, 50 fresh runs averaged
+                  austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+  austen           +61.1      -2.8      -0.2      -6.6      -4.7      -3.8      -0.3      +1.9      -4.2      +2.4      -1.7
+  dickens           -1.7     +32.3      +0.4      -3.5      -0.2      -2.1      -0.3      +1.2      -0.9      +0.8      +1.2
+  trollope          +0.4      -0.8     +54.3      -4.0      -2.6      -1.6      +0.5      -1.2      +0.2      +0.9      -1.2
+  shakespeare      -12.3      -8.8     -16.4    +181.5      -6.8     -19.6     -11.8     -12.2     -10.1     -15.8     -10.0
+  whitman           -1.1      -0.2      -0.6      -0.8     +38.9      -0.7      -1.3      -2.5      +1.9      +1.4      +0.2
+  twain             -1.7      -0.5      -1.1      -2.4      +0.0     +58.9      -0.0      -1.1      +0.1      +0.3      +1.0
+  doyle             -0.2      +0.6      -0.6      -1.7      +0.4      -2.7     +33.6      -0.6      +0.7      +1.3      +0.6
+  anne              +1.6      -0.2      -1.1      -1.6      +0.4      -0.1      -2.2     +13.1      +1.2      +0.5      +2.9
+  charlotte         -3.1      -0.6      -0.7      -3.8      +3.2      -3.2      -1.4      +3.5     +27.0      +1.7      +5.6
+  eliot             -0.0      -0.7      +2.3      -3.6      -0.6      -1.8      -0.2      +0.0      -0.5    +103.7      +0.3
+  emily             +0.0      +0.1      -1.1      -0.0      +1.6      -0.5      +0.0      -0.0      +2.7      +0.7     +42.3
+
+=== generated outputs 32+32@0.7: 440 texts, 2 finished seed(s)
+    graded against exact Shapley on: all seeds averaged (equal split, pay-by-volume, fresh leave-one-out runs); the other seed(s) (one seed's leave-one-out, Monte Carlo)
+exact Shapley shares:   austen 0.132  dickens 0.129  trollope 0.106  shakespeare 0.300  whitman 0.000  twain 0.000  doyle 0.047  anne 0.046  charlotte 0.049  eliot 0.192  emily 0.000
+leave-one-out shares:   austen 0.130  dickens 0.063  trollope 0.056  shakespeare 0.564  whitman 0.029  twain 0.031  doyle 0.008  anne 0.000  charlotte 0.000  eliot 0.116  emily 0.003   (50 fresh runs averaged)
+pay-by-volume shares:   austen 0.139  dickens 0.089  trollope 0.075  shakespeare 0.271  whitman 0.035  twain 0.049  doyle 0.045  anne 0.066  charlotte 0.107  eliot 0.090  emily 0.033
+top-credited author is the text's author (chance 0.091): exact Shapley 0.136, one seed's leave-one-out 0.093, one fresh leave-one-out run 0.111, all 50 averaged 0.148
+misallocated revenue:
+  equal split                       0.404
+  pay-by-volume                     0.203
+  leave-one-out, one seed           0.264, 0.312
+  exact Shapley, one seed           0.063   (one seed against the other seeds: how far apart two runs of the truth are)
+  leave-one-out,   1 fresh runs     0.389   (95% of subsets 0.200 to 0.700; beats equal split 61%; 12 models)
+  leave-one-out,   2 fresh runs     0.370   (95% of subsets 0.186 to 0.700; beats equal split 68%; 24 models)
+  leave-one-out,   5 fresh runs     0.363   (95% of subsets 0.198 to 0.637; beats equal split 72%; 60 models)
+  leave-one-out,  10 fresh runs     0.348   (95% of subsets 0.217 to 0.556; beats equal split 76%; 120 models)
+  leave-one-out,  20 fresh runs     0.337   (95% of subsets 0.249 to 0.457; beats equal split 89%; 240 models)
+  leave-one-out,  50 fresh runs     0.327   (all the runs; redrawing the runs, 95% 0.258 to 0.434; 600 models)
+  Monte Carlo Shapley,   12 models  0.455   (used 11 on average)
+  Monte Carlo Shapley,   24 models  0.426   (used 21 on average)
+  Monte Carlo Shapley,   48 models  0.401   (used 43 on average)
+  Monte Carlo Shapley,   60 models  0.378   (used 57 on average)
+  Monte Carlo Shapley,   96 models  0.316   (used 93 on average)
+  Monte Carlo Shapley,  120 models  0.293   (used 117 on average)
+  Monte Carlo Shapley,  144 models  0.269   (used 140 on average)
+  Monte Carlo Shapley,  240 models  0.216   (used 237 on average)
+  Monte Carlo Shapley,  480 models  0.149   (used 478 on average)
+  Monte Carlo Shapley,  600 models  0.132   (used 598 on average)
+credit in 0.001 nats per character; rows: the author credited, columns: the author the text came from
+  exact Shapley
+                  austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+  austen            +4.1      +5.3      +4.2     +17.4      +3.8      +8.6      +9.4      +1.7     +23.4      +9.8      +4.2
+  dickens          +12.1      +7.3      +4.3      +2.4      +4.3      +7.9      +9.6      +9.9      +7.6     +19.5      +4.5
+  trollope         +14.3      +7.9      +1.3      +1.3      +3.2      +9.1      +8.2      +6.0     +15.6      -0.1      +7.1
+  shakespeare       +7.8     +31.0      +7.6    +100.8      +3.8      +5.3      -8.8     +12.6      +5.3      +0.5     +42.9
+  whitman          -11.4     -17.4      -2.2      -6.1      -3.7     -17.6     -15.6     -14.5      -8.2     -13.0      -6.0
+  twain             -3.2      -6.8      -6.4      -3.2      -8.9      -8.4      -0.7      -2.8      -4.5      -7.1      -5.4
+  doyle             +1.1      +5.6      +1.8      -0.2      -0.4      +2.3      +4.3      +4.6      +5.9      +2.9      +4.5
+  anne              +4.7      +0.5      +1.2      +1.7      +5.1      +7.9      +6.0      -4.6      +7.8      -0.0      +1.4
+  charlotte         +1.2      +8.1      -1.3      +5.3      +5.9      +3.7      +2.8      -0.4      +2.9      +4.2      +1.9
+  eliot             +7.3     +19.6      +8.1     +12.3      +9.4      +6.9      +7.0      +9.7      +8.9     +42.4      +1.5
+  emily             -3.9      -6.5      -7.8      -1.3      -6.3      +1.8      -2.0      -5.7      -3.5      -3.2      -0.9
+  leave-one-out, 50 fresh runs averaged
+                  austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+  austen            +3.1      +1.9      +5.7     +11.6      -0.7      +3.8      +2.3      -1.3     +14.5      +3.2      +2.5
+  dickens           +3.0      +0.8      +1.4      +0.9      +1.6      +2.5      +0.2      -0.2      -1.6     +12.1      +2.1
+  trollope          +5.0      -0.5      +1.7      -0.4      +0.0      +2.0      +3.3      -1.2     +10.4      -2.0      +1.7
+  shakespeare       +9.4     +36.2      +8.3     +82.2      +2.0      +7.5      -0.3     +13.9      +4.7      +0.8     +37.0
+  whitman           +0.5      -0.7      +2.7      +0.7      +2.7      +1.6      -0.8      +0.2      +0.0      +0.9      +2.4
+  twain             +1.5      +0.8      +0.8      -0.6      +2.5      -0.3      +2.9      +0.3      +0.3      +2.5      +0.3
+  doyle             +1.1      -1.3      +2.0      -1.9      +0.6      +0.4      -0.1      -0.5      +0.3      +0.9      +1.3
+  anne              -1.0      -2.9      -1.7      -2.9      -0.3      +4.9      -1.5      -5.6      -0.5      -1.0      -0.1
+  charlotte         +0.2      +0.5      +0.9      +0.5      +0.9      +1.1      -2.5      -2.2      -3.6      +0.2      -0.2
+  eliot             -0.2     +10.7      +1.6      -2.4      +1.4      +1.7      -1.0      -2.5      -0.5     +33.2      -0.4
+  emily             +0.7      +1.6      +0.0      +1.5      +0.7      +3.9      -0.5      -3.6      -2.6      -1.5      +0.7
+
+=== generated outputs 128+128@0.7: 440 texts, 2 finished seed(s)
+    graded against exact Shapley on: all seeds averaged (equal split, pay-by-volume, fresh leave-one-out runs); the other seed(s) (one seed's leave-one-out, Monte Carlo)
+exact Shapley shares:   austen 0.133  dickens 0.100  trollope 0.113  shakespeare 0.299  whitman 0.000  twain 0.000  doyle 0.032  anne 0.051  charlotte 0.102  eliot 0.170  emily 0.000
+leave-one-out shares:   austen 0.130  dickens 0.037  trollope 0.078  shakespeare 0.565  whitman 0.033  twain 0.000  doyle 0.030  anne 0.000  charlotte 0.002  eliot 0.125  emily 0.000   (50 fresh runs averaged)
+pay-by-volume shares:   austen 0.139  dickens 0.089  trollope 0.075  shakespeare 0.271  whitman 0.035  twain 0.049  doyle 0.045  anne 0.066  charlotte 0.107  eliot 0.090  emily 0.033
+top-credited author is the text's author (chance 0.091): exact Shapley 0.170, one seed's leave-one-out 0.130, one fresh leave-one-out run 0.137, all 50 averaged 0.166
+misallocated revenue:
+  equal split                       0.371
+  pay-by-volume                     0.157
+  leave-one-out, one seed           0.237, 0.398
+  exact Shapley, one seed           0.033   (one seed against the other seeds: how far apart two runs of the truth are)
+  leave-one-out,   1 fresh runs     0.405   (95% of subsets 0.173 to 0.701; beats equal split 48%; 12 models)
+  leave-one-out,   2 fresh runs     0.367   (95% of subsets 0.173 to 0.701; beats equal split 59%; 24 models)
+  leave-one-out,   5 fresh runs     0.349   (95% of subsets 0.189 to 0.632; beats equal split 65%; 60 models)
+  leave-one-out,  10 fresh runs     0.325   (95% of subsets 0.198 to 0.537; beats equal split 75%; 120 models)
+  leave-one-out,  20 fresh runs     0.313   (95% of subsets 0.228 to 0.431; beats equal split 86%; 240 models)
+  leave-one-out,  50 fresh runs     0.299   (all the runs; redrawing the runs, 95% 0.233 to 0.407; 600 models)
+  Monte Carlo Shapley,   12 models  0.434   (used 11 on average)
+  Monte Carlo Shapley,   24 models  0.411   (used 21 on average)
+  Monte Carlo Shapley,   48 models  0.390   (used 43 on average)
+  Monte Carlo Shapley,   60 models  0.365   (used 57 on average)
+  Monte Carlo Shapley,   96 models  0.300   (used 93 on average)
+  Monte Carlo Shapley,  120 models  0.274   (used 117 on average)
+  Monte Carlo Shapley,  144 models  0.256   (used 140 on average)
+  Monte Carlo Shapley,  240 models  0.203   (used 237 on average)
+  Monte Carlo Shapley,  480 models  0.134   (used 478 on average)
+  Monte Carlo Shapley,  600 models  0.117   (used 598 on average)
+credit in 0.001 nats per character; rows: the author credited, columns: the author the text came from
+  exact Shapley
+                  austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+  austen           +21.5      +8.4      +6.0      +6.2      +5.9      +6.2      +4.1     +13.1      +8.9      +9.5      +7.4
+  dickens           +9.5      +9.1      +5.5      +6.4      +3.2      +7.6      +8.7      +7.2      +5.6      +5.4      +5.5
+  trollope          +4.8      +3.7      +9.4      +5.1      +2.1      +6.0     +13.4      +5.5      +9.3      +6.1     +17.7
+  shakespeare       +0.7      +1.1     +21.7    +100.4     +52.7     +11.9      +7.7      +2.3      +8.6      +4.0      +8.2
+  whitman          -14.7     -15.2      -9.7      -4.5      +1.2     -14.5     -10.4     -15.2     -11.7     -11.6     -10.7
+  twain             -3.5      -2.8      -5.6      -5.2      -4.4      -7.9      -4.8      -3.7      -2.4      -3.2      -4.4
+  doyle             +1.3      +4.0      +2.8      +1.8      -1.8      +1.6      +6.0      +0.2      +3.3      +2.6      +1.8
+  anne              +4.4      +4.3      +3.5      +0.8      +0.3      +5.4      +3.8      +3.5      +4.6      +3.7      +3.0
+  charlotte         +9.4      +7.2      +6.5      +2.8      +3.7      +6.9     +10.4      +9.0      +4.5      +8.8      +5.5
+  eliot            +23.4     +10.0     +24.1      +6.1      +5.4     +19.6      +8.1      +3.2      +6.4     +10.7      +7.4
+  emily             -3.3      -3.0      -5.9      -6.2      -9.3      -2.3      -4.7      -2.0      -6.3      -2.6      -2.8
+  leave-one-out, 50 fresh runs averaged
+                  austen   dickens  trollope shakespea   whitman     twain     doyle      anne charlotte     eliot     emily
+  austen           +14.4      +4.5      +1.6      +1.3      +3.7      +1.0      +0.1      +8.8      +3.5      +6.7      +1.5
+  dickens           +1.1      +3.9      -0.9      +1.9      +1.6      +1.3      +2.1      +0.8      -0.6      +2.1      -0.0
+  trollope          -0.9      +1.7      +3.6      +0.2      +1.3      +0.8      +6.5      +1.0      +2.0      +2.2      +9.7
+  shakespeare       +2.8      +6.5     +19.2     +84.4     +39.8     +14.1     +10.2      +4.8      +9.5      +7.2      +5.5
+  whitman           -0.0      +0.1      -1.2      +3.2      +6.8      +0.3      +0.9      +0.7      +0.3      +2.0      -1.1
+  twain             -0.5      +0.3      -2.3      +0.8      +1.1      -0.9      -1.0      -0.5      +0.3      +0.7      -1.1
+  doyle             +0.2      +2.2      +0.0      +1.2      +1.7      -0.6      +3.8      +0.2      -0.6      +2.7      -0.0
+  anne              -1.4      -0.2      -1.3      -1.8      +0.4      -0.2      -1.0      +0.1      -0.7      +0.3      -0.9
+  charlotte         -2.5      +0.9      -1.7      -0.3      +1.6      -0.2      +3.1      +2.7      -2.2      +1.7      -2.2
+  eliot            +11.4      +4.1     +13.1      +0.8      +0.6     +10.6      +1.9      +0.0      -1.8      +5.5      -1.0
+  emily             -0.5      -0.3      -1.2      +1.2      -0.1      -0.7      -0.2      -0.7      -2.2      +1.6      +0.0
+
+held-out text, window by window: exact Shapley names the window's author 0.895 of the time

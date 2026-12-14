@@ -205,14 +205,12 @@ it came from.
 | `results/stage3-separate-truth-checks/` | Monte Carlo vs a separate truth, Banzhaf target, gradient-method intervals, first 20 LOO runs | Results, Appendix C |
 | `results/stage4-200-loo-runs/` | the 200 fresh LOO runs: analysis, exact subset scoring, floor analysis, Figure 1 right curve | Results, Appendix C |
 | `results/stage5-author-signal-test/` | the author-signal test, all stages | Appendix B |
-| `results/stage6-3M-main/mac/` | 2.76M main run on the Mac: seed 0 summary (+ JSON), run logs, first gradient-method table | Results, Appendix D |
+| `results/stage6-3M-main/mac/` | 2.76M main run on the Mac: seed 0 summary (+ JSON), run logs, first gradient-method table; the two-seed and three-seed tables (`mac-summary-2seeds.txt`, `mac-summary-3seeds.txt`, the report's final numbers) with their comparisons (`compare-mac-*.txt`) and gradient-method tables (`mac-grad-2seeds-final.txt`, `mac-grad-3seeds.txt`); the Mac's 0.8M / 64-context baseline on the same 11 authors (`mac-0.8M-summary.txt`, `compare-mac-0.8M.txt`) | Results, Appendix D |
 | `results/stage6-3M-main/laptop/` | an independent 2.76M run with its own base model (seed 0), and 0.8M baseline tables | Appendix D, Table 1 |
+| `results/stage7-10M-check/` | the 10.8M check on the Mac, one seed: with 20 and with 50 fresh LOO runs, and its comparison with 3M | Results (robustness), Appendix C |
 | `results/raw-tables/` | the raw tables the laptop runs saved (`utility.pt`, `loo_runs.pt`, `outputs.pt`, method credits), so every table above can be recomputed without training; see its README | Appendices B-D |
 
-<!-- RESULTS STILL TO COME: the files below arrive Dec 10, 2026; add them to results/stage6-3M-main/mac/ -->
-**Still to add (Dec 10, 2026):** `summary-2seeds.txt` and `summary.json` for the two-seed 2.76M table,
-`compare-mac-2seeds.txt`, the final gradient-method table (`mac-grad-2seeds-final.txt`), and the 0.8M / 64-context
-baseline on the same 11 authors (`0.8M-ctx64-11a-v2/summary.txt`).
+The helper scripts behind the Dec 11-13 comparison files are in `analysis/dec13-tools/` (see its README.txt). `rerun/run_dec13.sh` is the queue that ran the extra Mac runs (more 10M LOO runs, a third 3M seed, a second base model, a second 10M seed); `rerun/test_dec13.sh` and `rerun/test_dec13_mutants.sh` test it on a tiny model.
 
 ## Larger files (GitHub Release)
 

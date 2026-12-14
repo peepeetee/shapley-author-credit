@@ -1,0 +1,263 @@
+Side by side: the Mac's 10M seed (10.8M parameters, 256-character context, the rerun's 11 authors, ONE seed)
+beside the 3M tables and the Mac's 0.8M baseline. Held-out text unless a line says otherwise. Made Dec 11,
+2026, 4:39 AM ET by code/rerun/compare.py from mac-10M-summary-seed0.txt, mac-summary-seed0.txt,
+mac-summary-2seeds.txt, laptop-summary-seed0.txt and mac-0.8M-summary.txt in this folder. It adds to
+compare-mac-2seeds.txt and compare-mac-0.8M.txt, which describe the other columns, and answers one question:
+do the 3M findings hold at 10M?
+
+Short answer (my reading; details below): yes, with one change. Exact Shapley's shares, pay-by-volume, Monte
+Carlo Shapley and the generated text behave at 10M as at 3M. Averaged leave-one-out is level with the equal
+split at 3M and behind it at 10M (0.333 against 0.294), on one seed and 20 runs.
+
+What the columns rest on
+- Mac 10M (1 seed): one seed of all 2,047 coalitions (Dec 10, 9:03 AM to Dec 11, 1:50 AM, about 29.5 s per
+  coalition) and 20 fresh leave-one-out runs (1:50 to 3:54 AM) on the Mac's 10M base model: 6 layers, 6
+  heads, 384 wide (10.82M parameters by the Dec 9 author-signal test, which trained this base model),
+  256-character context, 500 fine-tune steps, the same 11 authors and data file as at 3M (the pay-by-volume
+  shares are the same in every summary). mac-10M-summary-seed0.txt has the md5 of the Mac's file
+  (5929a2d16bc22a38c2d6ceb699a0e370, 162 lines, 16,785 bytes).
+- One seed. The rows "leave-one-out, one full run" and Monte Carlo Shapley are graded against the same seed
+  and are flattered. "Mac 3M (seed 0 only)" is the like-for-like column: one seed, graded the same way. At
+  3M, grading against the other seed instead moved the Monte Carlo rows by 0.013 at most (0.008 at 600
+  models: 0.143 to 0.151). Do not quote the 10M column's "one full run" (0.213): it shares its models with
+  the truth and is lower than nearly all 20 fresh runs (95% of them are 0.236 to 0.685).
+- 20 leave-one-out runs, not 50: compare the row "20 fresh runs" across columns. The interval behind "all
+  fresh runs" (0.298 to 0.394) redraws the 20 runs and holds the truth fixed. It does not carry the truth's
+  own noise, which one seed cannot measure (two seeds are 0.032 apart at 3M on the Mac).
+- One base model per column: Mac 10M, Mac 3M, laptop 3M and Mac 0.8M are four base models. Two base models
+  of one size are 0.102 apart in their exact Shapley shares at 3M and 0.164 at 0.8M.
+- The 10M and 3M columns use the 256-character context, the 0.8M column the 64-character context.
+- The rows from "group ratio" down and the block at the end are computed from the printed credit tables (one
+  decimal), so read them to two decimals. The block at the end first reproduces ten known numbers (0.102,
+  0.129, 0.164 and 0.212 of the earlier comparison files; 0.333, 0.294, 0.266, 0.274, 0.117 and 0.345 printed
+  by the summaries and by compare.py; it gives 0.332 and 0.273 for two of them, one unit in the third
+  decimal) and then prints the new ones. Single authors' shares in the text below are the ones the
+  summaries print.
+
+How to read it (my reading of the numbers below)
+What 10M repeats from 3M
+- The truth. Exact Shapley names every text's author (1.00) and the window's author 0.898 of the time (0.895
+  at 3M). Its shares are 0.068 from the Mac's 3M shares (one seed or two). That is more than two seeds on
+  one base model (0.032) and less than two base models of one size (0.102), so the shares hardly move from
+  3M to 10M. The largest moves are Doyle (0.037 to 0.007), Emily Bronte (0.026 to 0.000), Shakespeare (0.081
+  to 0.104) and Austen (0.091 to 0.112); Whitman stays at 0.000. Against the laptop's 3M shares the 10M
+  shares are 0.113 apart, against the 0.8M shares 0.261 (Mac) and 0.196 (laptop).
+- Pay-by-volume is not better than an equal split: 0.300 against 0.294 (3M: 0.287 against 0.264 to 0.274).
+- Monte Carlo Shapley follows the 3M curve: 0.515, 0.302, 0.244 and 0.153 at 1, 12, 20 and 40 times
+  leave-one-out's cost, against 0.477, 0.306, 0.257 and 0.164 for 3M's seed 0, and 0.133 against 0.143 at 600
+  models. At both sizes it passes the equal split between 144 and 240 models.
+- One leave-one-out run names the text's author every time (1.00; 0.99 at 3M, 0.66 at 0.8M), and
+  leave-one-out's own-text credit is 0.59 of Shapley's, as at 3M. It underpays the Brontes (group ratio
+  0.54) and overpays the distinct styles (2.27).
+- Generated text still does not carry its author (the 10M summary's other two sections): exact Shapley names
+  the prompt's author 0.166 (32+32 characters) and 0.209 (128+128) of the time, against 0.132 and 0.180 for
+  3M's seed 0 and chance 0.091. The rise is about 1.4 and 1.1 binomial standard errors with 440 texts (my
+  estimate; it treats the texts as independent). On generated text pay-by-volume is again the best cheap
+  rule (0.272 and 0.156 against the equal split's 0.461 and 0.367; averaged leave-one-out 0.324 and 0.302).
+What is different at 10M
+- Averaged leave-one-out is behind the equal split. With 20 runs it is 0.333 against 0.294; redrawing the
+  runs gives 0.298 to 0.394, and 2% of the subsets of 10 runs beat the equal split. With the same 20 runs at
+  3M it is 0.267 against 0.274 (seed 0), 0.262 against 0.264 (two seeds) and 0.302 against 0.291 (laptop).
+  So on the three base models with the 256 context, averaged leave-one-out minus the equal split is -0.002,
+  +0.011 and +0.039: never clearly ahead, and behind at 10M. One run is also worse (0.404 against 0.334).
+- Caution: 10M has one seed of truth, and the interval does not carry the truth's noise. At 3M the second
+  seed moved this gap by 0.004 (50 runs: -0.008 with seed 0 as the truth, -0.004 with two seeds), which is
+  small against 0.039, but that is 3M. I would write "behind the equal split on one seed", not more.
+- Both sides moved. The 10M leave-one-out shares are 0.071 from 3M's and the 10M Shapley shares 0.068 from
+  3M's; 3M's leave-one-out against 10M's Shapley is 0.289 and 10M's leave-one-out against 3M's Shapley
+  0.304, between 0.260 (3M against 3M) and 0.332 (10M against 10M).
+Where leave-one-out's error sits at 10M
+- On other authors' texts. Averaged leave-one-out's credit summed over the other authors' texts is negative
+  for all 11 authors at 10M (-274 in 0.001 nats per character; -151 without Shakespeare), where exact
+  Shapley's is positive for six (Charlotte Bronte +95, Dickens +69, Eliot +65, Anne Bronte +45, Trollope +9,
+  Austen +2). So leave-one-out pays Charlotte Bronte 0.028, Anne Bronte 0.000 and Dickens 0.070 where
+  Shapley pays 0.161, 0.086 and 0.142.
+- Swap test. Giving leave-one-out Shapley's credit on other authors' texts takes its misallocation from
+  0.333 to 0.117 and removes 65% of it, the most of all columns (Mac 3M 23%, laptop 3M 46%, Mac 0.8M 38%,
+  laptop 0.8M 39%, report 47%; the block at the end prints 47% for the laptop's 3M from unrounded numbers).
+  The other way round is 0.345, worse than leave-one-out itself, as in every column.
+- A pattern over the three base models with the 256 context (Mac 3M, laptop 3M, Mac 10M): leave-one-out's
+  other-text credit without Shakespeare is -45, -74 and -151, the swap removes 23%, 46% and 65%, and
+  leave-one-out minus the equal split is -0.002, +0.011 and +0.039. Three base models, so this is a
+  pattern and not a tested cause; the two 0.8M columns (64 context) do not follow it (-27 and -2 with 38%
+  and 39%).
+- A possible reason, not tested: all authors share the 500 fine-tune steps, so at the full set removing any
+  one author leaves the others more steps, and that is all leave-one-out sees. Shapley also averages the
+  small coalitions, where a similar author helps.
+For the report (my suggestion)
+- 10M confirms the 3M picture. The one sentence that changes is leave-one-out against the equal split:
+  level at 3M (0.260 against 0.264, two seeds, 50 runs), behind at 10M (0.333 against 0.294, one seed, 20
+  runs). The explanation of the floor gets stronger at 10M (65% in the swap test).
+
+
+Mac 10M (1 seed): mac-10M-summary-seed0.txt (text), 11 authors, 1 seed(s), 20 fresh leave-one-out runs
+Mac 3M (seed 0 only): mac-summary-seed0.txt (text), 11 authors, 1 seed(s), 50 fresh leave-one-out runs
+Mac 3M (2 seeds): mac-summary-2seeds.txt (text), 11 authors, 2 seed(s), 50 fresh leave-one-out runs
+laptop 3M (1 seed): laptop-summary-seed0.txt (text), 11 authors, 1 seed(s), 50 fresh leave-one-out runs
+Mac 0.8M (2 seeds): mac-0.8M-summary.txt (text), 11 authors, 2 seed(s), 50 fresh leave-one-out runs
+
+section: held-out text. Misallocated revenue against exact Shapley unless the row says otherwise.
+The report column: 0.8M model, 64 context, 12 authors (Austen in two halves), 11 full runs, 200 fresh runs.
+                                                                                report                 Mac 10M (1 seed)             Mac 3M (seed 0 only)                 Mac 3M (2 seeds)               laptop 3M (1 seed)               Mac 0.8M (2 seeds)
+models per leave-one-out run                                                        13                               12                               12                               12                               12                               12
+equal split                                                                      0.295                            0.294                            0.274                            0.264                            0.291                            0.280
+pay-by-volume                                                                     0.35                            0.300                            0.287                            0.287                            0.322                            0.410
+exact Shapley, one run against the others                                        0.035                                                                                              0.032                                                             0.073
+leave-one-out, one full run                                                0.44 +-0.12                            0.213                            0.279                     0.266, 0.369                            0.398                     0.652, 0.359
+one full run and Monte Carlo are graded against                            all 11 runs        the same seed (flattered)        the same seed (flattered)                the other seed(s)        the same seed (flattered)                the other seed(s)
+leave-one-out, 1 fresh run                                                       0.442                            0.404                            0.334                            0.335                            0.389                            0.475
+leave-one-out, 10 fresh runs                                                     0.308                            0.338                            0.271                            0.268                            0.305                            0.307
+leave-one-out, 20 fresh runs                                                     0.282                            0.333                            0.267                            0.262                            0.302                            0.277
+leave-one-out, 50 fresh runs                                                     0.257                                                             0.266                            0.260                            0.299                            0.249
+leave-one-out, all fresh runs                         0.246 (200 runs; 0.210 to 0.301)  0.333 (20 runs; 0.298 to 0.394)  0.266 (50 runs; 0.250 to 0.284)  0.260 (50 runs; 0.245 to 0.279)  0.299 (50 runs; 0.278 to 0.324)  0.249 (50 runs; 0.212 to 0.355)
+Monte Carlo Shapley, 1 x leave-one-out's models                                   0.49                            0.515                            0.477                            0.479                            0.515                            0.495
+Monte Carlo Shapley, 12 x                                                         0.25                            0.302                            0.306                            0.312                            0.333                            0.285
+Monte Carlo Shapley, 20 x                                                         0.20                            0.244                            0.257                            0.259                            0.271                            0.235
+Monte Carlo Shapley, 40 x                                                         0.14                            0.153                            0.164                            0.172                            0.174                            0.161
+names the text's author: exact Shapley                                            1.00                             1.00                             1.00                             1.00                             1.00                             1.00
+names the text's author: one leave-one-out run                                    0.69                             1.00                             0.99                             0.99                             1.00                             0.66
+names the text's author: averaged leave-one-out                                   0.92                             1.00                             1.00                             1.00                             1.00                             1.00
+Shapley share of Shakespeare                                                     0.000                            0.104                            0.080                            0.081                            0.066                            0.000
+Shapley share of Whitman                                                         0.000                            0.000                            0.000                            0.000                            0.000                            0.000
+group ratio, Austen                                                  1.48 (two halves)                             0.73                             0.89                             0.94                             1.06                             2.23
+group ratio, Victorians                                                           1.03                             0.82                             0.76                             0.77                             0.75                             0.89
+group ratio, Brontes                                                              0.56                             0.54                             0.71                             0.70                             0.58                             0.63
+group ratio, distinct styles                                                      2.10                             2.27                             2.13                             2.04                             2.44                             1.92
+Brontes: part of Shapley credit earned on other texts                             0.47                             0.25                             0.25                             0.25                             0.29                             0.52
+leave-one-out's own-text credit / Shapley's                                       0.49                             0.59                             0.59                             0.59                             0.58                             0.52
+swap: leave-one-out own + Shapley other                                          0.131                            0.117                            0.192                            0.200                            0.160                            0.155
+swap: Shapley own + leave-one-out other                                          0.229                            0.345                            0.301                            0.294                            0.340                            0.318
+
+Mac 10M (1 seed): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  austen            +108.8     +1.9     +65.2    -32.4          0.112      0.082
+  dickens            +71.1    +69.0     +36.6     -8.5          0.142      0.070
+  trollope          +100.1     +9.1     +57.8    -18.0          0.110      0.099
+  shakespeare       +238.1   -135.3    +180.8   -123.4          0.104      0.143
+  whitman           +107.4   -192.5     +40.8     -8.1          0.000      0.082
+  twain             +127.0    -59.9     +62.1    -13.6          0.068      0.121
+  doyle              +72.2    -65.1     +36.2    -11.9          0.007      0.061
+  anne               +39.6    +45.1     +14.9    -20.1          0.086      0.000
+  charlotte          +64.8    +94.6     +28.9    -18.0          0.161      0.027
+  eliot             +143.9    +64.5    +104.0    -19.6          0.211      0.210
+  emily              +66.8    -83.6     +43.0     -0.8          0.000      0.105
+
+Mac 3M (seed 0 only): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  austen            +101.8    -22.2     +61.1    -20.0          0.097      0.086
+  dickens            +63.1    +46.0     +32.3     -5.1          0.132      0.057
+  trollope           +92.5     +0.2     +54.3     -9.4          0.113      0.094
+  shakespeare       +237.4   -171.0    +181.5   -123.8          0.081      0.121
+  whitman           +103.0   -183.7     +38.9     -3.7          0.000      0.074
+  twain             +117.1    -65.3     +58.9     -5.4          0.063      0.112
+  doyle              +68.7    -43.5     +33.6     -2.2          0.031      0.066
+  anne               +36.7    +21.1     +13.1     +1.4          0.070      0.030
+  charlotte          +57.3    +77.7     +27.0     +1.2          0.164      0.059
+  eliot             +142.7    +40.5    +103.7     -4.8          0.222      0.207
+  emily              +68.0    -45.2     +42.3     +3.5          0.028      0.096
+
+Mac 3M (2 seeds): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  austen            +103.3    -27.8     +61.1    -20.0          0.091      0.086
+  dickens            +63.5    +49.5     +32.3     -5.1          0.137      0.057
+  trollope           +92.3     -3.3     +54.3     -9.4          0.108      0.094
+  shakespeare       +236.1   -169.1    +181.5   -123.8          0.081      0.121
+  whitman           +103.5   -179.6     +38.9     -3.7          0.000      0.074
+  twain             +118.6    -65.9     +58.9     -5.4          0.064      0.112
+  doyle              +68.9    -38.1     +33.6     -2.2          0.037      0.066
+  anne               +36.8    +23.8     +13.1     +1.4          0.073      0.030
+  charlotte          +57.7    +78.8     +27.0     +1.2          0.165      0.059
+  eliot             +143.6    +37.2    +103.7     -4.8          0.219      0.207
+  emily              +68.6    -47.3     +42.3     +3.5          0.026      0.096
+
+laptop 3M (1 seed): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  anne               +48.3    +33.3     +25.0     -3.2          0.108      0.054
+  austen            +102.7    -25.9     +66.4    -23.1          0.102      0.108
+  charlotte          +60.2    +81.3     +25.4     -1.1          0.188      0.060
+  dickens            +61.6    +48.6     +32.4     -2.5          0.146      0.074
+  doyle              +85.3    -39.1     +48.9     -1.9          0.061      0.117
+  eliot             +118.1    +31.3     +79.0    -17.8          0.198      0.152
+  emily              +51.3    -48.0     +27.7     -3.2          0.004      0.061
+  shakespeare       +214.8   -165.4    +157.4   -121.8          0.066      0.088
+  trollope           +79.0     -8.6     +47.1     -6.3          0.093      0.101
+  twain             +107.5    -83.1     +51.0     -9.2          0.032      0.104
+  whitman           +105.4   -168.5     +38.1     -6.0          0.000      0.080
+
+Mac 0.8M (2 seeds): credit on the author's own text and summed over the other texts, in 0.001 nats per character
+  author       Shapley own    other   LOO own    other  Shapley share  LOO share
+  austen             +69.7    -40.4     +34.3     -7.1          0.052      0.117
+  dickens            +22.8    +32.1      +7.5     -5.5          0.098      0.009
+  trollope           +80.8     +0.7     +41.9     +0.2          0.146      0.181
+  shakespeare       +170.8   -246.9    +133.8   -122.7          0.000      0.048
+  whitman            +67.4   -151.2     +18.5    -18.2          0.000      0.001
+  twain              +86.7    -68.9     +36.4    -10.6          0.032      0.111
+  doyle              +47.8     +4.8     +16.9     +2.2          0.094      0.082
+  anne               +21.8    +41.1      +4.0     +3.7          0.112      0.033
+  charlotte          +22.7    +57.4      +8.8     +8.7          0.143      0.075
+  eliot             +101.2    +26.9     +62.8     -8.7          0.229      0.232
+  emily              +48.8     +3.8     +17.6     +8.5          0.094      0.112
+
+Distances and sums over the summaries' shares (computed by a short script from the printed credit tables, with
+compare.py's own functions; the first ten lines repeat known numbers as a check)
+  CHECK (0.102 before): Mac 3M exact Shapley (2 seeds) against laptop 3M                      0.102
+  CHECK (0.129 before): averaged leave-one-out at 3M on the two machines                      0.129
+  CHECK (0.164 before): 0.8M exact Shapley, Mac against laptop                                0.164
+  CHECK (0.212 before): Mac 3M exact Shapley against Mac 0.8M exact Shapley                   0.212
+  CHECK (0.333 printed): 10M averaged leave-one-out against 10M exact Shapley                 0.332
+  CHECK (0.294 printed): 10M equal split against 10M exact Shapley                            0.294
+  CHECK (0.266 printed): 3M seed 0, averaged leave-one-out (50 runs) against its exact Shapley0.266
+  CHECK (0.274 printed): 3M seed 0, equal split against its exact Shapley                     0.273
+  CHECK (0.117 printed): 10M swap, leave-one-out own + Shapley other                          0.117
+  CHECK (0.345 printed): 10M swap, Shapley own + leave-one-out other                          0.345
+  10M exact Shapley (1 seed) against Mac 3M exact Shapley (2 seeds)                           0.068
+  10M exact Shapley (1 seed) against Mac 3M exact Shapley (seed 0 only)                       0.068
+  10M exact Shapley against the laptop's 3M exact Shapley (1 seed)                            0.113
+  10M exact Shapley against Mac 0.8M exact Shapley (2 seeds)                                  0.261
+  10M exact Shapley against the laptop's 0.8M exact Shapley (2 seeds)                         0.196
+  10M averaged leave-one-out (20 runs) against Mac 3M averaged leave-one-out (50 runs)        0.071
+  10M averaged leave-one-out (20 runs) against Mac 0.8M averaged leave-one-out (50 runs)      0.247
+  across sizes: 10M averaged leave-one-out against Mac 3M exact Shapley (2 seeds)             0.304
+  across sizes: Mac 3M averaged leave-one-out against 10M exact Shapley                       0.289
+  across sizes: equal split against Mac 3M exact Shapley (2 seeds)                            0.265
+  across sizes: pay nothing for other texts (Shapley own-text credit only) at 10M             0.358
+  across sizes: pay nothing for other texts (Shapley own-text credit only) at 3M, 2 seeds     0.341
+  leave-one-out own-text credit only (no other-text credit) at 10M                            0.363
+  leave-one-out own-text credit only (no other-text credit) at 3M, 2 seeds                    0.345
+  swap test, part of averaged leave-one-out's misallocation removed by Shapley's other-text credit:
+    Mac 10M (1 seed, 20 runs)    0.332 to 0.117  (65%)
+    Mac 3M (seed 0 only)         0.266 to 0.192  (28%)
+    Mac 3M (2 seeds)             0.260 to 0.200  (23%)
+    Mac 0.8M (2 seeds)           0.249 to 0.155  (38%)
+    laptop 3M (1 seed)           0.300 to 0.160  (47%)
+    laptop 0.8M (2 seeds)        0.274 to 0.168  (39%)
+  credit summed over the other authors' texts, all authors added up (0.001 nats per character):
+    Mac 10M            exact Shapley   -252.2 (negative for 5 of 11 authors)   averaged leave-one-out   -274.4 (negative for 11 of 11; -151.0 without Shakespeare)
+    Mac 3M (2 seeds)   exact Shapley   -341.8 (negative for 7 of 11 authors)   averaged leave-one-out   -168.3 (negative for 8 of 11; -44.5 without Shakespeare)
+    Mac 0.8M           exact Shapley   -340.6 (negative for 4 of 11 authors)   averaged leave-one-out   -149.5 (negative for 6 of 11; -26.8 without Shakespeare)
+    laptop 3M          exact Shapley   -344.1 (negative for 7 of 11 authors)   averaged leave-one-out   -196.1 (negative for 11 of 11; -74.3 without Shakespeare)
+    laptop 0.8M        exact Shapley   -372.9 (negative for 6 of 11 authors)   averaged leave-one-out   -148.6 (negative for 7 of 11; -1.7 without Shakespeare)
+  exact Shapley shares   author: Mac 10M, Mac 3M seed 0, Mac 3M 2 seeds, laptop 3M, Mac 0.8M, laptop 0.8M
+    anne         0.086  0.070  0.073  0.108  0.112  0.148
+    austen       0.112  0.097  0.091  0.102  0.052  0.095
+    charlotte    0.161  0.164  0.165  0.188  0.143  0.159
+    dickens      0.142  0.132  0.137  0.146  0.098  0.118
+    doyle        0.007  0.031  0.037  0.061  0.094  0.028
+    eliot        0.211  0.222  0.219  0.198  0.229  0.165
+    emily        0.000  0.028  0.026  0.004  0.094  0.111
+    shakespeare  0.104  0.081  0.081  0.066  0.000  0.000
+    trollope     0.110  0.113  0.108  0.093  0.146  0.112
+    twain        0.068  0.063  0.064  0.032  0.032  0.063
+    whitman      0.000  0.000  0.000  0.000  0.000  0.000
+  averaged leave-one-out shares   author: Mac 10M (20 runs), Mac 3M (50 runs), Mac 0.8M (50 runs)
+    anne         0.000  0.030  0.033
+    austen       0.082  0.086  0.117
+    charlotte    0.027  0.059  0.075
+    dickens      0.070  0.057  0.009
+    doyle        0.061  0.066  0.082
+    eliot        0.210  0.207  0.232
+    emily        0.105  0.096  0.112
+    shakespeare  0.143  0.121  0.048
+    trollope     0.099  0.094  0.181
+    twain        0.121  0.112  0.111
+    whitman      0.082  0.074  0.001
